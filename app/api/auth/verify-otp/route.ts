@@ -1,0 +1,88 @@
+import axios from "@/services/axios";
+import endpoints from "@/services/endpoints";
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+
+type VerifyOtpResponse = {
+  status: number;
+  message: string;
+  result: {
+    is_created: boolean;
+    access: string;
+    refresh: string;
+  };
+};
+// Define validation schema for OTP verification
+const verifyOtpSchema = z.object({
+  email: z.string().email({ message: "Invalid email address" }),
+  otp: z.string().min(1, { message: "OTP is required" }),
+});
+
+export async function POST(request: NextRequest) {
+  try {
+    // Parse request body
+    const body = await request.json();
+
+    // Validate request body
+    const result = verifyOtpSchema.safeParse(body);
+    if (!result.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Validation failed",
+          issues: result.error.issues,
+        },
+        { status: 422 }
+      );
+    }
+
+    const { email, otp } = result.data;
+
+    // Call the verifyOtp API endpoint
+    const response = await axios.post<VerifyOtpResponse>(
+      endpoints.accounts.auth.verifyOtp,
+      {
+        email,
+        otp,
+      }
+    );
+
+    // Extract token from response
+    const token = response.data.result.access;
+    if (!token) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Authentication failed. No token received.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // Create response with the data
+    const apiResponse = NextResponse.json(
+      {
+        success: true,
+        ...response.data,
+      },
+      { status: 200 }
+    );
+
+    // Set cookie on the response
+    apiResponse.cookies.set({
+      name: "token",
+      value: token,
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365, // 1 year
+      sameSite: "strict",
+    });
+
+    return apiResponse;
+  } catch (error: Error | any) {
+    console.error("OTP verification error:", error);
+    // Handle API errors
+    const status = error?.status || 500;
+
+    return NextResponse.json(error?.response?.data, { status });
+  }
+}

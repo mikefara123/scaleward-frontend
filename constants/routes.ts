@@ -1,0 +1,17 @@
+export const routes = {
+  auth: {
+    login: "/login",
+    verifyOtp: "/verify-otp",
+  },
+  dashboard: "/",
+  projects: "/projects",
+  tasks: (uuid: string | null | undefined) =>
+    uuid === undefined || uuid === null ? "/tasks" : `/tasks/${uuid}`,
+  pricing: "/pricing",
+  businessAssistance: "/business-assistance",
+  billing: "/billing",
+  policy: "/policy",
+  profile: "/profile",
+  notifications: "/notifications",
+  tickets: "/tickets",
+};
