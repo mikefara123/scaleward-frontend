@@ -38,7 +38,7 @@ export function VerifyOtpForm() {
   // Handle form submission
   const onSubmit = async (data: VerifyOtpFormData) => {
     try {
-      const response = await verifyOtp({ ...data, email: email! });
+      await verifyOtp({ ...data, email: email! });
     } catch (error) {
       // Error handling is already implemented in axios interceptors
       // Additional form-specific error handling can be added here

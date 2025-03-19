@@ -1,3 +1,4 @@
+import { PermissionKeys } from "@/lib/permissions";
 import { User } from "@/types";
 
 export type ProjectStatus =
@@ -17,4 +18,14 @@ export type Project = {
   status: ProjectStatus;
   created_at: string;
   updated_at: string;
+};
+
+export type AssignedUserRole = {
+  id: number;
+  user: User;
+  user_role: {
+    id: number;
+    name: string;
+    permissions: PermissionKeys[];
+  };
 };

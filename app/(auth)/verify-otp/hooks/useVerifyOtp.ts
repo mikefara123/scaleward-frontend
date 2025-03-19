@@ -1,8 +1,10 @@
 "use client";
 
+import { routes } from "@/constants/routes";
+import { CookieStore } from "@/lib/cookie-store";
 import axios from "@/services/axios";
 import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 type Props = {
   email: string;
@@ -18,12 +20,20 @@ export const verifyOtp = async (data: Props) => {
 
 const useVerifyOtp = () => {
   const router = useRouter();
+  const isNewUser = CookieStore.get("isNewUser");
+  const searchParams = useSearchParams();
+  const email = searchParams.get("email");
   return useMutation({
     mutationFn: verifyOtp,
     onSuccess: () => {
-      const searchParams = new URLSearchParams(window.location.search);
-      const redirect = searchParams.get("redirect") || "/";
-      router.replace(redirect);
+      if (isNewUser) {
+        router.replace(`${routes.landing.packages}?email=${email}`);
+      } else {
+        const searchParams = new URLSearchParams(window.location.search);
+        const redirect = searchParams.get("redirect") || routes.dashboard;
+        searchParams.delete("email");
+        router.replace(`${redirect}?${searchParams.toString()}`);
+      }
     },
   });
 };
