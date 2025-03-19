@@ -10,7 +10,12 @@ async function middlewareHandler(req: NextRequest) {
     return NextResponse.next();
   }
 
-  const PUBLIC_PAGES = [routes.auth.login, routes.auth.verifyOtp];
+  const PUBLIC_PAGES = [
+    routes.auth.login,
+    routes.auth.verifyOtp,
+    routes.landing.packages,
+    routes.landing.checkout,
+  ];
   const url = req.nextUrl;
 
   const isPublicPage = PUBLIC_PAGES.includes(url.pathname);

@@ -3,6 +3,10 @@ export const routes = {
     login: "/login",
     verifyOtp: "/verify-otp",
   },
+  landing: {
+    packages: "/packages",
+    checkout: "/packages/checkout",
+  },
   dashboard: "/",
   projects: "/projects",
   tasks: (uuid: string | null | undefined) =>

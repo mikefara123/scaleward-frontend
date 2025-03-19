@@ -1,7 +1,7 @@
 const prefix = "/packages";
 
 const packages = {
-  list: `${prefix}/packages`,
+  list: `${prefix}/`,
   cancel: `${prefix}/cancel-subscription`,
 };
 

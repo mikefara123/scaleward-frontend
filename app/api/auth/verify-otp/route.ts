@@ -49,17 +49,27 @@ export async function POST(request: NextRequest) {
 
     // Extract token from response
     const token = response.data.result.access;
-    if (!token) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Authentication failed. No token received.",
-        },
-        { status: 400 }
-      );
-    }
-
     // Create response with the data
+
+    if (!token) {
+      const apiResponse = NextResponse.json(
+        {
+          isNewUser: response.data.result.is_created,
+          success: true,
+          message: response.data.message,
+          status: response.data.status,
+        },
+        { status: 200 }
+      );
+      apiResponse.cookies.set({
+        name: "isNewUser",
+        value: response.data.result.is_created.toString(),
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365, // 1 year
+        sameSite: "strict",
+      });
+      return apiResponse;
+    }
     const apiResponse = NextResponse.json(
       {
         success: true,
