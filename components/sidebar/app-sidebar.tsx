@@ -17,11 +17,6 @@ import {
 
 // This is sample data.
 const data = {
-  user: {
-    name: "Seraj",
-    email: "seraj@felixin.io",
-    avatar: "/avatars/shadcn.jpg",
-  },
   navMain: [
     {
       title: "Project",
@@ -82,7 +77,7 @@ function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavRecentlyUpdated />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

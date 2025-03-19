@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Task, TaskFilters } from "../types";
 
 export const getTasks = async (filters: TaskFilters) => {
-  const response = await axios.get<Response<PaginatedResponse<Task[]>>>(
+  const response = await axios.get<Response<PaginatedResponse<Task>>>(
     endpoints.tasks.list,
     {
       params: filters,

@@ -7,6 +7,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 type ProjectState = {
   activeProject: Project | null;
   setActiveProject: (project: Project) => void;
+  clearProject: () => void;
 };
 
 // Create the store with persistence
@@ -21,6 +22,10 @@ export const useProjectStore = create<ProjectState>()(
         // Also update the cookie
         CookieStore.set("activeProjectUuid", project.uuid);
       },
+      clearProject: () => {
+        set({ activeProject: null });
+        CookieStore.remove("activeProjectUuid");
+      },
     }),
     {
       name: "project-storage", // unique name for localStorage
@@ -30,3 +35,6 @@ export const useProjectStore = create<ProjectState>()(
     }
   )
 );
+
+export const useClearProject = () =>
+  useProjectStore((state) => state.clearProject);
