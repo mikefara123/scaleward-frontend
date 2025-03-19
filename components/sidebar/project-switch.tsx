@@ -32,10 +32,6 @@ export function ProjectSwitch() {
     }
   }, [projects, activeProject, setActiveProject]);
 
-  if (!activeProject) {
-    return null;
-  }
-
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -48,11 +44,16 @@ export function ProjectSwitch() {
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground data-[state=open]:text-accent-foreground">
                 <FolderCode className="size-4" />
               </div>
+
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">
-                  {activeProject.name}
+                  {activeProject?.name ?? "Create Project"}
                 </span>
-                <span className="truncate text-xs">{activeProject.status}</span>
+                {activeProject?.status && (
+                  <span className="truncate text-xs">
+                    {activeProject.status}
+                  </span>
+                )}
               </div>
               <ChevronsUpDown className="ml-auto" />
             </SidebarMenuButton>
@@ -63,21 +64,23 @@ export function ProjectSwitch() {
             side={isMobile ? "bottom" : "right"}
             sideOffset={4}
           >
-            <DropdownMenuLabel className="text-muted-foreground text-xs">
-              Projects
-            </DropdownMenuLabel>
+            {projects && projects?.length > 0 && (
+              <DropdownMenuLabel className="text-muted-foreground text-xs">
+                Projects
+              </DropdownMenuLabel>
+            )}
             {projects?.map((project) => (
               <DropdownMenuItem
                 key={project.uuid}
                 onClick={() => setActiveProject(project)}
                 className={`gap-2 p-2 cursor-pointer ${
-                  activeProject.uuid === project.uuid ? "bg-accent" : ""
+                  activeProject?.uuid === project.uuid ? "bg-accent" : ""
                 }`}
               >
                 {project.name}
               </DropdownMenuItem>
             ))}
-            <DropdownMenuSeparator />
+            {projects && projects?.length > 0 && <DropdownMenuSeparator />}
             <DropdownMenuItem className="gap-2 p-2">
               <div className="bg-background flex size-6 items-center justify-center rounded-md border">
                 <Plus className="size-4" />
