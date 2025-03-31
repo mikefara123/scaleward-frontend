@@ -22,6 +22,7 @@ export function VerifyOtpForm() {
   const { mutateAsync: verifyOtp, isPending } = useVerifyOtp();
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
+  const otp = searchParams.get("otp");
   const router = useRouter();
 
   const {
@@ -31,7 +32,7 @@ export function VerifyOtpForm() {
   } = useForm<VerifyOtpFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
-      otp: "",
+      otp: otp || "",
     },
   });
 
