@@ -4,7 +4,10 @@ const queryKeys = {
     assignedUserRole: "assigned-user-role",
   },
   profile: "profile",
-  tasks: "tasks",
+  tasks: {
+    list: "tasks",
+    statistics: "tasks/statistics",
+  },
   packages: "packages",
   checkoutSuccess: "checkout-success",
 };

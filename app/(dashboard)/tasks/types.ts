@@ -1,9 +1,9 @@
 import { Pagination, User } from "@/types";
 
-type TaskPriority = "medium" | "low" | "high" | "critical";
-type TaskComplexity = "small" | "medium" | "large" | "epic";
-type TaskType = "issue" | "feature" | "optimization" | "setup";
-type TaskStatus =
+export type TaskPriority = "medium" | "low" | "high" | "critical";
+export type TaskComplexity = "small" | "medium" | "large" | "epic";
+export type TaskType = "issue" | "feature" | "optimization" | "setup";
+export type TaskStatus =
   | "toDo"
   | "inProgress"
   | "clientPending"
@@ -50,4 +50,13 @@ export type TaskFilters = Pagination & {
 
 export type TaskActionsProps = {
   setFilters: React.Dispatch<React.SetStateAction<TaskFilters | null>>;
+};
+
+export type TaskStats = {
+  value: TaskStatus;
+  label: string;
+  count?: number;
+  icon?: React.ReactNode;
+  bgColor: string;
+  textColor: string;
 };

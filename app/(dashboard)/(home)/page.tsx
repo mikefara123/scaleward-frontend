@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useProjectStore } from "@/store/useProjectStore";
 import { ColumnFiltersState } from "@tanstack/react-table";
 import { useCallback, useEffect, useRef, useState } from "react";
+import TaskStatistics from "../tasks/components/tasks-statistics";
 
 export default function Home() {
   const { activeProject } = useProjectStore();
@@ -113,91 +114,94 @@ export default function Home() {
   const pageCount = Math.ceil(totalCount / filters.limit);
 
   return (
-    <div className="container mx-auto py-6">
-      <h1 className="text-2xl font-bold mb-6">{activeProject.name} Tasks</h1>
-      <DataTable
-        columns={columns}
-        data={tasks}
-        pageCount={pageCount}
-        onPaginationChange={(pageIndex: number, pageSize: number) => {
-          if (isUpdatingFilters.current) return;
+    <div className="container flex flex-col gap-6 mx-auto py-6">
+      <TaskStatistics />
+      <div>
+        <h1 className="text-2xl font-bold mb-6">{activeProject.name} Tasks</h1>
+        <DataTable
+          columns={columns}
+          data={tasks}
+          pageCount={pageCount}
+          onPaginationChange={(pageIndex: number, pageSize: number) => {
+            if (isUpdatingFilters.current) return;
 
-          // Map from 0-based to 1-based pagination
-          handleFiltersChange({
-            page: pageIndex + 1,
-            limit: pageSize,
-          });
-        }}
-        onFiltersChange={(columnFilters: ColumnFiltersState) => {
-          if (isUpdatingFilters.current) return;
+            // Map from 0-based to 1-based pagination
+            handleFiltersChange({
+              page: pageIndex + 1,
+              limit: pageSize,
+            });
+          }}
+          onFiltersChange={(columnFilters: ColumnFiltersState) => {
+            if (isUpdatingFilters.current) return;
 
-          const newFilters: Partial<TaskFilters> = {};
+            const newFilters: Partial<TaskFilters> = {};
 
-          // Map column filters to API filters
-          columnFilters.forEach((filter) => {
-            const { id, value } = filter;
-            switch (id) {
-              case "priority":
-                newFilters.priority = value as Task["priority"];
-                break;
-              case "task_type":
-                // Handle task_type filter if needed
-                break;
-              case "task_status":
-                newFilters.task_status = value as Task["task_status"];
-                break;
-              case "title":
-                // Handle title search if needed
-                break;
-            }
-          });
+            // Map column filters to API filters
+            columnFilters.forEach((filter) => {
+              const { id, value } = filter;
+              switch (id) {
+                case "priority":
+                  newFilters.priority = value as Task["priority"];
+                  break;
+                case "task_type":
+                  // Handle task_type filter if needed
+                  break;
+                case "task_status":
+                  newFilters.task_status = value as Task["task_status"];
+                  break;
+                case "title":
+                  // Handle title search if needed
+                  break;
+              }
+            });
 
-          handleFiltersChange(newFilters);
-        }}
-        searchableColumns={[
-          {
-            id: "title",
-            title: "Title",
-          },
-        ]}
-        filterableColumns={[
-          {
-            id: "priority",
-            title: "Priority",
-            options: [
-              { label: "Low", value: "low" },
-              { label: "Medium", value: "medium" },
-              { label: "High", value: "high" },
-              { label: "Critical", value: "critical" },
-            ],
-          },
-          {
-            id: "task_type",
-            title: "Type",
-            options: [
-              { label: "Feature", value: "feature" },
-              { label: "Issue", value: "issue" },
-              { label: "Optimization", value: "optimization" },
-              { label: "Setup", value: "setup" },
-            ],
-          },
-          {
-            id: "task_status",
-            title: "Status",
-            options: [
-              { label: "To Do", value: "toDo" },
-              { label: "In Progress", value: "inProgress" },
-              { label: "In Review", value: "inReview" },
-              { label: "Client Pending", value: "clientPending" },
-              { label: "Pending", value: "pending" },
-              { label: "Completed", value: "completed" },
-              { label: "Cancelled", value: "cancelled" },
-            ],
-          },
-        ]}
-        projectId={activeProject.uuid}
-        onTaskCreated={handleTaskCreated}
-      />
+            handleFiltersChange(newFilters);
+          }}
+          searchableColumns={[
+            {
+              id: "title",
+              title: "Title",
+            },
+          ]}
+          filterableColumns={[
+            {
+              id: "priority",
+              title: "Priority",
+              options: [
+                { label: "Low", value: "low" },
+                { label: "Medium", value: "medium" },
+                { label: "High", value: "high" },
+                { label: "Critical", value: "critical" },
+              ],
+            },
+            {
+              id: "task_type",
+              title: "Type",
+              options: [
+                { label: "Feature", value: "feature" },
+                { label: "Issue", value: "issue" },
+                { label: "Optimization", value: "optimization" },
+                { label: "Setup", value: "setup" },
+              ],
+            },
+            {
+              id: "task_status",
+              title: "Status",
+              options: [
+                { label: "To Do", value: "toDo" },
+                { label: "In Progress", value: "inProgress" },
+                { label: "In Review", value: "inReview" },
+                { label: "Client Pending", value: "clientPending" },
+                { label: "Pending", value: "pending" },
+                { label: "Completed", value: "completed" },
+                { label: "Cancelled", value: "cancelled" },
+              ],
+            },
+          ]}
+          projectId={activeProject.uuid}
+          onTaskCreated={handleTaskCreated}
+        />
+      </div>
     </div>
   );
 }

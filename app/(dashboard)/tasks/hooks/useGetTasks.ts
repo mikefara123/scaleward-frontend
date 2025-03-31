@@ -18,7 +18,7 @@ export const getTasks = async (filters: TaskFilters) => {
 
 const useGetTasks = (filters: TaskFilters) => {
   return useQuery({
-    queryKey: [queryKeys.tasks, filters],
+    queryKey: [queryKeys.tasks.list, filters],
     queryFn: () => getTasks(filters),
     enabled: !!filters.project__uuid,
   });
