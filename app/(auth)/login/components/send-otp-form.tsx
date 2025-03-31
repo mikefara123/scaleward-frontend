@@ -8,9 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { routes } from "@/constants/routes";
+import useClipboard from "@/hooks/use-clipboard";
 import { CookieStore } from "@/lib/cookie-store";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import useSendOtp from "../hooks/useSendOtp";
+
 const sendOtpSchema = z.object({
   email: z
     .string()
@@ -23,7 +26,7 @@ type SendOtpFormData = z.infer<typeof sendOtpSchema>;
 export function SendOtpForm() {
   const { mutateAsync: sendOtp, isPending } = useSendOtp();
   const router = useRouter();
-
+  const [copiedText, copy] = useClipboard();
   // Initialize react-hook-form with zod validation
   const {
     register,
@@ -41,6 +44,10 @@ export function SendOtpForm() {
     const response = await sendOtp(data);
     if (response?.status === 200) {
       router.push(`${routes.auth.verifyOtp}?email=${data.email}`);
+      if (response.otp) {
+        await copy(response.otp);
+        toast.success("OTP copied to clipboard");
+      }
       CookieStore.set(
         "otp_duration_as_seconds",
         response.otp_duration_as_seconds.toString()
