@@ -19,7 +19,17 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/dashboard/*": ["./app/(dashboard)/*"],
+      "@/auth/*": ["./app/(auth)/*"],
+      "@/constants/*": ["./app/_constants/*"],
+      "@/components/*": ["./app/_components/*"],
+      "@/hooks/*": ["./app/_hooks/*"],
+      "@/services/*": ["./app/_services/*"],
+      "@/store/*": ["./app/_store/*"],
+      "@/types/*": ["./app/_types/*"],
+      "@/types": ["./app/_types"],
+      "@/lib/*": ["./app/_lib/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
