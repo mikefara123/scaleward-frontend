@@ -76,18 +76,23 @@ pnpm start
 
 ```
 ezpz/
-├── app/                    # Next.js App Router
-│   ├── (auth)/             # Authentication routes
-│   ├── (dashboard)/        # Dashboard and protected routes
-│   └── api/                # API routes
-├── components/             # Reusable components
-│   ├── ui/                 # UI components
-│   └── data-table/         # Table components
-├── lib/                    # Utility functions and hooks
-├── public/                 # Static assets
-├── store/                  # State management
-├── services/               # Axios, tanstack-query and middleware config. endpoints and query-keys as well
-└── types/                  # Global TypeScript type definitions
+├── app/
+│   ├── (auth)/            # Authentication routes
+│   ├── (dashboard)/       # Dashboard and protected routes
+│   ├── (landing)/         # Landing page and public routes
+│   ├── _components/       # App-wide components
+        ├── ui/              # Shadcn UI components
+│       ├── sidebar/         # Sidebar components
+│       └── data-table/      # Table components
+│   ├── _constants/        # App-wide constants
+│   ├── _hooks/           # App-wide hooks
+│   ├── _lib/             # App-wide utilities
+│   ├── _services/        # API services and configurations
+│   ├── _store/           # Zustand store configurations
+│   ├── _types/           # App-wide TypeScript types
+│   ├── api/              # API routes
+│   └── layout.tsx        # Root layout
+├── public/              # Static assets
 ```
 
 ## Commands
