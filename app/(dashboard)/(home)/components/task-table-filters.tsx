@@ -1,8 +1,7 @@
 "use client";
 
-import { TaskFilters } from "@/app/(dashboard)/tasks/types";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { Button, Label } from "@/components/ui";
+import { TaskFilters } from "@/dashboard/tasks/types";
 import { FilterX } from "lucide-react";
 import { useState } from "react";
 

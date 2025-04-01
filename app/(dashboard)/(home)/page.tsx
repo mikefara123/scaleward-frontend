@@ -1,9 +1,9 @@
 "use client";
 
-import useGetTasks from "@/app/(dashboard)/tasks/hooks/useGetTasks";
-import { Task, TaskFilters } from "@/app/(dashboard)/tasks/types";
 import { DataTable, columns } from "@/components/data-table";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui";
+import useGetTasks from "@/dashboard/tasks/hooks/useGetTasks";
+import { Task, TaskFilters } from "@/dashboard/tasks/types";
 import { useProjectStore } from "@/store/useProjectStore";
 import { ColumnFiltersState } from "@tanstack/react-table";
 import { useCallback, useEffect, useRef, useState } from "react";

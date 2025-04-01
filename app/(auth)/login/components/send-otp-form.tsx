@@ -4,9 +4,7 @@ import { GalleryVerticalEnd } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Button, Input, Label } from "@/components/ui";
 import { routes } from "@/constants/routes";
 import { CookieStore } from "@/lib/cookie-store";
 import { useRouter } from "next/navigation";

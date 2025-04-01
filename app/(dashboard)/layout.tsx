@@ -1,11 +1,11 @@
 import { DynamicBreadcrumb } from "@/components/dynamic-breadcrumb";
 import AppSidebar from "@/components/sidebar";
-import { Separator } from "@/components/ui/separator";
 import {
+  Separator,
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
-} from "@/components/ui/sidebar";
+} from "@/components/ui";
 import { ProjectStoreInitializer } from "@/store/ProjectStoreInitializer";
 
 export default function DashboardLayout({

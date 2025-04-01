@@ -4,9 +4,7 @@ import { GalleryVerticalEnd } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Button, Input, Label } from "@/components/ui";
 import { routes } from "@/constants/routes";
 import { useRouter, useSearchParams } from "next/navigation";
 import useVerifyOtp from "../hooks/useVerifyOtp";

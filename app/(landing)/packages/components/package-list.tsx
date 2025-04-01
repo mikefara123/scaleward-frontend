@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { useSearchParams } from "next/navigation";
 import useCheckout from "../checkout/hooks/useCheckout";
 import {

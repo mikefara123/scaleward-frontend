@@ -1,4 +1,4 @@
-import useSendOtp from "@/app/(auth)/login/hooks/useSendOtp";
+import useSendOtp from "@/auth/login/hooks/useSendOtp";
 import { Button } from "@/components/ui";
 import { CookieStore } from "@/lib/cookie-store";
 import { useEffect, useState } from "react";
