@@ -5,7 +5,6 @@ import {
   Bell,
   CreditCard,
   DollarSign,
-  EllipsisVertical,
   LogOut,
   Ticket,
 } from "lucide-react";
@@ -14,6 +13,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -22,9 +22,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
-  useSidebar,
 } from "@/components/ui";
 import { routes } from "@/constants/routes";
 import useGetProfile from "@/dashboard/profile/hooks/useGetProfile";
@@ -61,7 +59,6 @@ const links = [
   },
 ];
 export function NavUser() {
-  const { isMobile } = useSidebar();
   const router = useRouter();
   const queryClient = useQueryClient();
   const { data: profileData } = useGetProfile();
@@ -85,24 +82,16 @@ export function NavUser() {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <SidebarMenuButton
-              size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-            >
+            <Button className="h-8 w-8" variant="ghost" size="icon">
               <Avatar className="h-8 w-8 rounded-lg">
                 <AvatarImage src={user?.avatar} alt={user?.first_name} />
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{user?.first_name}</span>
-                <span className="truncate text-xs">{user?.email}</span>
-              </div>
-              <EllipsisVertical className="ml-auto size-4" />
-            </SidebarMenuButton>
+            </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-            side={isMobile ? "bottom" : "right"}
+            side="bottom"
             align="end"
             sideOffset={4}
           >

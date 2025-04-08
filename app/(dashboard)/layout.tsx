@@ -1,11 +1,7 @@
+import { SidebarLeft, SidebarRight } from "@/app/_components/sidebar";
 import { DynamicBreadcrumb } from "@/components/dynamic-breadcrumb";
-import AppSidebar from "@/components/sidebar";
-import {
-  Separator,
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui";
+import { Header } from "@/components/layout";
+import { SidebarInset, SidebarProvider } from "@/components/ui";
 import { ProjectStoreInitializer } from "@/store/ProjectStoreInitializer";
 
 export default function DashboardLayout({
@@ -14,22 +10,21 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider>
-      <ProjectStoreInitializer />
-      <AppSidebar />
-      <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-          <div className="flex items-center gap-2 px-4">
-            <SidebarTrigger className="-ml-1" />
-            <Separator
-              orientation="vertical"
-              className="mr-2 data-[orientation=vertical]:h-4"
-            />
+    <div className="[--header-height:calc(theme(spacing.14))]">
+      <SidebarProvider className="flex flex-col" defaultOpen={false}>
+        <ProjectStoreInitializer />
+        <Header />
+        <div className="flex flex-1">
+          <SidebarLeft />
+          <SidebarInset>
             <DynamicBreadcrumb />
-          </div>
-        </header>
-        <div className="flex flex-1 flex-col gap-4 p-4 pt-0">{children}</div>
-      </SidebarInset>
-    </SidebarProvider>
+            <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
+              {children}
+            </div>
+          </SidebarInset>
+          <SidebarRight />
+        </div>
+      </SidebarProvider>
+    </div>
   );
 }

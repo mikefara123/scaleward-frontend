@@ -5,15 +5,7 @@ import * as React from "react";
 
 import { NavMain } from "@/components/sidebar/nav-main";
 import { NavRecentlyUpdated } from "@/components/sidebar/nav-recently-updates";
-import { NavUser } from "@/components/sidebar/nav-user";
-import { ProjectSwitch } from "@/components/sidebar/project-switch";
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarRail,
-} from "@/components/ui/sidebar";
+import { Sidebar, SidebarContent, SidebarRail } from "@/components/ui/sidebar";
 
 // This is sample data.
 const data = {
@@ -66,22 +58,21 @@ const data = {
   ],
 };
 
-function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function SidebarLeft({
+  ...props
+}: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader>
-        <ProjectSwitch />
-      </SidebarHeader>
+    <Sidebar
+      collapsible="icon"
+      variant="inset"
+      className="top-[var(--header-height)] !h-[calc(100svh-var(--header-height))]"
+      {...props}
+    >
       <SidebarContent>
         <NavMain items={data.navMain} />
         <NavRecentlyUpdated />
       </SidebarContent>
-      <SidebarFooter>
-        <NavUser />
-      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );
 }
-
-export default AppSidebar;

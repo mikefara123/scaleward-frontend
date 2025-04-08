@@ -153,13 +153,21 @@ function Sidebar({
   side = "left",
   variant = "sidebar",
   collapsible = "offcanvas",
+  width = SIDEBAR_WIDTH,
+  widthMobile = SIDEBAR_WIDTH_MOBILE,
+  widthIcon = SIDEBAR_WIDTH_ICON,
+  sidebarState,
   className,
   children,
   ...props
 }: React.ComponentProps<"div"> & {
   side?: "left" | "right";
+  sidebarState?: SidebarContext["state"];
   variant?: "sidebar" | "floating" | "inset";
   collapsible?: "offcanvas" | "icon" | "none";
+  width?: string;
+  widthMobile?: string;
+  widthIcon?: string;
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
@@ -188,7 +196,7 @@ function Sidebar({
           className="bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden"
           style={
             {
-              "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+              "--sidebar-width": widthMobile,
             } as React.CSSProperties
           }
           side={side}
@@ -203,14 +211,21 @@ function Sidebar({
     );
   }
 
+  const sideState = sidebarState || state;
   return (
     <div
       className="group peer text-sidebar-foreground hidden md:block"
-      data-state={state}
-      data-collapsible={state === "collapsed" ? collapsible : ""}
+      data-state={sideState}
+      data-collapsible={sideState === "collapsed" ? collapsible : ""}
       data-variant={variant}
       data-side={side}
       data-slot="sidebar"
+      style={
+        {
+          "--sidebar-width": width,
+          "--sidebar-width-icon": widthIcon,
+        } as React.CSSProperties
+      }
     >
       {/* This is what handles the sidebar gap on desktop */}
       <div
