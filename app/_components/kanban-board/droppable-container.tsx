@@ -26,16 +26,14 @@ function DroppableContainer({
   return (
     <Card
       ref={setNodeRef}
-      className="min-w-50 pb-0 overflow-hidden shadow-none rounded-md"
+      className="min-w-120 pb-0 overflow-hidden shadow-none rounded-none bg-transparent border-none m-0"
     >
-      <CardHeader className="text-center">
-        <CardTitle className="text-muted-foreground">{label}</CardTitle>
+      <CardHeader className="p-0">
+        <CardTitle>{label}</CardTitle>
       </CardHeader>
 
-      <CardContent className="flex-1 relative">
-        <div className="absolute top-0 left-0 right-0 bottom-0 overflow-y-auto overflow-x-hidden flex flex-col gap-2 pb-2 px-2">
-          {children}
-        </div>
+      <CardContent className="flex-1 px-0">
+        <div className="flex flex-col gap-2">{children}</div>
       </CardContent>
     </Card>
   );

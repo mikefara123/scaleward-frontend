@@ -125,7 +125,7 @@ export default function Home() {
     <div className="container flex flex-col gap-6 mx-auto py-6 flex-1">
       <TaskStatistics />
       <div className="flex-1 flex flex-col">
-        <Tabs defaultValue="table">
+        <Tabs defaultValue="table" className="flex-1 flex flex-col">
           <div className="flex items-center justify-between mb-6">
             <h1 className="text-2xl font-bold">{activeProject.name} Tasks</h1>
             <TabsList className="grid grid-cols-2">

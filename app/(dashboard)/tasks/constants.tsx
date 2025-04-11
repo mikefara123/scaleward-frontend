@@ -63,11 +63,38 @@ export const taskStatuses: TaskStats[] = [
 ];
 
 // Task Priority Icons
-export const TaskPriorityIcons: Record<TaskPriority, React.ReactNode> = {
-  low: <ChevronDown className="text-muted-foreground" />,
-  medium: <Equal className="text-blue-500" />,
-  high: <ChevronUp className="text-orange-500" />,
-  critical: <ChevronsUp className="text-red-500" />,
+export const taskPriorityIcons: Record<TaskPriority, React.ReactNode> = {
+  low: <ChevronDown size={16} className="text-muted-foreground" />,
+  medium: <Equal size={16} className="text-blue-500" />,
+  high: <ChevronUp size={16} className="text-orange-500" />,
+  critical: <ChevronsUp size={16} className="text-red-500" />,
+};
+
+export const taskPriorities = {
+  low: {
+    label: "Low",
+    bgColor: "bg-muted",
+    textColor: "text-muted-foreground",
+    icon: taskPriorityIcons.low,
+  },
+  medium: {
+    label: "Medium",
+    bgColor: "bg-blue-50",
+    textColor: "text-blue-500",
+    icon: taskPriorityIcons.medium,
+  },
+  high: {
+    label: "High",
+    bgColor: "bg-orange-50",
+    textColor: "text-orange-500",
+    icon: taskPriorityIcons.high,
+  },
+  critical: {
+    label: "Critical",
+    bgColor: "bg-red-50",
+    textColor: "text-red-500",
+    icon: taskPriorityIcons.critical,
+  },
 };
 
 // Task Priority Icons

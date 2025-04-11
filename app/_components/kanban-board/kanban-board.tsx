@@ -66,7 +66,7 @@ function KanbanBoard({ data }: Readonly<{ data: Task[] }>) {
       recentlyMovedToNewContainer={recentlyMovedToNewContainer}
     >
       <>
-        <div className="flex-1 grid grid-flow-col gap-4 overflow-x-auto pb-4 min-h-110 max-h-150">
+        <div className="h-full bg-muted relative flex gap-4 overflow-x-auto px-4 pb-6 border-t-2 border-solid border-gray-200">
           <SortableContext items={[...containers]}>
             {containers.map(
               (containerId) =>
