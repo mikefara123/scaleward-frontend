@@ -1,4 +1,15 @@
-import { TaskStats, TaskStatus } from "./types";
+import { TaskStats, TaskStatus, TaskPriority, TaskType } from "./types";
+import {
+  ChevronDown,
+  Equal,
+  ChevronUp,
+  ChevronsUp,
+  BadgeAlert,
+  CodeXml,
+  PackagePlus,
+  Network,
+  CircleAlert,
+} from "lucide-react";
 
 // Task statuses labels
 export const taskStatusesLabels: Record<TaskStatus, string> = {
@@ -50,3 +61,19 @@ export const taskStatuses: TaskStats[] = [
     value: "cancelled",
   },
 ];
+
+// Task Priority Icons
+export const TaskPriorityIcons: Record<TaskPriority, React.ReactNode> = {
+  low: <ChevronDown className="text-muted-foreground" />,
+  medium: <Equal className="text-blue-500" />,
+  high: <ChevronUp className="text-orange-500" />,
+  critical: <ChevronsUp className="text-red-500" />,
+};
+
+// Task Priority Icons
+export const TaskTypeIcons: Record<TaskType, React.ReactNode> = {
+  issue: <CircleAlert className="text-red-500" />,
+  feature: <CodeXml className="text-green-500" />,
+  optimization: <PackagePlus className="text-blue-500" />,
+  setup: <Network className="text-muted-foreground" />,
+};
