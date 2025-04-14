@@ -23,7 +23,6 @@ export function useRightSidebar() {
   const setContent = useCallback(
     (content: React.ReactNode) => {
       setRightSidebarChildren(content);
-      openRightSidebar();
     },
     [setRightSidebarChildren, openRightSidebar]
   );

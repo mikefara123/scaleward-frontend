@@ -2,8 +2,10 @@
 
 import * as React from "react";
 
+import ChatRoom from "@/app/(dashboard)/chat";
+import { useIsMobile } from "@/app/_hooks/use-mobile";
 import { useRightSidebar } from "@/app/_hooks/use-right-sidebar";
-import { Sidebar } from "@/components/ui/sidebar";
+import { Sidebar, SidebarRail } from "@/components/ui/sidebar";
 
 // This is sample data.
 const data = {
@@ -45,18 +47,22 @@ const data = {
 export function SidebarRight({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
-  const { isOpen, children } = useRightSidebar();
+  const isMobile = useIsMobile();
+  const { isOpen, children, toggleRightSidebar } = useRightSidebar();
+
   return (
     <Sidebar
       collapsible="offcanvas"
       variant="inset"
       side="right"
       width="500px"
+      widthMobile="100%"
       sidebarState={isOpen ? "expanded" : "collapsed"}
       className="top-[var(--header-height)] !h-[calc(100svh-var(--header-height))]"
       {...props}
     >
-      {children}
+      {children || <ChatRoom />}
+      <SidebarRail onClick={toggleRightSidebar} className="cursor-e-resize" />
     </Sidebar>
   );
 }

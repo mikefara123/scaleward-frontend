@@ -21,6 +21,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useRightSidebar } from "@/hooks/use-right-sidebar";
 import { cn } from "@/lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar";
@@ -170,7 +171,11 @@ function Sidebar({
   widthIcon?: string;
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
-
+  const {
+    isOpen: isOpenRightSidebar,
+    toggleRightSidebar,
+    closeRightSidebar,
+  } = useRightSidebar();
   if (collapsible === "none") {
     return (
       <div
@@ -185,15 +190,26 @@ function Sidebar({
       </div>
     );
   }
+  const sideState = sidebarState || state;
+  const mobOpen = side === "left" ? openMobile : isOpenRightSidebar;
+  const mobOpenChange = (value: boolean) => {
+    if (side === "left") {
+      setOpenMobile(value);
+      closeRightSidebar();
+    } else {
+      toggleRightSidebar();
+      setOpenMobile(false);
+    }
+  };
 
   if (isMobile) {
     return (
-      <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
+      <Sheet open={mobOpen} onOpenChange={mobOpenChange} {...props}>
         <SheetContent
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden"
+          className="bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden top-[65px]"
           style={
             {
               "--sidebar-width": widthMobile,
@@ -211,7 +227,6 @@ function Sidebar({
     );
   }
 
-  const sideState = sidebarState || state;
   return (
     <div
       className="group peer text-sidebar-foreground hidden md:block"
@@ -321,7 +336,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "bg-background relative flex w-full flex-1 flex-col",
+        "bg-background relative flex w-full flex-1 flex-col overflow-hidden",
         "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}

@@ -10,7 +10,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="[--header-height:calc(theme(spacing.14))]">
+    <div className="[--header-height:calc(theme(spacing.16))]">
       <SidebarProvider className="flex flex-col" defaultOpen={false}>
         <ProjectStoreInitializer />
         <Header />
@@ -18,7 +18,7 @@ export default function DashboardLayout({
           <SidebarLeft />
           <SidebarInset>
             <DynamicBreadcrumb />
-            <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
+            <div className="flex flex-1 flex-col gap-4 p-4 pt-0 overflow-auto">
               {children}
             </div>
           </SidebarInset>
