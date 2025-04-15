@@ -13,7 +13,7 @@ function KanbanDragOverlay({
   if (typeof window === "undefined" || !activeId) return null;
 
   let data;
-  for (let container in items) {
+  for (const container in items) {
     const temp = items[container as KanbanBoardData["status"]].find(
       (item) => item.id === activeId
     );
