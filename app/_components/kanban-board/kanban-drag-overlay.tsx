@@ -2,13 +2,14 @@ import { createPortal } from "react-dom";
 import { DragOverlay, UniqueIdentifier } from "@dnd-kit/core";
 import KanbanItem from "./kanban-item";
 import { Task } from "@/app/(dashboard)/tasks/types";
+import { KanbanBoardData } from "./kanban-board";
 
 function KanbanDragOverlay({
   activeId,
   items,
 }: Readonly<{
   activeId: UniqueIdentifier | null;
-  items: Record<Task["task_status"], Task[]>;
+  items: Record<KanbanBoardData["status"], KanbanBoardData[]>;
 }>) {
   if (typeof window === "undefined" || !activeId) return null;
 

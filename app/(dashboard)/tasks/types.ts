@@ -46,6 +46,7 @@ export type TaskFilters = Pagination & {
   repository_uuid?: string;
   request_uuid?: string;
   is_parent?: boolean;
+  search?: string;
 };
 
 export type TaskActionsProps = {

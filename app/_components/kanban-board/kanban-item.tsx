@@ -1,41 +1,49 @@
-import { Task } from "@/app/(dashboard)/tasks/types";
 import {
-  AvatarFallback,
   Button,
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
 } from "../ui";
-import { Avatar } from "../ui";
-import {
-  taskPriorities,
-  TaskTypeIcons,
-} from "@/app/(dashboard)/tasks/constants";
-import { Check, Clock, Edit, X } from "lucide-react";
-import { formatDistanceToNowStrict } from "date-fns";
+import { taskPriorities } from "@/app/(dashboard)/tasks/constants";
+import { Edit } from "lucide-react";
 import Assignees from "./assignees";
+import { KanbanBoardData } from "./kanban-board";
+import { DialogTitle } from "@radix-ui/react-dialog";
 
 function KanbanItem({
   data,
   isDragging,
 }: Readonly<{
-  data: Task;
+  data: KanbanBoardData;
   isDragging?: boolean;
 }>) {
   return (
     <Card
       className={`p-3 gap-4 shadow-none ${
-        isDragging ? "cursor-grabbing" : "cursor-pointer"
+        isDragging ? "cursor-move" : "cursor-pointer"
       }`}
     >
       <CardHeader className="px-0">
         <div className="flex flex-row gap-2 justify-between items-center">
           <CardTitle className="line-clamp-1 text-sm">{data.title}</CardTitle>
-          <Button variant="ghost">
-            <Edit className="fill-muted-foreground" color="white" />
-          </Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="ghost">
+                <Edit className="fill-muted-foreground" color="white" />
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>{data.title}</DialogTitle>
+              </DialogHeader>
+            </DialogContent>
+          </Dialog>
         </div>
 
         {data.description && (

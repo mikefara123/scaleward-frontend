@@ -1,10 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "../ui";
 import { Task } from "@/app/(dashboard)/tasks/types";
 import { useSortable } from "@dnd-kit/sortable";
+import { KanbanBoardData } from "./kanban-board";
 
 interface DroppableContainerProps {
-  id: Task["task_status"];
-  items: Task[];
+  id: KanbanBoardData["status"];
+  items: KanbanBoardData[];
   label: string;
   children: React.ReactNode;
 }
@@ -26,7 +27,7 @@ function DroppableContainer({
   return (
     <Card
       ref={setNodeRef}
-      className="min-w-120 pb-0 overflow-hidden shadow-none rounded-none bg-transparent border-none m-0"
+      className="min-w-75 pb-0 overflow-hidden shadow-none rounded-none bg-transparent border-none m-0 sm:min-w-120"
     >
       <CardHeader className="p-0">
         <CardTitle>{label}</CardTitle>

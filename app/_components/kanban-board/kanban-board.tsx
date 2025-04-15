@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { UniqueIdentifier } from "@dnd-kit/core";
 import {
   SortableContext,
@@ -9,49 +9,55 @@ import {
 import DroppableContainer from "./droppable-container";
 import SortableItem from "./sortable-item";
 import { taskStatusesLabels } from "@/app/(dashboard)/tasks/constants";
-import { Task } from "@/app/(dashboard)/tasks/types";
+import { TaskPriority, TaskStatus } from "@/app/(dashboard)/tasks/types";
 import KanbanDragOverlay from "./kanban-drag-overlay";
 import CustomDndContext from "./custom-dnd-context";
+import { User } from "@/app/_types";
+import FilterSet from "../filter-set/filter-set";
 
-function KanbanBoard({ data }: Readonly<{ data: Task[] }>) {
-  const [items, setItems] = useState<Record<Task["task_status"], Task[]>>({
-    toDo: [],
-    inReview: [],
-    pending: [],
-    inProgress: [],
-    completed: [],
-    cancelled: [],
-    clientPending: [],
+export interface KanbanBoardData {
+  id: UniqueIdentifier;
+  title: string;
+  description: string;
+  status: Exclude<TaskStatus, "clientPending">;
+  priority: TaskPriority;
+  assignees?: User[];
+}
+
+function KanbanBoard<
+  TFilter extends Record<string, string | string[] | number | boolean>
+>({
+  data,
+  onStatusChange,
+  filters,
+  setFilters,
+}: Readonly<{
+  data: KanbanBoardData[];
+  onStatusChange: (
+    id: string | number,
+    status: KanbanBoardData["status"]
+  ) => Promise<void>;
+  filters: TFilter;
+  setFilters: React.Dispatch<React.SetStateAction<TFilter>>;
+}>) {
+  const [items, setItems] = useState<
+    Record<KanbanBoardData["status"], KanbanBoardData[]>
+  >({
+    toDo: data.filter((item) => item.status === "toDo") ?? [],
+    inReview: data.filter((item) => item.status === "inReview") ?? [],
+    pending: data.filter((item) => item.status === "pending") ?? [],
+    inProgress: data.filter((item) => item.status === "inProgress") ?? [],
+    completed: data.filter((item) => item.status === "completed") ?? [],
+    cancelled: data.filter((item) => item.status === "cancelled") ?? [],
   });
-  const containers = Object.keys(items) as Task["task_status"][];
+  const containers = Object.keys(items) as KanbanBoardData["status"][];
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
   const [clonedItems, setClonedItems] = useState<Record<
-    Task["task_status"],
-    Task[]
+    KanbanBoardData["status"],
+    KanbanBoardData[]
   > | null>(null);
   const lastOverId = useRef<UniqueIdentifier | null>(null);
   const recentlyMovedToNewContainer = useRef(false);
-
-  useEffect(() => {
-    if (data && data.length > 0)
-      setItems({
-        toDo: data.filter((item) => item.task_status === "toDo") ?? [],
-        inReview:
-          data.filter(
-            (item) =>
-              item.task_status === "clientPending" ||
-              item.task_status === "inReview"
-          ) ?? [],
-        pending: data.filter((item) => item.task_status === "pending") ?? [],
-        inProgress:
-          data.filter((item) => item.task_status === "inProgress") ?? [],
-        completed:
-          data.filter((item) => item.task_status === "completed") ?? [],
-        cancelled:
-          data.filter((item) => item.task_status === "cancelled") ?? [],
-        clientPending: [],
-      });
-  }, [data]);
 
   return (
     <CustomDndContext
@@ -64,37 +70,57 @@ function KanbanBoard({ data }: Readonly<{ data: Task[] }>) {
       setActiveId={setActiveId}
       lastOverId={lastOverId}
       recentlyMovedToNewContainer={recentlyMovedToNewContainer}
+      onStatusChange={onStatusChange}
     >
       <>
+        <FilterSet
+          searchableColumns={[
+            {
+              id: "search",
+              title: "Title",
+            },
+          ]}
+          filterableColumns={[
+            {
+              id: "priority",
+              title: "Priority",
+              options: [
+                { label: "Low", value: "low" },
+                { label: "Medium", value: "medium" },
+                { label: "High", value: "high" },
+                { label: "Critical", value: "critical" },
+              ],
+            },
+          ]}
+          filters={filters}
+          setFilters={setFilters}
+        />
         <div className="h-full bg-muted relative flex gap-4 overflow-x-auto px-4 pb-6 border-t-2 border-solid border-gray-200">
           <SortableContext items={[...containers]}>
-            {containers.map(
-              (containerId) =>
-                containerId !== "clientPending" && (
-                  <DroppableContainer
-                    key={containerId}
-                    id={containerId}
-                    items={items[containerId]}
-                    label={taskStatusesLabels[containerId]}
-                  >
-                    <SortableContext
-                      items={items[containerId]}
-                      strategy={verticalListSortingStrategy}
-                    >
-                      {items[containerId].map((value) => {
-                        return (
-                          <SortableItem
-                            key={value.id}
-                            id={value.id}
-                            data={value}
-                            // isClient={isClient}
-                          />
-                        );
-                      })}
-                    </SortableContext>
-                  </DroppableContainer>
-                )
-            )}
+            {containers.map((containerId) => (
+              <DroppableContainer
+                key={containerId}
+                id={containerId}
+                items={items[containerId]}
+                label={taskStatusesLabels[containerId]}
+              >
+                <SortableContext
+                  items={items[containerId]}
+                  strategy={verticalListSortingStrategy}
+                >
+                  {items[containerId].map((value) => {
+                    return (
+                      <SortableItem
+                        key={value.id}
+                        id={value.id}
+                        data={value}
+                        // isClient={isClient}
+                      />
+                    );
+                  })}
+                </SortableContext>
+              </DroppableContainer>
+            ))}
           </SortableContext>
         </div>
 

@@ -18,22 +18,30 @@ import {
 } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
 import { Task } from "@/app/(dashboard)/tasks/types";
+import { KanbanBoardData } from "./kanban-board";
 
 interface CustomDndContextProps {
   children: React.ReactNode;
   activeId: UniqueIdentifier | null;
-  items: Record<Task["task_status"], Task[]>;
+  items: Record<KanbanBoardData["status"], KanbanBoardData[]>;
   lastOverId: React.RefObject<UniqueIdentifier | null>;
   recentlyMovedToNewContainer: React.RefObject<boolean | null>;
-  containers: Task["task_status"][];
-  clonedItems: Record<Task["task_status"], Task[]> | null;
+  containers: KanbanBoardData["status"][];
+  clonedItems: Record<KanbanBoardData["status"], KanbanBoardData[]> | null;
   setActiveId: React.Dispatch<React.SetStateAction<UniqueIdentifier | null>>;
   setClonedItems: React.Dispatch<
-    React.SetStateAction<Record<Task["task_status"], Task[]> | null>
+    React.SetStateAction<Record<
+      KanbanBoardData["status"],
+      KanbanBoardData[]
+    > | null>
   >;
   setItems: React.Dispatch<
-    React.SetStateAction<Record<Task["task_status"], Task[]>>
+    React.SetStateAction<Record<KanbanBoardData["status"], KanbanBoardData[]>>
   >;
+  onStatusChange: (
+    id: string | number,
+    status: KanbanBoardData["status"]
+  ) => Promise<void>;
 }
 
 function CustomDndContext({
@@ -47,6 +55,7 @@ function CustomDndContext({
   setActiveId,
   setClonedItems,
   setItems,
+  onStatusChange,
 }: Readonly<CustomDndContextProps>) {
   const sensors = useSensors(
     useSensor(MouseSensor, {
@@ -84,7 +93,7 @@ function CustomDndContext({
 
       if (overId != null) {
         if (overId in items) {
-          const containerItems = items[overId as Task["task_status"]];
+          const containerItems = items[overId as KanbanBoardData["status"]];
 
           // If a container is matched and it contains items (columns 'A', 'B', 'C')
           if (containerItems.length > 0) {
@@ -127,8 +136,8 @@ function CustomDndContext({
 
   const findContainer = (
     id: UniqueIdentifier
-  ): Task["task_status"] | undefined => {
-    if (id in items) return id as Task["task_status"];
+  ): KanbanBoardData["status"] | undefined => {
+    if (id in items) return id as KanbanBoardData["status"];
 
     return containers.find(
       (key) => !!items[key].find((item) => item.id === id)
@@ -235,24 +244,19 @@ function CustomDndContext({
       return;
     }
 
-    // const isInOwnContainer =
-    //   items[activeContainer].find((item) => item.id === active.id)
-    //     ?.task_status === activeContainer;
+    const isInOwnContainer =
+      items[activeContainer].find((item) => item.id === active.id)?.status ===
+      activeContainer;
 
-    // if (!isInOwnContainer) {
-    //   try {
-    //     await updateTask({
-    //       uuid: items[activeContainer].find((item) => item.id === active.id)
-    //         ?.uuid,
-    //       task_status: activeContainer,
-    //       project__uuid: uuid,
-    //     }).unwrap();
-    //     setActiveId(null);
-    //     return;
-    //   } catch (error) {
-    //     onDragCancel();
-    //   }
-    // }
+    if (!isInOwnContainer) {
+      try {
+        await onStatusChange(active.id, activeContainer);
+        setActiveId(null);
+        return;
+      } catch (error) {
+        handleDragCancel();
+      }
+    }
 
     const overId = over?.id;
 

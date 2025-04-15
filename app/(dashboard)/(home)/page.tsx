@@ -16,6 +16,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import TaskStatistics from "../tasks/components/tasks-statistics";
 import KanbanBoard from "@/app/_components/kanban-board/kanban-board";
 import { Columns4, Table } from "lucide-react";
+import FilterSet from "@/app/_components/filter-set/filter-set";
 
 export default function Home() {
   const { activeProject } = useProjectStore();
@@ -23,6 +24,12 @@ export default function Home() {
     project__uuid: "",
     page: 1,
     limit: 10,
+  });
+
+  const [KanabanFilters, setKanbanFilters] = useState<TaskFilters>({
+    page: 1,
+    project__uuid: "",
+    limit: 100,
   });
 
   // Prevent infinite loop from multiple filter changes
@@ -124,110 +131,122 @@ export default function Home() {
   return (
     <div className="container flex flex-col gap-6 mx-auto py-6 flex-1">
       <TaskStatistics />
-      <div className="flex-1 flex flex-col">
-        <Tabs defaultValue="table" className="flex-1 flex flex-col">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold">{activeProject.name} Tasks</h1>
-            <TabsList className="grid grid-cols-2">
-              <TabsTrigger value="table">
-                <Table />
-              </TabsTrigger>
-              <TabsTrigger value="kanban">
-                <Columns4 />
-              </TabsTrigger>
-            </TabsList>
-          </div>
-          <TabsContent value="table">
-            <DataTable
-              columns={columns}
-              data={tasks}
-              pageCount={pageCount}
-              onPaginationChange={(pageIndex: number, pageSize: number) => {
-                if (isUpdatingFilters.current) return;
+      <Tabs defaultValue="table" className="flex-1 flex flex-col">
+        <div className="flex items-center justify-between mb-6">
+          <h1 className="text-2xl font-bold">{activeProject.name} Tasks</h1>
+          <TabsList className="grid grid-cols-2">
+            <TabsTrigger value="table">
+              <Table />
+            </TabsTrigger>
+            <TabsTrigger value="kanban">
+              <Columns4 />
+            </TabsTrigger>
+          </TabsList>
+        </div>
 
-                // Map from 0-based to 1-based pagination
-                handleFiltersChange({
-                  page: pageIndex + 1,
-                  limit: pageSize,
-                });
-              }}
-              onFiltersChange={(columnFilters: ColumnFiltersState) => {
-                if (isUpdatingFilters.current) return;
+        <TabsContent value="table">
+          <DataTable
+            columns={columns}
+            data={tasks}
+            pageCount={pageCount}
+            onPaginationChange={(pageIndex: number, pageSize: number) => {
+              if (isUpdatingFilters.current) return;
 
-                const newFilters: Partial<TaskFilters> = {};
+              // Map from 0-based to 1-based pagination
+              handleFiltersChange({
+                page: pageIndex + 1,
+                limit: pageSize,
+              });
+            }}
+            onFiltersChange={(columnFilters: ColumnFiltersState) => {
+              if (isUpdatingFilters.current) return;
 
-                // Map column filters to API filters
-                columnFilters.forEach((filter) => {
-                  const { id, value } = filter;
-                  switch (id) {
-                    case "priority":
-                      newFilters.priority = value as Task["priority"];
-                      break;
-                    case "task_type":
-                      // Handle task_type filter if needed
-                      break;
-                    case "task_status":
-                      newFilters.task_status = value as Task["task_status"];
-                      break;
-                    case "title":
-                      // Handle title search if needed
-                      break;
-                  }
-                });
+              const newFilters: Partial<TaskFilters> = {};
 
-                handleFiltersChange(newFilters);
-              }}
-              searchableColumns={[
-                {
-                  id: "title",
-                  title: "Title",
-                },
-              ]}
-              filterableColumns={[
-                {
-                  id: "priority",
-                  title: "Priority",
-                  options: [
-                    { label: "Low", value: "low" },
-                    { label: "Medium", value: "medium" },
-                    { label: "High", value: "high" },
-                    { label: "Critical", value: "critical" },
-                  ],
-                },
-                {
-                  id: "task_type",
-                  title: "Type",
-                  options: [
-                    { label: "Feature", value: "feature" },
-                    { label: "Issue", value: "issue" },
-                    { label: "Optimization", value: "optimization" },
-                    { label: "Setup", value: "setup" },
-                  ],
-                },
-                {
-                  id: "task_status",
-                  title: "Status",
-                  options: [
-                    { label: "To Do", value: "toDo" },
-                    { label: "In Progress", value: "inProgress" },
-                    { label: "In Review", value: "inReview" },
-                    { label: "Client Pending", value: "clientPending" },
-                    { label: "Pending", value: "pending" },
-                    { label: "Completed", value: "completed" },
-                    { label: "Cancelled", value: "cancelled" },
-                  ],
-                },
-              ]}
-              projectId={activeProject.uuid}
-              onTaskCreated={handleTaskCreated}
-            />
-          </TabsContent>
+              // Map column filters to API filters
+              columnFilters.forEach((filter) => {
+                const { id, value } = filter;
+                switch (id) {
+                  case "priority":
+                    newFilters.priority = value as Task["priority"];
+                    break;
+                  case "task_type":
+                    // Handle task_type filter if needed
+                    break;
+                  case "task_status":
+                    newFilters.task_status = value as Task["task_status"];
+                    break;
+                  case "title":
+                    // Handle title search if needed
+                    break;
+                }
+              });
 
-          <TabsContent value="kanban">
-            <KanbanBoard data={tasks} />
-          </TabsContent>
-        </Tabs>
-      </div>
+              handleFiltersChange(newFilters);
+            }}
+            searchableColumns={[
+              {
+                id: "title",
+                title: "Title",
+              },
+            ]}
+            filterableColumns={[
+              {
+                id: "priority",
+                title: "Priority",
+                options: [
+                  { label: "Low", value: "low" },
+                  { label: "Medium", value: "medium" },
+                  { label: "High", value: "high" },
+                  { label: "Critical", value: "critical" },
+                ],
+              },
+              {
+                id: "task_type",
+                title: "Type",
+                options: [
+                  { label: "Feature", value: "feature" },
+                  { label: "Issue", value: "issue" },
+                  { label: "Optimization", value: "optimization" },
+                  { label: "Setup", value: "setup" },
+                ],
+              },
+              {
+                id: "task_status",
+                title: "Status",
+                options: [
+                  { label: "To Do", value: "toDo" },
+                  { label: "In Progress", value: "inProgress" },
+                  { label: "In Review", value: "inReview" },
+                  { label: "Client Pending", value: "clientPending" },
+                  { label: "Pending", value: "pending" },
+                  { label: "Completed", value: "completed" },
+                  { label: "Cancelled", value: "cancelled" },
+                ],
+              },
+            ]}
+            projectId={activeProject.uuid}
+            onTaskCreated={handleTaskCreated}
+          />
+        </TabsContent>
+
+        <TabsContent value="kanban" className="flex flex-col gap-4">
+          <KanbanBoard
+            data={[
+              ...tasks.map((item) => ({
+                ...item,
+                status:
+                  item.task_status === "clientPending"
+                    ? "inReview"
+                    : item.task_status,
+              })),
+            ]}
+            onStatusChange={async () => {}}
+            filters={KanabanFilters}
+            setFilters={setKanbanFilters}
+          />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
