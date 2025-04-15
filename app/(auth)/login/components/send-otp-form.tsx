@@ -77,7 +77,7 @@ export function SendOtpForm() {
               <Input
                 id="email"
                 type="email"
-                placeholder="m@example.com"
+                placeholder="Enter your email"
                 className={errors.email ? "border-destructive" : ""}
                 disabled={isPending}
                 {...register("email")}
