@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 type RightSidebarState = {
   isOpen: boolean;
@@ -11,16 +11,17 @@ type RightSidebarState = {
 
 export const useSidebarStore = create<RightSidebarState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       isOpen: false,
       children: null,
-      toggleRightSidebar: () => set((state) => ({ isOpen: !state.isOpen })),
+      toggleRightSidebar: () => set({ isOpen: !get().isOpen }),
       setRightSidebarOpen: (isOpen) => set({ isOpen }),
       setRightSidebarChildren: (children) => set({ children }),
     }),
     {
-      name: "right-sidebar-storage",
+      name: "right-sidebar",
       partialize: (state) => ({ isOpen: state.isOpen }),
+      storage: createJSONStorage(() => localStorage),
     }
   )
 );

@@ -10,20 +10,18 @@ import { Button, useSidebar } from "@/components/ui";
 
 export function Header() {
   const { toggleSidebar } = useSidebar();
-  const { isOpen, setContent, closeRightSidebar } = useRightSidebar();
+  const { setContent, toggleRightSidebar, isOpen } = useRightSidebar();
 
   const openChatSidebar = () => {
     setContent(<ChatRoom />);
-    if (isOpen) {
-      closeRightSidebar();
-    }
+    toggleRightSidebar();
   };
   return (
-    <header className="flex sticky top-0 z-50 w-full items-center border-b bg-background">
+    <header className="flex sticky top-0 z-52 w-full items-center border-b bg-background pointer-events-auto">
       <div className="flex h-[var(--header-height)] w-full items-center justify-between gap-2 px-4">
         <div className="flex items-center gap-2">
           <Button
-            className="h-8 w-8"
+            className="size-8"
             variant="ghost"
             size="icon"
             onClick={toggleSidebar}
@@ -35,7 +33,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <NavUser />
           <Button
-            className="h-8 w-8"
+            className="size-8"
             variant="ghost"
             size="icon"
             onClick={openChatSidebar}
