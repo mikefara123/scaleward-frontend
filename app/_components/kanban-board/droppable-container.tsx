@@ -1,5 +1,4 @@
 import { Card, CardContent, CardHeader, CardTitle } from "../ui";
-import { Task } from "@/app/(dashboard)/tasks/types";
 import { useSortable } from "@dnd-kit/sortable";
 import { KanbanBoardData } from "./kanban-board";
 

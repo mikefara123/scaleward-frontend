@@ -16,7 +16,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import TaskStatistics from "../tasks/components/tasks-statistics";
 import KanbanBoard from "@/app/_components/kanban-board/kanban-board";
 import { Columns4, Table } from "lucide-react";
-import FilterSet from "@/app/_components/filter-set/filter-set";
 
 export default function Home() {
   const { activeProject } = useProjectStore();

@@ -4,7 +4,6 @@ import {
   Equal,
   ChevronUp,
   ChevronsUp,
-  BadgeAlert,
   CodeXml,
   PackagePlus,
   Network,

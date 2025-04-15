@@ -1,8 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
 import KanbanItem from "./kanban-item";
-import { Task } from "@/app/(dashboard)/tasks/types";
 import { KanbanBoardData } from "./kanban-board";
 
 // import { routes } from "routes/routes";

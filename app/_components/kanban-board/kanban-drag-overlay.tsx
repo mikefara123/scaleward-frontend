@@ -1,7 +1,6 @@
 import { createPortal } from "react-dom";
 import { DragOverlay, UniqueIdentifier } from "@dnd-kit/core";
 import KanbanItem from "./kanban-item";
-import { Task } from "@/app/(dashboard)/tasks/types";
 import { KanbanBoardData } from "./kanban-board";
 
 function KanbanDragOverlay({
@@ -15,7 +14,7 @@ function KanbanDragOverlay({
 
   let data;
   for (let container in items) {
-    const temp = items[container as Task["task_status"]].find(
+    const temp = items[container as KanbanBoardData["status"]].find(
       (item) => item.id === activeId
     );
     data = data ?? temp;

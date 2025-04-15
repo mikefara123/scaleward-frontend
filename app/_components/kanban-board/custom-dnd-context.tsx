@@ -17,7 +17,6 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
-import { Task } from "@/app/(dashboard)/tasks/types";
 import { KanbanBoardData } from "./kanban-board";
 
 interface CustomDndContextProps {
