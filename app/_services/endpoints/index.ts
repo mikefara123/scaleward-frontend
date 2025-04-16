@@ -5,6 +5,7 @@ import packages from "./packages";
 import projects from "./projects";
 import stripe from "./stripe";
 import tasks from "./tasks";
+import requests from "./requests";
 
 const endpoints = {
   accounts,
@@ -14,6 +15,7 @@ const endpoints = {
   billings,
   tasks,
   stripe,
+  requests,
 };
 
 export default endpoints;

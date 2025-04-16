@@ -3,11 +3,14 @@ const queryKeys = {
     list: "projects",
     assignedUserRole: "assigned-user-role",
   },
-  profile: "profile",
+  requests: {
+    list: "requests",
+  },
   tasks: {
     list: "tasks",
     statistics: "tasks/statistics",
   },
+  profile: "profile",
   packages: "packages",
   checkoutSuccess: "checkout-success",
 };
