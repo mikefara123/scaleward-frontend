@@ -1,4 +1,4 @@
-const prefix = "/ezpzrequests/requests/";
+const prefix = "/ezpzrequests/requests";
 
 const requests = {
   list: `${prefix}`,
@@ -10,6 +10,7 @@ const requests = {
   uploadAttachment: (uuid: string) => `${prefix}/${uuid}/attachments/upload`,
   deleteAttachment: (uuid: string, attachmentUuid: string) =>
     `${prefix}/${uuid}/attachments/${attachmentUuid}`,
+  statistics: `${prefix}/statistics`,
 };
 
 export default requests;

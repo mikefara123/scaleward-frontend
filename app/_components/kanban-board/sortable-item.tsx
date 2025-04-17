@@ -6,14 +6,18 @@ import { KanbanBoardData } from "./kanban-board";
 
 // import { routes } from "routes/routes";
 
-function SortableItem({
+function SortableItem<TEditComponentProps>({
   id,
   data,
-}: // isClient,
-Readonly<{
+  renderEditComponent,
+  isClient,
+  onClick,
+}: Readonly<{
   id: number | string;
   data: KanbanBoardData;
-  // isClient?: boolean;
+  renderEditComponent?: (props: TEditComponentProps) => React.ReactNode;
+  isClient?: boolean;
+  onClick?: (uuid: string) => void;
 }>) {
   const {
     attributes,
@@ -27,24 +31,18 @@ Readonly<{
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    // opacity: !isClient && isDragging ? 0.4 : 1,
-    opacity: isDragging ? 0.4 : 1,
+    opacity: !isClient && isDragging ? 0.4 : 1,
   };
-
-  // const { push } = useRouter();
 
   return (
     <div
-      // ref={isClient ? undefined : setNodeRef}
-      ref={setNodeRef}
+      ref={isClient ? undefined : setNodeRef}
       style={style}
-      // onClick={() => {
-      //   push(routes.pages.tasks(data.uuid));
-      // }}
+      onClick={() => onClick?.(data.uuid)}
       {...attributes}
       {...listeners}
     >
-      <KanbanItem data={data} />
+      <KanbanItem data={data} renderEditComponent={renderEditComponent} />
     </div>
   );
 }

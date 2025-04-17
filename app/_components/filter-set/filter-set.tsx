@@ -1,3 +1,4 @@
+import useDebounce from "@/app/_hooks/use-debounce";
 import {
   Button,
   DropdownMenu,
@@ -9,6 +10,7 @@ import {
   Input,
 } from "@/components/ui";
 import { X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 function checkHasFilter<TFilter>(
   filters: TFilter,
@@ -42,6 +44,36 @@ function FilterSet<
   filters: TFilter;
   setFilters: React.Dispatch<React.SetStateAction<TFilter>>;
 }>) {
+  const [searchableTerms, setSearchableTerms] = useState<
+    { id: keyof TFilter; value: string }[] | undefined
+  >(
+    searchableColumns?.map((item) => ({
+      id: item.id,
+      value: filters[item.id] as string,
+    }))
+  );
+
+  const debouncedSearchableTerms = useDebounce(searchableTerms, 500);
+
+  useEffect(() => {
+    if (debouncedSearchableTerms) {
+      let searchableDebouncedvalues: any = {};
+      debouncedSearchableTerms.forEach((item) => {
+        searchableDebouncedvalues[item.id] = item.value;
+      });
+
+      setFilters((prev) => {
+        const temp = { ...prev, ...searchableDebouncedvalues };
+
+        searchableColumns?.forEach(
+          (column) => temp[column.id] === "" && delete temp[column.id]
+        );
+
+        return temp;
+      });
+    }
+  }, [debouncedSearchableTerms, setFilters]);
+
   const isFiltered =
     checkHasFilter(filters, searchableColumns) ||
     checkHasFilter(filters, filterableColumns);
@@ -49,22 +81,19 @@ function FilterSet<
   return (
     <div className="flex flex-col space-y-2 md:flex-row md:items-center md:justify-between md:space-y-0">
       <div className="flex flex-1 items-center space-x-2">
-        {searchableColumns?.map((column) => (
+        {searchableColumns?.map((column, index) => (
           <Input
             key={column.id as string}
             placeholder={`Search ${column.title}...`}
-            value={(filters[column.id] as string) ?? ""}
+            value={(searchableTerms?.[index]?.value as string) ?? ""}
             onChange={(event) =>
-              setFilters((prev) => {
-                const temp = {
-                  ...prev,
-                  [column.id]: event.target.value,
-                };
-
-                if (temp[column.id] === "") delete temp[column.id];
-
-                return temp;
-              })
+              setSearchableTerms((prev) =>
+                prev?.map((item) =>
+                  item.id === column.id
+                    ? { ...item, value: event.target.value }
+                    : item
+                )
+              )
             }
             className="h-8 w-[150px] lg:w-[250px]"
           />
@@ -100,10 +129,12 @@ function FilterSet<
                                   ...(prev[column.id] as string[]),
                                   option.value,
                                 ],
+                                offset: 0,
                               }
                             : {
                                 ...prev,
                                 [column.id]: [option.value],
+                                offset: 0,
                               }
                         );
                       } else {
@@ -115,9 +146,10 @@ function FilterSet<
                               [column.id]: filterValues.filter(
                                 (value) => value !== option.value
                               ),
+                              offset: 0,
                             };
                           else {
-                            const temp = { ...prev };
+                            const temp = { ...prev, offset: 0 };
                             delete temp[column.id];
                             return temp;
                           }
@@ -136,15 +168,18 @@ function FilterSet<
         {isFiltered && (
           <Button
             variant="ghost"
-            onClick={() =>
+            onClick={() => {
               setFilters((prev) => {
                 const temp = { ...prev };
                 searchableColumns?.forEach((column) => delete temp[column.id]);
                 filterableColumns?.forEach((column) => delete temp[column.id]);
 
                 return temp;
-              })
-            }
+              });
+              setSearchableTerms(
+                searchableColumns?.map((item) => ({ id: item.id, value: "" }))
+              );
+            }}
             className="h-8 px-2 lg:px-3"
           >
             Reset

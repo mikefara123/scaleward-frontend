@@ -38,8 +38,11 @@ interface CustomDndContextProps {
     React.SetStateAction<Record<KanbanBoardData["status"], KanbanBoardData[]>>
   >;
   onStatusChange: (
-    id: string | number,
-    status: KanbanBoardData["status"]
+    data: {
+      uuid: string;
+      status: KanbanBoardData["status"];
+    },
+    options?: { onSuccess: () => void; onError: () => void }
   ) => Promise<void>;
 }
 
@@ -246,15 +249,26 @@ function CustomDndContext({
     const isInOwnContainer =
       items[activeContainer].find((item) => item.id === active.id)?.status ===
       activeContainer;
+    const activeItem = items[activeContainer].find(
+      (item) => item.id === active.id
+    );
 
-    if (!isInOwnContainer) {
-      try {
-        await onStatusChange(active.id, activeContainer);
-        setActiveId(null);
-        return;
-      } catch (error) {
-        handleDragCancel();
-      }
+    if (!isInOwnContainer && activeItem) {
+      await onStatusChange(
+        {
+          uuid: activeItem.uuid,
+          status: activeContainer,
+        },
+        {
+          onSuccess: () => {
+            setActiveId(null);
+          },
+          onError: () => {
+            handleDragCancel();
+          },
+        }
+      );
+      return;
     }
 
     const overId = over?.id;

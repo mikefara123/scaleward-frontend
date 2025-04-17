@@ -5,6 +5,8 @@ const queryKeys = {
   },
   requests: {
     list: "requests",
+    detail: "requests/detail",
+    statistics: "requests/statistics",
   },
   tasks: {
     list: "tasks",

@@ -44,10 +44,13 @@ interface DataTableProps<TData, TValue> {
     }[];
   }[];
   pageCount?: number;
+  projectId?: string;
+  pageSize?: number;
+  pageIndex?: number;
   onPaginationChange?: (pageIndex: number, pageSize: number) => void;
   onFiltersChange?: (filters: ColumnFiltersState) => void;
-  projectId?: string;
   onTaskCreated?: () => void;
+  onRowClick?: (data: TData) => void;
 }
 
 export function DataTable<TData, TValue>({
@@ -56,10 +59,13 @@ export function DataTable<TData, TValue>({
   searchableColumns = [],
   filterableColumns = [],
   pageCount = 0,
-  onPaginationChange,
-  onFiltersChange,
   projectId,
+  pageSize = 10,
+  pageIndex = 0,
+  onFiltersChange,
+  onPaginationChange,
   onTaskCreated,
+  onRowClick,
 }: DataTableProps<TData, TValue>) {
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
@@ -75,8 +81,8 @@ export function DataTable<TData, TValue>({
 
   // Initialize pagination state
   const [pagination, setPagination] = React.useState({
-    pageIndex: 0,
-    pageSize: 10,
+    pageIndex: pageIndex,
+    pageSize: pageSize,
   });
 
   // Call onFiltersChange when columnFilters change
@@ -177,6 +183,8 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
+                  onClick={() => onRowClick?.(row.original)}
+                  className="cursor-pointer"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>

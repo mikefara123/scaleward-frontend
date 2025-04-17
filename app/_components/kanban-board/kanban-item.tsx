@@ -16,12 +16,14 @@ import Assignees from "./assignees";
 import { KanbanBoardData } from "./kanban-board";
 import { DialogTitle } from "@radix-ui/react-dialog";
 
-function KanbanItem({
+function KanbanItem<TEditComponentProps>({
   data,
   isDragging,
+  renderEditComponent,
 }: Readonly<{
   data: KanbanBoardData;
   isDragging?: boolean;
+  renderEditComponent?: (props: TEditComponentProps) => React.ReactNode;
 }>) {
   return (
     <Card
@@ -32,18 +34,15 @@ function KanbanItem({
       <CardHeader className="px-0">
         <div className="flex flex-row gap-2 justify-between items-center">
           <CardTitle className="line-clamp-1 text-sm">{data.title}</CardTitle>
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="ghost">
-                <Edit className="fill-muted-foreground" color="white" />
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>{data.title}</DialogTitle>
-              </DialogHeader>
-            </DialogContent>
-          </Dialog>
+          {renderEditComponent &&
+            renderEditComponent({
+              request: data,
+              trigger: (
+                <Button variant="ghost" size="sm" className="h-8">
+                  <Edit className="fill-muted-foreground stroke-white" />
+                </Button>
+              ),
+            } as TEditComponentProps)}
         </div>
 
         {data.description && (

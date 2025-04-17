@@ -17,6 +17,7 @@ import FilterSet from "../filter-set/filter-set";
 
 export interface KanbanBoardData {
   id: UniqueIdentifier;
+  uuid: string;
   title: string;
   description: string;
   status: Exclude<TaskStatus, "clientPending">;
@@ -24,31 +25,34 @@ export interface KanbanBoardData {
   assignees?: User[];
 }
 
-function KanbanBoard<
-  TFilter extends Record<string, string | string[] | number | boolean>
->({
+function KanbanBoard<TEditComponentProps>({
   data,
+  isClient,
   onStatusChange,
-  filters,
-  setFilters,
+  renderEditComponent,
+  onItemClick,
 }: Readonly<{
-  data: KanbanBoardData[];
+  data: KanbanBoardData[] | undefined;
+  isClient?: boolean;
+  renderEditComponent?: (props: TEditComponentProps) => React.ReactNode;
+  onItemClick?: (uuid: string) => void;
   onStatusChange: (
-    id: string | number,
-    status: KanbanBoardData["status"]
+    data: {
+      uuid: string;
+      status: KanbanBoardData["status"];
+    },
+    options?: { onSuccess: () => void; onError: () => void }
   ) => Promise<void>;
-  filters: TFilter;
-  setFilters: React.Dispatch<React.SetStateAction<TFilter>>;
 }>) {
   const [items, setItems] = useState<
     Record<KanbanBoardData["status"], KanbanBoardData[]>
   >({
-    toDo: data.filter((item) => item.status === "toDo") ?? [],
-    inReview: data.filter((item) => item.status === "inReview") ?? [],
-    pending: data.filter((item) => item.status === "pending") ?? [],
-    inProgress: data.filter((item) => item.status === "inProgress") ?? [],
-    completed: data.filter((item) => item.status === "completed") ?? [],
-    cancelled: data.filter((item) => item.status === "cancelled") ?? [],
+    toDo: data?.filter((item) => item.status === "toDo") ?? [],
+    inReview: data?.filter((item) => item.status === "inReview") ?? [],
+    pending: data?.filter((item) => item.status === "pending") ?? [],
+    inProgress: data?.filter((item) => item.status === "inProgress") ?? [],
+    completed: data?.filter((item) => item.status === "completed") ?? [],
+    cancelled: data?.filter((item) => item.status === "cancelled") ?? [],
   });
   const containers = Object.keys(items) as KanbanBoardData["status"][];
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
@@ -73,28 +77,6 @@ function KanbanBoard<
       onStatusChange={onStatusChange}
     >
       <>
-        <FilterSet
-          searchableColumns={[
-            {
-              id: "search",
-              title: "Title",
-            },
-          ]}
-          filterableColumns={[
-            {
-              id: "priority",
-              title: "Priority",
-              options: [
-                { label: "Low", value: "low" },
-                { label: "Medium", value: "medium" },
-                { label: "High", value: "high" },
-                { label: "Critical", value: "critical" },
-              ],
-            },
-          ]}
-          filters={filters}
-          setFilters={setFilters}
-        />
         <div className="h-full bg-muted relative flex gap-4 overflow-x-auto px-4 pb-6 border-t-2 border-solid border-gray-200">
           <SortableContext items={[...containers]}>
             {containers.map((containerId) => (
@@ -114,7 +96,11 @@ function KanbanBoard<
                         key={value.id}
                         id={value.id}
                         data={value}
-                        // isClient={isClient}
+                        isClient={isClient}
+                        renderEditComponent={
+                          isClient ? undefined : renderEditComponent
+                        }
+                        onClick={onItemClick}
                       />
                     );
                   })}

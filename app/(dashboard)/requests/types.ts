@@ -42,12 +42,13 @@ export type Request = {
   complexity: RequestComplexity;
   request_type: RequestType;
   estimation_lower_bound: number;
-  esatimation_upper_bound: number;
+  estimation_upper_bound: number;
   attachments: RequestAttachment[];
   created_at: string;
   updated_at: string;
 };
 
+// Create request input
 export type CreateRequestInput = {
   project__uuid: string;
   project: number;
@@ -57,10 +58,40 @@ export type CreateRequestInput = {
   attachments?: string[];
 };
 
+// Request filters
 export type RequestFilters = Pagination & {
   project__uuid?: string;
   status?: string;
   priority?: string;
   ordering?: string;
   search?: string;
+};
+
+// Request statistics
+export type RequestStatistics = {
+  toDo: number;
+  inReview: number;
+  pending: number;
+  inProgress: number;
+  completed: number;
+  cancelled: number;
+};
+
+// Parameters for fetching statistics
+export type RequestStatisticsParams = {
+  project__uuid: string;
+};
+
+// Update request input
+export type UpdateRequestInput = {
+  project__uuid: string;
+  uuid: string;
+  title?: string;
+  description?: string;
+  priority?: string;
+  status?: string;
+  complexity?: string;
+  request_type?: string;
+  estimation_lower_bound?: number;
+  estimation_upper_bound?: number;
 };
