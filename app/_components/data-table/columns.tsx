@@ -31,6 +31,8 @@ const TypeBadge = ({ type }: { type: Task["task_type"] }) => {
     issue: `${baseClasses} bg-red-100 text-red-800`,
     optimization: `${baseClasses} bg-blue-100 text-blue-800`,
     setup: `${baseClasses} bg-gray-100 text-gray-800`,
+    bug: `${baseClasses} bg-orange-100 text-orange-800`,
+    other: `${baseClasses} bg-gray-100 text-gray-800`,
   };
 
   return <span className={typeClasses[type] || baseClasses}>{type}</span>;

@@ -27,13 +27,13 @@ export interface KanbanBoardData {
 
 function KanbanBoard<TEditComponentProps>({
   data,
-  isClient,
+  hasDndPermission = true,
   onStatusChange,
   renderEditComponent,
   onItemClick,
 }: Readonly<{
   data: KanbanBoardData[] | undefined;
-  isClient?: boolean;
+  hasDndPermission?: boolean;
   renderEditComponent?: (props: TEditComponentProps) => React.ReactNode;
   onItemClick?: (uuid: string) => void;
   onStatusChange: (
@@ -96,10 +96,8 @@ function KanbanBoard<TEditComponentProps>({
                         key={value.id}
                         id={value.id}
                         data={value}
-                        isClient={isClient}
-                        renderEditComponent={
-                          isClient ? undefined : renderEditComponent
-                        }
+                        hasDndPermission={hasDndPermission}
+                        renderEditComponent={renderEditComponent}
                         onClick={onItemClick}
                       />
                     );

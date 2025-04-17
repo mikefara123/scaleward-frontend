@@ -28,7 +28,7 @@ import { useRouter } from "next/navigation";
 
 export default function Home() {
   const { activeProject } = useProjectStore();
-  const { isClient } = usePermissions();
+  const { isProjectManager } = usePermissions();
   const [filters, setFilters] = useState<RequestFilters>({
     project__uuid: "",
     offset: 0,
@@ -96,44 +96,45 @@ export default function Home() {
   const totalCount = data?.result.count || 0;
   const pageCount = Math.ceil(totalCount / filters.limit);
 
-  const filterableColumns =
-    tab === "table"
-      ? [
-          {
-            id: "priority",
-            title: "Priority",
-            options: [
-              { label: "Low", value: "low" },
-              { label: "Medium", value: "medium" },
-              { label: "High", value: "high" },
-              { label: "Critical", value: "critical" },
-            ],
-          },
-          {
-            id: "status",
-            title: "Status",
-            options: [
-              { label: "To Do", value: "toDo" },
-              { label: "In Progress", value: "inProgress" },
-              { label: "In Review", value: "inReview" },
-              { label: "Pending", value: "pending" },
-              { label: "Completed", value: "completed" },
-              { label: "Cancelled", value: "cancelled" },
-            ],
-          },
-        ]
-      : [
-          {
-            id: "priority",
-            title: "Priority",
-            options: [
-              { label: "Low", value: "low" },
-              { label: "Medium", value: "medium" },
-              { label: "High", value: "high" },
-              { label: "Critical", value: "critical" },
-            ],
-          },
-        ];
+  const filterableColumns = [
+    {
+      id: "priority",
+      title: "Priority",
+      options: [
+        { label: "Low", value: "low" },
+        { label: "Medium", value: "medium" },
+        { label: "High", value: "high" },
+        { label: "Critical", value: "critical" },
+      ],
+    },
+    {
+      id: "request_type",
+      title: "Type",
+      options: [
+        { label: "Issue", value: "issue" },
+        { label: "Feature", value: "feature" },
+        { label: "Optimization", value: "optimization" },
+        { label: "Setup", value: "setup" },
+        { label: "Bug", value: "bug" },
+        { label: "Other", value: "other" },
+      ],
+    },
+  ];
+
+  if (tab === "table") {
+    filterableColumns.push({
+      id: "status",
+      title: "Status",
+      options: [
+        { label: "To Do", value: "toDo" },
+        { label: "In Progress", value: "inProgress" },
+        { label: "In Review", value: "inReview" },
+        { label: "Pending", value: "pending" },
+        { label: "Completed", value: "completed" },
+        { label: "Cancelled", value: "cancelled" },
+      ],
+    });
+  }
 
   return (
     <div className="container flex flex-col gap-6 mx-auto py-6 flex-1">
@@ -196,16 +197,20 @@ export default function Home() {
             <TabsContent value="kanban" className="flex flex-col gap-4">
               <KanbanBoard
                 data={requests}
-                isClient={isClient}
+                hasDndPermission={!!isProjectManager}
                 onStatusChange={async (data, options) => {
                   updateRequest(
                     { project__uuid: activeProject.uuid, ...data },
                     options
                   );
                 }}
-                renderEditComponent={(props: UpdateRequestDialogProps) => (
-                  <UpdateRequestDialog {...props} />
-                )}
+                renderEditComponent={
+                  isProjectManager
+                    ? (props: UpdateRequestDialogProps) => (
+                        <UpdateRequestDialog {...props} />
+                      )
+                    : undefined
+                }
                 onItemClick={(uuid) => push(`/requests/${uuid}`)}
               />
             </TabsContent>

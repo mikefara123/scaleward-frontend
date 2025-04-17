@@ -10,13 +10,13 @@ function SortableItem<TEditComponentProps>({
   id,
   data,
   renderEditComponent,
-  isClient,
+  hasDndPermission,
   onClick,
 }: Readonly<{
   id: number | string;
   data: KanbanBoardData;
   renderEditComponent?: (props: TEditComponentProps) => React.ReactNode;
-  isClient?: boolean;
+  hasDndPermission?: boolean;
   onClick?: (uuid: string) => void;
 }>) {
   const {
@@ -31,12 +31,12 @@ function SortableItem<TEditComponentProps>({
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    opacity: !isClient && isDragging ? 0.4 : 1,
+    opacity: hasDndPermission && isDragging ? 0.4 : 1,
   };
 
   return (
     <div
-      ref={isClient ? undefined : setNodeRef}
+      ref={hasDndPermission ? setNodeRef : undefined}
       style={style}
       onClick={() => onClick?.(data.uuid)}
       {...attributes}
