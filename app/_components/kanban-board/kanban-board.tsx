@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { UniqueIdentifier } from "@dnd-kit/core";
 import {
   SortableContext,
@@ -13,7 +13,6 @@ import { TaskPriority, TaskStatus } from "@/app/(dashboard)/tasks/types";
 import KanbanDragOverlay from "./kanban-drag-overlay";
 import CustomDndContext from "./custom-dnd-context";
 import { User } from "@/app/_types";
-import FilterSet from "../filter-set/filter-set";
 
 export interface KanbanBoardData {
   id: UniqueIdentifier;
@@ -60,8 +59,20 @@ function KanbanBoard<TEditComponentProps>({
     KanbanBoardData["status"],
     KanbanBoardData[]
   > | null>(null);
+
   const lastOverId = useRef<UniqueIdentifier | null>(null);
   const recentlyMovedToNewContainer = useRef(false);
+
+  useEffect(() => {
+    setItems({
+      toDo: data?.filter((item) => item.status === "toDo") ?? [],
+      inReview: data?.filter((item) => item.status === "inReview") ?? [],
+      pending: data?.filter((item) => item.status === "pending") ?? [],
+      inProgress: data?.filter((item) => item.status === "inProgress") ?? [],
+      completed: data?.filter((item) => item.status === "completed") ?? [],
+      cancelled: data?.filter((item) => item.status === "cancelled") ?? [],
+    });
+  }, [data]);
 
   return (
     <CustomDndContext

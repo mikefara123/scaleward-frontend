@@ -47,6 +47,16 @@ export default function Home() {
     }
   }, [activeProject]);
 
+  // Update filters when tab changes
+  useEffect(() => {
+    if (activeProject?.uuid) {
+      setFilters((prev) => ({
+        ...prev,
+        limit: tab === "table" ? 10 : 500,
+      }));
+    }
+  }, [tab]);
+
   const { data, isLoading, error } = useGetRequests(filters);
   const { mutate: updateRequest } = useUpdateRequest();
 

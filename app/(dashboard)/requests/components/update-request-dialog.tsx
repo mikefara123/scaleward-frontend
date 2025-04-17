@@ -7,6 +7,8 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogOverlay,
+  DialogPortal,
   DialogTitle,
   DialogTrigger,
   Input,
@@ -137,225 +139,230 @@ export function UpdateRequestDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        {trigger || (
-          <Button variant="outline" size="sm" className="h-8">
-            <Pencil className="mr-2 h-4 w-4" />
-            Edit
-          </Button>
-        )}
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-[600px]">
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <DialogHeader>
-            <DialogTitle>Update Request</DialogTitle>
-            <DialogDescription>
-              Update the details of this request.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="title" className="text-right">
-                Title
-              </Label>
-              <div className="col-span-3">
-                <Input
-                  id="title"
-                  {...register("title")}
-                  className={errors.title ? "border-red-500" : ""}
-                />
-                {errors.title && (
-                  <p className="text-red-500 text-xs mt-1">
-                    {errors.title.message}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="description" className="text-right">
-                Description
-              </Label>
-              <div className="col-span-3">
-                <Textarea
-                  id="description"
-                  {...register("description")}
-                  className={errors.description ? "border-red-500" : ""}
-                  rows={3}
-                />
-                {errors.description && (
-                  <p className="text-red-500 text-xs mt-1">
-                    {errors.description.message}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="status" className="text-right">
-                Status
-              </Label>
-              <div className="col-span-3">
-                <Select
-                  defaultValue={request.status}
-                  onValueChange={(value) => handleSelectChange("status", value)}
-                >
-                  <SelectTrigger
-                    className={errors.status ? "border-red-500" : ""}
-                  >
-                    <SelectValue placeholder="Select status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {requestStatuses.map((status) => (
-                      <SelectItem key={status.value} value={status.value}>
-                        {status.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {errors.status && (
-                  <p className="text-red-500 text-xs mt-1">
-                    {errors.status.message}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="priority" className="text-right">
-                Priority
-              </Label>
-              <div className="col-span-3">
-                <Select
-                  defaultValue={request.priority}
-                  onValueChange={(value) =>
-                    handleSelectChange("priority", value)
-                  }
-                >
-                  <SelectTrigger
-                    className={errors.priority ? "border-red-500" : ""}
-                  >
-                    <SelectValue placeholder="Select priority" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="low">Low</SelectItem>
-                    <SelectItem value="medium">Medium</SelectItem>
-                    <SelectItem value="high">High</SelectItem>
-                    <SelectItem value="critical">Critical</SelectItem>
-                  </SelectContent>
-                </Select>
-                {errors.priority && (
-                  <p className="text-red-500 text-xs mt-1">
-                    {errors.priority.message}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="request_type" className="text-right">
-                Request Type
-              </Label>
-              <div className="col-span-3">
-                <Select
-                  defaultValue={request.request_type}
-                  onValueChange={(value) =>
-                    handleSelectChange("request_type", value)
-                  }
-                >
-                  <SelectTrigger
-                    className={errors.request_type ? "border-red-500" : ""}
-                  >
-                    <SelectValue placeholder="Select request type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="issue">Issue</SelectItem>
-                    <SelectItem value="feature">Feature</SelectItem>
-                    <SelectItem value="optimization">Optimization</SelectItem>
-                    <SelectItem value="setup">Setup</SelectItem>
-                    <SelectItem value="bug">Bug</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
-                  </SelectContent>
-                </Select>
-                {errors.request_type && (
-                  <p className="text-red-500 text-xs mt-1">
-                    {errors.request_type.message}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="complexity" className="text-right">
-                Complexity
-              </Label>
-              <div className="col-span-3">
-                <Select
-                  defaultValue={request.complexity}
-                  onValueChange={(value) =>
-                    handleSelectChange("complexity", value)
-                  }
-                >
-                  <SelectTrigger
-                    className={errors.complexity ? "border-red-500" : ""}
-                  >
-                    <SelectValue placeholder="Select complexity" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="small">Small</SelectItem>
-                    <SelectItem value="medium">Medium</SelectItem>
-                    <SelectItem value="large">Large</SelectItem>
-                    <SelectItem value="epic">Epic</SelectItem>
-                  </SelectContent>
-                </Select>
-                {errors.complexity && (
-                  <p className="text-red-500 text-xs mt-1">
-                    {errors.complexity.message}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="estimation" className="text-right">
-                Estimation (hours)
-              </Label>
-              <div className="col-span-3 flex items-center gap-2">
-                <Input
-                  id="estimation_lower_bound"
-                  type="number"
-                  {...register("estimation_lower_bound", {
-                    valueAsNumber: true,
-                  })}
-                  placeholder="Min"
-                  className={
-                    errors.estimation_lower_bound ? "border-red-500" : ""
-                  }
-                />
-                <span>-</span>
-                <Input
-                  id="esatimation_upper_bound"
-                  type="number"
-                  {...register("estimation_upper_bound", {
-                    valueAsNumber: true,
-                  })}
-                  placeholder="Max"
-                  className={
-                    errors.estimation_upper_bound ? "border-red-500" : ""
-                  }
-                />
-                {(errors.estimation_lower_bound ||
-                  errors.estimation_upper_bound) && (
-                  <p className="text-red-500 text-xs mt-1">
-                    {errors.estimation_lower_bound?.message ||
-                      errors.estimation_upper_bound?.message}
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button type="submit" disabled={isPending}>
-              {isPending ? "Updating..." : "Update Request"}
+    <div onClick={(event) => event.stopPropagation()}>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger asChild>
+          {trigger || (
+            <Button variant="outline" size="sm" className="h-8">
+              <Pencil className="mr-2 h-4 w-4" />
+              Edit
             </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+          )}
+        </DialogTrigger>
+
+        <DialogContent className="sm:max-w-[600px]">
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <DialogHeader>
+              <DialogTitle>Update Request</DialogTitle>
+              <DialogDescription>
+                Update the details of this request.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="title" className="text-right">
+                  Title
+                </Label>
+                <div className="col-span-3">
+                  <Input
+                    id="title"
+                    {...register("title")}
+                    className={errors.title ? "border-red-500" : ""}
+                  />
+                  {errors.title && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.title.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="description" className="text-right">
+                  Description
+                </Label>
+                <div className="col-span-3">
+                  <Textarea
+                    id="description"
+                    {...register("description")}
+                    className={errors.description ? "border-red-500" : ""}
+                    rows={3}
+                  />
+                  {errors.description && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.description.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="status" className="text-right">
+                  Status
+                </Label>
+                <div className="col-span-3">
+                  <Select
+                    defaultValue={request.status}
+                    onValueChange={(value) =>
+                      handleSelectChange("status", value)
+                    }
+                  >
+                    <SelectTrigger
+                      className={errors.status ? "border-red-500" : ""}
+                    >
+                      <SelectValue placeholder="Select status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {requestStatuses.map((status) => (
+                        <SelectItem key={status.value} value={status.value}>
+                          {status.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.status && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.status.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="priority" className="text-right">
+                  Priority
+                </Label>
+                <div className="col-span-3">
+                  <Select
+                    defaultValue={request.priority}
+                    onValueChange={(value) =>
+                      handleSelectChange("priority", value)
+                    }
+                  >
+                    <SelectTrigger
+                      className={errors.priority ? "border-red-500" : ""}
+                    >
+                      <SelectValue placeholder="Select priority" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="low">Low</SelectItem>
+                      <SelectItem value="medium">Medium</SelectItem>
+                      <SelectItem value="high">High</SelectItem>
+                      <SelectItem value="critical">Critical</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {errors.priority && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.priority.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="request_type" className="text-right">
+                  Request Type
+                </Label>
+                <div className="col-span-3">
+                  <Select
+                    defaultValue={request.request_type}
+                    onValueChange={(value) =>
+                      handleSelectChange("request_type", value)
+                    }
+                  >
+                    <SelectTrigger
+                      className={errors.request_type ? "border-red-500" : ""}
+                    >
+                      <SelectValue placeholder="Select request type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="issue">Issue</SelectItem>
+                      <SelectItem value="feature">Feature</SelectItem>
+                      <SelectItem value="optimization">Optimization</SelectItem>
+                      <SelectItem value="setup">Setup</SelectItem>
+                      <SelectItem value="bug">Bug</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {errors.request_type && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.request_type.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="complexity" className="text-right">
+                  Complexity
+                </Label>
+                <div className="col-span-3">
+                  <Select
+                    defaultValue={request.complexity}
+                    onValueChange={(value) =>
+                      handleSelectChange("complexity", value)
+                    }
+                  >
+                    <SelectTrigger
+                      className={errors.complexity ? "border-red-500" : ""}
+                    >
+                      <SelectValue placeholder="Select complexity" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="small">Small</SelectItem>
+                      <SelectItem value="medium">Medium</SelectItem>
+                      <SelectItem value="large">Large</SelectItem>
+                      <SelectItem value="epic">Epic</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {errors.complexity && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.complexity.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="estimation" className="text-right">
+                  Estimation (hours)
+                </Label>
+                <div className="col-span-3 flex items-center gap-2">
+                  <Input
+                    id="estimation_lower_bound"
+                    type="number"
+                    {...register("estimation_lower_bound", {
+                      valueAsNumber: true,
+                    })}
+                    placeholder="Min"
+                    className={
+                      errors.estimation_lower_bound ? "border-red-500" : ""
+                    }
+                  />
+                  <span>-</span>
+                  <Input
+                    id="esatimation_upper_bound"
+                    type="number"
+                    {...register("estimation_upper_bound", {
+                      valueAsNumber: true,
+                    })}
+                    placeholder="Max"
+                    className={
+                      errors.estimation_upper_bound ? "border-red-500" : ""
+                    }
+                  />
+                  {(errors.estimation_lower_bound ||
+                    errors.estimation_upper_bound) && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.estimation_lower_bound?.message ||
+                        errors.estimation_upper_bound?.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button type="submit" disabled={isPending}>
+                {isPending ? "Updating..." : "Update Request"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }

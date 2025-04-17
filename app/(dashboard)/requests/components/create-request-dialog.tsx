@@ -27,6 +27,7 @@ import { Project } from "../../projects/types";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { usePermissions } from "@/app/_lib/permissions";
 
 // Define the validation schema with Zod
 const requestFormSchema = z.object({
@@ -52,6 +53,7 @@ export function CreateRequestDialog({
 }: CreateRequestDialogProps) {
   const [open, setOpen] = useState(false);
   const { mutate: createRequest, isPending } = useCreateRequest();
+  const { isClient } = usePermissions();
 
   // Initialize React Hook Form with Zod validation
   const {
@@ -75,6 +77,8 @@ export function CreateRequestDialog({
   };
 
   const onSubmit = (data: RequestFormValues) => {
+    if (!isClient) return;
+
     createRequest(
       {
         ...data,

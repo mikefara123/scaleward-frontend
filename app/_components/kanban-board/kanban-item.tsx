@@ -34,6 +34,7 @@ function KanbanItem<TEditComponentProps>({
       <CardHeader className="px-0">
         <div className="flex flex-row gap-2 justify-between items-center">
           <CardTitle className="line-clamp-1 text-sm">{data.title}</CardTitle>
+
           {renderEditComponent &&
             renderEditComponent({
               request: data,
