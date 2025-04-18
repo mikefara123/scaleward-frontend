@@ -79,26 +79,27 @@ function FilterSet<
     checkHasFilter(filters, filterableColumns);
 
   return (
-    <div className="flex flex-col space-y-2 md:flex-row md:items-center md:justify-between md:space-y-0">
-      <div className="flex flex-1 items-center space-x-2">
-        {searchableColumns?.map((column, index) => (
-          <Input
-            key={column.id as string}
-            placeholder={`Search ${column.title}...`}
-            value={(searchableTerms?.[index]?.value as string) ?? ""}
-            onChange={(event) =>
-              setSearchableTerms((prev) =>
-                prev?.map((item) =>
-                  item.id === column.id
-                    ? { ...item, value: event.target.value }
-                    : item
-                )
+    // <div className="flex flex-col space-y-2 md:flex-row md:items-center md:justify-between md:space-y-0">
+    <div className="flex-1 flex flex-col gap-2 sm:items-center sm:space-x-2 sm:flex-row">
+      {searchableColumns?.map((column, index) => (
+        <Input
+          key={column.id as string}
+          placeholder={`Search ${column.title}...`}
+          value={(searchableTerms?.[index]?.value as string) ?? ""}
+          onChange={(event) =>
+            setSearchableTerms((prev) =>
+              prev?.map((item) =>
+                item.id === column.id
+                  ? { ...item, value: event.target.value }
+                  : item
               )
-            }
-            className="h-8 w-[150px] lg:w-[250px]"
-          />
-        ))}
+            )
+          }
+          className="h-8 w-full sm:w-[150px] lg:w-[250px]"
+        />
+      ))}
 
+      <div className="flex flex-wrap gap-2">
         {filterableColumns?.map((column) => (
           <DropdownMenu key={column.id as string}>
             <DropdownMenuTrigger asChild>

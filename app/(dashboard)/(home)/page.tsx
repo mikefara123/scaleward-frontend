@@ -167,7 +167,7 @@ export default function Home() {
           </TabsList>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <FilterSet
             searchableColumns={[
               {
@@ -214,13 +214,16 @@ export default function Home() {
                     options
                   );
                 }}
-                renderEditComponent={
-                  isProjectManager
-                    ? (props: UpdateRequestDialogProps) => (
-                        <UpdateRequestDialog {...props} />
-                      )
-                    : undefined
-                }
+                // renderEditComponent={
+                //   isProjectManager
+                //     ? (props: UpdateRequestDialogProps) => (
+                //         <UpdateRequestDialog {...props} />
+                //       )
+                //     : undefined
+                // }
+                renderEditComponent={(props: UpdateRequestDialogProps) => (
+                  <UpdateRequestDialog {...props} />
+                )}
                 onItemClick={(uuid) => push(`/requests/${uuid}`)}
               />
             </TabsContent>
