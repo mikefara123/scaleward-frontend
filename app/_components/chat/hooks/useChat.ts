@@ -192,13 +192,15 @@ export const useChat = ({
     }
   };
 
-  const onAttachmentClick = () => {
+  const onAttachmentClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
     if (fileInputRef.current) {
       fileInputRef.current.click();
     }
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    event.preventDefault();
     const selectedFile = event.target.files?.[0] || null;
     setFile(selectedFile);
   };

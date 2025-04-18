@@ -2,7 +2,6 @@
 
 import * as React from "react";
 
-import ChatRoom from "@/app/(dashboard)/chat";
 import { useIsMobile } from "@/app/_hooks/use-mobile";
 import { useRightSidebar } from "@/app/_hooks/use-right-sidebar";
 import { Sidebar, SidebarRail } from "@/components/ui/sidebar";
@@ -61,7 +60,7 @@ export function SidebarRight({
       className="top-[var(--header-height)] !h-[calc(100svh-var(--header-height))]"
       {...props}
     >
-      {children || <ChatRoom />}
+      {children}
       <SidebarRail onClick={toggleRightSidebar} className="cursor-e-resize" />
     </Sidebar>
   );

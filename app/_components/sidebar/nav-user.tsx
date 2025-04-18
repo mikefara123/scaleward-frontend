@@ -82,8 +82,8 @@ export function NavUser() {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button className="h-8 w-8" variant="ghost" size="icon">
-              <Avatar className="h-8 w-8 rounded-lg">
+            <Button className="" variant="ghost" size="icon">
+              <Avatar className="size-full rounded-lg">
                 <AvatarImage src={user?.avatar} alt={user?.first_name} />
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>

@@ -5,7 +5,6 @@ import { ChatTaskProps } from "../types";
 
 export const useChatTasks = (roomId: string, entity: string) => {
   const [selectedTasks, setSelectedTasks] = useState<ChatTaskProps[]>([]);
-  const [isTaskModalOpen, toggleTaskModal] = useState(false);
   const { activeProject } = useProjectStore();
   const projectUUID = activeProject?.uuid;
   const { data, isLoading } = useGetTasks({
@@ -26,7 +25,6 @@ export const useChatTasks = (roomId: string, entity: string) => {
 
   const clearSelectedTasks = () => {
     setSelectedTasks([]);
-    toggleTaskModal(false);
   };
 
   const chatTasks = useMemo(() => {
@@ -48,8 +46,6 @@ export const useChatTasks = (roomId: string, entity: string) => {
     isLoadingTasks: isLoading,
     onSelectTask,
     selectedTasks,
-    isTaskModalOpen,
-    toggleTaskModal,
     clearSelectedTasks,
   };
 };

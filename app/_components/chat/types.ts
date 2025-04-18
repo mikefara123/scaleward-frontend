@@ -1,3 +1,5 @@
+import { Task } from "@/app/(dashboard)/tasks/types";
+
 type UserInfo = {
   avatar_url: string;
   email: string;
@@ -10,8 +12,11 @@ export type Message = {
   id: string;
   entity: string;
   file_content: string;
+  file_url: string;
+  file_name: string;
   file_extension: string;
   file_id: string;
+  file_category: string;
   file_type:
     | "image/png"
     | "image/jpeg"
@@ -25,12 +30,20 @@ export type Message = {
     tasks: ChatTaskProps[];
   };
   reply_to: string;
-  reply_to_file_content: string;
+  reply_to_file_category: string;
+  reply_to_file_extension: string;
   reply_to_file_id: string;
   reply_to_file_type: string;
-  reply_to_file_extension: string;
-  reply_to_message_content: string;
-  reply_to_user_info: string;
+  reply_to_file_url: string;
+  reply_to_filename: string;
+  reply_to_message_content: "";
+  reply_to_user_info: {
+    avatar_url: string;
+    email: string;
+    full_name: string;
+    id: number;
+    uuid: string;
+  };
   room_id: string;
   timestamp: string;
   type: string;
@@ -67,4 +80,27 @@ export type ChatTaskProps = {
 
 export type ChatMediaProps = {
   messages: Message[];
+};
+
+export type Notification = {
+  id: string;
+  message: string;
+  timestamp: string;
+  count: number;
+  metadata: {
+    entity: "project" | "task";
+    entityTitle: string;
+    from_room_id: string;
+    user_uuid: string;
+  };
+  status: "unRead" | "read";
+};
+
+export type ChatRoomsProps = {
+  notifications: Notification[];
+  onNotificationClick: (notification: Notification, redirect?: boolean) => void;
+};
+
+export type Room = Task & {
+  notificationCount: number;
 };

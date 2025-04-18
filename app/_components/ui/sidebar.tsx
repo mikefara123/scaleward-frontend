@@ -171,11 +171,7 @@ function Sidebar({
   widthIcon?: string;
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
-  const {
-    isOpen: isOpenRightSidebar,
-    toggleRightSidebar,
-    closeRightSidebar,
-  } = useRightSidebar();
+  const { isOpen: isOpenRightSidebar, setRightSidebarOpen } = useRightSidebar();
   if (collapsible === "none") {
     return (
       <div
@@ -195,9 +191,9 @@ function Sidebar({
   const mobOpenChange = (value: boolean) => {
     if (side === "left") {
       setOpenMobile(value);
-      closeRightSidebar();
+      setRightSidebarOpen(false);
     } else {
-      toggleRightSidebar();
+      setRightSidebarOpen(true);
       setOpenMobile(false);
     }
   };
