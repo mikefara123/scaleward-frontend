@@ -74,7 +74,7 @@ export function TaskTableFilters({
   const resetFilters = () => {
     setFilters({
       project__uuid: filters.project__uuid,
-      page: 1,
+      offset: 1,
       limit: filters.limit,
     });
   };
