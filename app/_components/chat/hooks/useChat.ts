@@ -34,7 +34,7 @@ export const useChat = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-  let token = CookieStore.get("token");
+  const token = CookieStore.get("token");
 
   const BASE_URL = process.env.NEXT_PUBLIC_API_CHAT_BASEURL;
   const wsUrl = `${BASE_URL}/${roomId}/?bearer=${token}`;

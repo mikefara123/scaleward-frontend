@@ -40,7 +40,7 @@ export const useNotifications = (): HookResponse => {
 
   const pageSize = 500;
 
-  let token = CookieStore.get("token");
+  const token = CookieStore.get("token");
 
   useEffect(() => {
     if (userProfileData?.result?.uuid && token) {

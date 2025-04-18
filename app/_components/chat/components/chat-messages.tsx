@@ -19,8 +19,8 @@ const ChatMessages = ({
   userId,
   onMessageClick,
 }: ChatMessageProps) => {
+  const { paginatedMessages, linkifyMessage } = useChatMessages(messages || "");
   if (messages?.length === 0) return <></>;
-  const { paginatedMessages, linkifyMessage } = useChatMessages(messages);
 
   return (
     <>
