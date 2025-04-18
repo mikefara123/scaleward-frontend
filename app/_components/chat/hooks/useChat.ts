@@ -124,7 +124,7 @@ export const useChat = ({
   }, [view]);
 
   const getAllMedia = () => {
-    sendWsMessage(JSON.stringify({ type: "allMedia" }));
+    sendWsMessage(JSON.stringify({ type: "all_media" }));
   };
 
   const sendMessage = () => {

@@ -101,7 +101,7 @@ const ChatRoom = ({ roomId, entity, entityTitle }: Props) => {
                 </div>
               </TabsContent>
               <TabsContent value="media">
-                <ChatMedia messages={messages} />
+                <ChatMedia messages={mediaMessages} />
               </TabsContent>
             </Tabs>
           )}
