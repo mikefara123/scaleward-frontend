@@ -21,8 +21,6 @@ const convertFiltersToQueryParams = (filters?: RequestFilters) => {
 };
 
 export const getRequests = async (filters?: RequestFilters) => {
-  console.log(convertFiltersToQueryParams(filters));
-
   const response = await axios.get<Response<PaginatedResponse<Request>>>(
     endpoints.requests.list,
     {

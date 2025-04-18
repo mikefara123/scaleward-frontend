@@ -57,7 +57,7 @@ function FilterSet<
 
   useEffect(() => {
     if (debouncedSearchableTerms) {
-      let searchableDebouncedvalues: any = {};
+      const searchableDebouncedvalues: any = {};
       debouncedSearchableTerms.forEach((item) => {
         searchableDebouncedvalues[item.id] = item.value;
       });

@@ -5,16 +5,11 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
 } from "../ui";
 import { taskPriorities } from "@/app/(dashboard)/tasks/constants";
 import { Edit } from "lucide-react";
 import Assignees from "./assignees";
 import { KanbanBoardData } from "./kanban-board";
-import { DialogTitle } from "@radix-ui/react-dialog";
 
 function KanbanItem<TEditComponentProps>({
   data,

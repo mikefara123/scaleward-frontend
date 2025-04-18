@@ -55,7 +55,7 @@ export default function Home() {
         limit: tab === "table" ? 10 : 500,
       }));
     }
-  }, [tab]);
+  }, [tab, activeProject?.uuid]);
 
   const { data, isLoading, error } = useGetRequests(filters);
   const { mutate: updateRequest } = useUpdateRequest();

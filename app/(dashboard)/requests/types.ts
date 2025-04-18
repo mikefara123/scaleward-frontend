@@ -1,4 +1,4 @@
-import { Pagination, User } from "@/types";
+import { Pagination } from "@/types";
 
 export type RequestStatus =
   | "toDo"
