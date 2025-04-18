@@ -214,16 +214,13 @@ export default function Home() {
                     options
                   );
                 }}
-                // renderEditComponent={
-                //   isProjectManager
-                //     ? (props: UpdateRequestDialogProps) => (
-                //         <UpdateRequestDialog {...props} />
-                //       )
-                //     : undefined
-                // }
-                renderEditComponent={(props: UpdateRequestDialogProps) => (
-                  <UpdateRequestDialog {...props} />
-                )}
+                renderEditComponent={
+                  isProjectManager
+                    ? (props: UpdateRequestDialogProps) => (
+                        <UpdateRequestDialog {...props} />
+                      )
+                    : undefined
+                }
                 onItemClick={(uuid) => push(`/requests/${uuid}`)}
               />
             </TabsContent>
