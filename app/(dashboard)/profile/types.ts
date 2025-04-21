@@ -7,7 +7,7 @@ export type Profile = {
   first_name: string;
   last_name: string;
   username: string;
-  avatar: string;
+  avatar: string | null;
   groups: {
     id: number;
     name: string;
@@ -22,3 +22,17 @@ export type Profile = {
   user_stack: string;
   email: string;
 };
+
+export type UpdateProfileData = Partial<
+  Pick<
+    Profile,
+    | "first_name"
+    | "last_name"
+    | "bio"
+    | "street_address"
+    | "city"
+    | "state"
+    | "postal_code"
+    | "avatar"
+  >
+>;
