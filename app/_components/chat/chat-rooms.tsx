@@ -142,7 +142,11 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
               }
             }}
           >
-            {currentRoom?.uuid ? <ArrowLeft /> : <X />}
+            {currentRoom?.uuid ? (
+              <ArrowLeft data-testid="chat-back-button" />
+            ) : (
+              <X data-testid="chat-close-button" />
+            )}
           </Button>
         </div>
         {!currentRoom?.uuid ? (
@@ -193,7 +197,11 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
               </div>
             </SidebarGroupContent>
           </SidebarGroup>
-          <Typography variant="body_m_bold" className="p-2">
+          <Typography
+            variant="body_m_bold"
+            className="p-2"
+            data-testid="tasks-rooms"
+          >
             Tasks Rooms ({tasks?.length})
           </Typography>
           {isTasksLoading && (

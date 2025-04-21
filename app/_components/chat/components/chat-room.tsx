@@ -76,8 +76,12 @@ const ChatRoom = ({ roomId, entity, entityTitle }: Props) => {
               }}
             >
               <TabsList className="flex gap-2.5 w-full rounded-none items-center justify-center h-auto">
-                <TabsTrigger value="chat">Chat</TabsTrigger>
-                <TabsTrigger value="media">Media</TabsTrigger>
+                <TabsTrigger value="chat" data-testid="chat-tab">
+                  Chat
+                </TabsTrigger>
+                <TabsTrigger value="media" data-testid="media-tab">
+                  Media
+                </TabsTrigger>
               </TabsList>
               <TabsContent value="chat">
                 <div className="flex flex-col gap-2.5 p-2">

@@ -55,6 +55,7 @@ const ChatSidebarTrigger = () => {
     <Button
       className="relative"
       variant="ghost"
+      data-testid="chat-trigger-button"
       size="icon"
       onClick={openChatSidebar}
       disabled={isNotAcceptableRoute}

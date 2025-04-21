@@ -21,6 +21,10 @@ export async function login(
 
   // Wait for navigation to complete and dashboard to be visible
   await page.waitForURL("/");
+
+  // select Felixin-website project
+  await page.getByTestId("project-switch-trigger").click();
+  await page.getByText("Felixin-website").click();
 }
 
 /**

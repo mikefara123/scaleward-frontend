@@ -33,7 +33,10 @@ export function ProjectSwitch() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <div className="flex items-center gap-2 bg-accent data-[state=open]:bg-accent-foreground data-[state=open]:text-white py-1 px-2 rounded-lg cursor-pointer">
-          <div className="grid text-left text-sm leading-tight">
+          <div
+            className="grid text-left text-sm leading-tight"
+            data-testid="project-switch-trigger"
+          >
             <span className="truncate font-medium">
               {activeProject?.name ?? "Create Project"}
             </span>

@@ -48,6 +48,7 @@ const ChatActions = ({
       />
       <input
         onChange={(e) => setInputMessage(e.target.value)}
+        data-testid="chat-input"
         placeholder="Type a message..."
         className="flex-1 bg-transparent border-none outline-none"
         onKeyDown={(e) => {
@@ -62,6 +63,7 @@ const ChatActions = ({
       <Button
         onClick={sendMessage}
         size="icon"
+        data-testid="chat-send-button"
         variant="ghost"
         disabled={isSendButtonDisabled}
       >
