@@ -6,7 +6,6 @@ import {
   AvatarFallback,
   AvatarImage,
   Button,
-  CardFooter,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -18,7 +17,7 @@ import {
   Label,
   Textarea,
 } from "@/components/ui";
-import { Profile, UpdateProfileData } from "../types";
+import { Profile } from "../types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";

@@ -34,7 +34,9 @@ export function UserProjects() {
       <Card className="shadow-none">
         <CardHeader>
           <CardTitle>My Projects</CardTitle>
-          <CardDescription>Projects you're contributing to</CardDescription>
+          <CardDescription>
+            Projects you&apos;re contributing to
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-muted-foreground">
@@ -50,7 +52,9 @@ export function UserProjects() {
       <Card className="shadow-none">
         <CardHeader>
           <CardTitle>My Projects</CardTitle>
-          <CardDescription>Projects you're contributing to</CardDescription>
+          <CardDescription>
+            Projects you&apos;re contributing to
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-muted-foreground">
@@ -66,7 +70,7 @@ export function UserProjects() {
       <CardHeader>
         <CardTitle className="text-2xl font-bold">My Projects</CardTitle>
         <CardDescription className="text-muted-foreground">
-          Projects you're contributing to
+          Projects you&apos;re contributing to
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -114,7 +118,7 @@ function UserProjectsSkeleton() {
     <Card className="shadow-none">
       <CardHeader>
         <CardTitle>My Projects</CardTitle>
-        <CardDescription>Projects you're contributing to</CardDescription>
+        <CardDescription>Projects you&apos;re contributing to</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
