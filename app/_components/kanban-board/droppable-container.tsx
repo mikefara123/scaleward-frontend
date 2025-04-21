@@ -26,7 +26,7 @@ function DroppableContainer({
   return (
     <Card
       ref={setNodeRef}
-      className="min-w-75 pb-0 overflow-hidden shadow-none rounded-none bg-transparent border-none m-0 sm:min-w-120"
+      className="min-w-75 pb-0 overflow-hidden shadow-none rounded-none bg-transparent border-none m-0"
     >
       <CardHeader className="p-0">
         <CardTitle>{label}</CardTitle>
