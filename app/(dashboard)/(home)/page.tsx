@@ -25,6 +25,10 @@ import {
 } from "../requests/components/update-request-dialog";
 import { usePermissions } from "@/app/_lib/permissions";
 import { useRouter } from "next/navigation";
+import {
+  filterableColumn,
+  searchableColumn,
+} from "@/app/_components/filter-set/types";
 
 export default function Home() {
   const { activeProject } = useProjectStore();
@@ -106,7 +110,14 @@ export default function Home() {
   const totalCount = data?.result.count || 0;
   const pageCount = Math.ceil(totalCount / filters.limit);
 
-  const filterableColumns = [
+  const searchableColumns: searchableColumn<RequestFilters>[] = [
+    {
+      id: "search",
+      title: "Title",
+    },
+  ];
+
+  const filterableColumns: filterableColumn<RequestFilters>[] = [
     {
       id: "priority",
       title: "Priority",
@@ -169,19 +180,8 @@ export default function Home() {
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <FilterSet
-            searchableColumns={[
-              {
-                id: "search" as keyof RequestFilters,
-                title: "Title",
-              },
-            ]}
-            filterableColumns={
-              filterableColumns as {
-                id: keyof RequestFilters;
-                title: string;
-                options: { label: string; value: string }[];
-              }[]
-            }
+            searchableColumns={searchableColumns}
+            filterableColumns={filterableColumns}
             filters={filters}
             setFilters={setFilters}
           />

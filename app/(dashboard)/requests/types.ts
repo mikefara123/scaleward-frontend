@@ -65,6 +65,7 @@ export type RequestFilters = Pagination & {
   priority?: string;
   ordering?: string;
   search?: string;
+  request_type?: string;
 };
 
 // Request statistics

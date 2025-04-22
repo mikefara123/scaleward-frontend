@@ -11,6 +11,7 @@ import {
 } from "@/components/ui";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { FilterSetProps, FiltersType } from "./types";
 
 function checkHasFilter<TFilter>(
   filters: TFilter,
@@ -21,32 +22,13 @@ function checkHasFilter<TFilter>(
     .reduce((prev, cur) => !!cur || prev, false);
 }
 
-function FilterSet<
-  TFilter extends Record<string, string | string[] | number | boolean>
->({
+function FilterSet<TFilter extends FiltersType>({
   searchableColumns,
   filterableColumns,
   filters,
   setFilters,
-}: Readonly<{
-  searchableColumns?: {
-    id: keyof TFilter;
-    title: string;
-  }[];
-  filterableColumns?: {
-    id: keyof TFilter;
-    title: string;
-    options: {
-      label: string;
-      value: string;
-    }[];
-  }[];
-  filters: TFilter;
-  setFilters: React.Dispatch<React.SetStateAction<TFilter>>;
-}>) {
-  const [searchableTerms, setSearchableTerms] = useState<
-    { id: keyof TFilter; value: string }[] | undefined
-  >(
+}: FilterSetProps<TFilter>) {
+  const [searchableTerms, setSearchableTerms] = useState(
     searchableColumns?.map((item) => ({
       id: item.id,
       value: filters[item.id] as string,
@@ -79,7 +61,6 @@ function FilterSet<
     checkHasFilter(filters, filterableColumns);
 
   return (
-    // <div className="flex flex-col space-y-2 md:flex-row md:items-center md:justify-between md:space-y-0">
     <div className="flex-1 flex flex-col gap-2 sm:items-center sm:space-x-2 sm:flex-row">
       {searchableColumns?.map((column, index) => (
         <Input
