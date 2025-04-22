@@ -8,7 +8,7 @@ import {
 } from "../ui";
 import { taskPriorities } from "@/app/(dashboard)/tasks/constants";
 import { Edit } from "lucide-react";
-import Assignees from "./assignees";
+import KanbannItemAssignees from "./kanban-item-assignees";
 import { KanbanBoardData } from "./kanban-board";
 
 function KanbanItem<TEditComponentProps>({
@@ -50,7 +50,7 @@ function KanbanItem<TEditComponentProps>({
       <CardContent className="text-xs font-medium px-0">
         <div className="flex justify-between items-center">
           <div>
-            <Assignees data={data.assignees} />
+            <KanbannItemAssignees data={data.assignees} />
           </div>
 
           {data.priority && (
