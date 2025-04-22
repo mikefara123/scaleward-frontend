@@ -186,7 +186,7 @@ export default function Home() {
             setFilters={setFilters}
           />
 
-          <CreateRequestDialog project={activeProject} />
+          <CreateRequestDialog />
         </div>
 
         {isLoading ? (

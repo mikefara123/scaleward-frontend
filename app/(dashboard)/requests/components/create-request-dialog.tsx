@@ -19,15 +19,16 @@ import {
   Textarea,
 } from "@/components/ui";
 import { PlusIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RequestPriority } from "../types";
 import useCreateRequest from "../hooks/useCreateRequest";
 import { toast } from "sonner";
-import { Project } from "../../projects/types";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { usePermissions } from "@/app/_lib/permissions";
+import { useProjectStore } from "@/app/_store/useProjectStore";
+import { cn } from "@/app/_lib/utils";
 
 // Define the validation schema with Zod
 const requestFormSchema = z.object({
@@ -43,17 +44,17 @@ const requestFormSchema = z.object({
 type RequestFormValues = z.infer<typeof requestFormSchema>;
 
 interface CreateRequestDialogProps {
-  project: Project;
   onRequestCreated?: () => void;
 }
 
 export function CreateRequestDialog({
-  project,
   onRequestCreated,
 }: CreateRequestDialogProps) {
   const [open, setOpen] = useState(false);
   const { mutate: createRequest, isPending } = useCreateRequest();
   const { isClient } = usePermissions();
+
+  const { activeProject } = useProjectStore();
 
   // Initialize React Hook Form with Zod validation
   const {
@@ -71,6 +72,11 @@ export function CreateRequestDialog({
     },
   });
 
+  // Reset the
+  useEffect(() => {
+    if (!open) reset();
+  }, [open, reset]);
+
   // Custom handler for priority select since it's not a standard input
   const handlePriorityChange = (value: string) => {
     setValue("priority", value as RequestPriority);
@@ -79,11 +85,16 @@ export function CreateRequestDialog({
   const onSubmit = (data: RequestFormValues) => {
     if (!isClient) return;
 
+    if (!activeProject) {
+      toast.error("No project selected");
+      return;
+    }
+
     createRequest(
       {
         ...data,
-        project: project.id,
-        project__uuid: project.uuid,
+        project: activeProject.id,
+        project__uuid: activeProject.uuid,
       },
       {
         onSuccess: () => {
@@ -104,6 +115,8 @@ export function CreateRequestDialog({
       }
     );
   };
+
+  if (!isClient) return null;
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -167,7 +180,10 @@ export function CreateRequestDialog({
                   onValueChange={handlePriorityChange}
                 >
                   <SelectTrigger
-                    className={errors.priority ? "border-red-500" : ""}
+                    className={cn(
+                      errors.priority && "border-red-500",
+                      "w-full"
+                    )}
                   >
                     <SelectValue placeholder="Select priority" />
                   </SelectTrigger>
