@@ -1,10 +1,10 @@
+import { useMutation } from "@tanstack/react-query";
 import axios from "@/services/axios";
 import endpoints from "@/services/endpoints";
 import queryKeys from "@/services/query-keys";
+import { getQueryClient } from "@/services/get-query-client";
 import { Response } from "@/types";
-import { useMutation } from "@tanstack/react-query";
-import { Request, UpdateRequestInput } from "../types";
-import { getQueryClient } from "@/app/_services/get-query-client";
+import { Request, UpdateRequestInput } from "@/dashboard/requests/types";
 
 export const updateRequest = async ({
   project__uuid,
@@ -20,7 +20,7 @@ export const updateRequest = async ({
   return response.data;
 };
 
-const useUpdateRequest = () => {
+export const useUpdateRequest = () => {
   const queryClient = getQueryClient();
 
   return useMutation({
@@ -43,5 +43,3 @@ const useUpdateRequest = () => {
     },
   });
 };
-
-export default useUpdateRequest;

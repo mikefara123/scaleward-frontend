@@ -1,5 +1,16 @@
 "use client";
 
+import { useState } from "react";
+import { Pencil } from "lucide-react";
+import { toast } from "sonner";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Request, UpdateRequestInput } from "@/dashboard/requests/types";
+import { useUpdateRequest } from "@/dashboard/requests/hooks";
+import { requestStatuses } from "@/dashboard/requests/constants";
+import { useProjectStore } from "@/store/useProjectStore";
+import { cn } from "@/lib/utils";
 import {
   Button,
   Dialog,
@@ -18,16 +29,6 @@ import {
   SelectValue,
   Textarea,
 } from "@/components/ui";
-import { Pencil } from "lucide-react";
-import { useState } from "react";
-import { Request, UpdateRequestInput } from "../types";
-import useUpdateRequest from "../hooks/useUpdateRequest";
-import { toast } from "sonner";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { requestStatuses } from "../constants";
-import { useProjectStore } from "@/app/_store/useProjectStore";
 
 // Define the validation schema with Zod
 const updateRequestFormSchema = z.object({
@@ -165,7 +166,7 @@ export function UpdateRequestDialog({
                   <Input
                     id="title"
                     {...register("title")}
-                    className={errors.title ? "border-red-500" : ""}
+                    className={cn(errors.title && "border-red-500")}
                   />
                   {errors.title && (
                     <p className="text-red-500 text-xs mt-1">
@@ -182,7 +183,7 @@ export function UpdateRequestDialog({
                   <Textarea
                     id="description"
                     {...register("description")}
-                    className={errors.description ? "border-red-500" : ""}
+                    className={cn(errors.description && "border-red-500")}
                     rows={3}
                   />
                   {errors.description && (
@@ -204,7 +205,10 @@ export function UpdateRequestDialog({
                     }
                   >
                     <SelectTrigger
-                      className={errors.status ? "border-red-500" : ""}
+                      className={cn(
+                        errors.status && "border-red-500",
+                        "w-full"
+                      )}
                     >
                       <SelectValue placeholder="Select status" />
                     </SelectTrigger>
@@ -235,7 +239,10 @@ export function UpdateRequestDialog({
                     }
                   >
                     <SelectTrigger
-                      className={errors.priority ? "border-red-500" : ""}
+                      className={cn(
+                        errors.priority && "border-red-500",
+                        "w-full"
+                      )}
                     >
                       <SelectValue placeholder="Select priority" />
                     </SelectTrigger>
@@ -265,7 +272,10 @@ export function UpdateRequestDialog({
                     }
                   >
                     <SelectTrigger
-                      className={errors.request_type ? "border-red-500" : ""}
+                      className={cn(
+                        errors.request_type && "border-red-500",
+                        "w-full"
+                      )}
                     >
                       <SelectValue placeholder="Select request type" />
                     </SelectTrigger>
@@ -297,7 +307,10 @@ export function UpdateRequestDialog({
                     }
                   >
                     <SelectTrigger
-                      className={errors.complexity ? "border-red-500" : ""}
+                      className={cn(
+                        errors.complexity && "border-red-500",
+                        "w-full"
+                      )}
                     >
                       <SelectValue placeholder="Select complexity" />
                     </SelectTrigger>
@@ -327,9 +340,9 @@ export function UpdateRequestDialog({
                       valueAsNumber: true,
                     })}
                     placeholder="Min"
-                    className={
-                      errors.estimation_lower_bound ? "border-red-500" : ""
-                    }
+                    className={cn(
+                      errors.estimation_lower_bound && "border-red-500"
+                    )}
                   />
                   <span>-</span>
                   <Input
@@ -339,9 +352,9 @@ export function UpdateRequestDialog({
                       valueAsNumber: true,
                     })}
                     placeholder="Max"
-                    className={
-                      errors.estimation_upper_bound ? "border-red-500" : ""
-                    }
+                    className={cn(
+                      errors.estimation_upper_bound && "border-red-500"
+                    )}
                   />
                   {(errors.estimation_lower_bound ||
                     errors.estimation_upper_bound) && (

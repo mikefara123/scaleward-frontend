@@ -12,11 +12,11 @@ import {
   RotateCcw,
   XCircle,
 } from "lucide-react";
-import { RequestStatus } from "../types";
-import useRequestStatistics from "../hooks/useRequestStatistics";
-import { requestStatuses } from "../constants";
+import { RequestStatus } from "@/dashboard/requests/types";
+import { requestStatuses } from "@/dashboard/requests/constants";
+import { useRequestStatistics } from "@/dashboard/requests/hooks";
 
-export default function RequestStatistics() {
+export function RequestStatistics() {
   const { activeProject } = useProjectStore();
 
   const { data: requestStatsData, isPending } = useRequestStatistics({

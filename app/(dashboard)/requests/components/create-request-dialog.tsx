@@ -1,5 +1,16 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { PlusIcon } from "lucide-react";
+import { toast } from "sonner";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useCreateRequest } from "@/dashboard/requests/hooks";
+import { RequestPriority } from "@/dashboard/requests/types";
+import { useProjectStore } from "@/store/useProjectStore";
+import { usePermissions } from "@/lib/permissions";
+import { cn } from "@/lib/utils";
 import {
   Button,
   Dialog,
@@ -18,17 +29,6 @@ import {
   SelectValue,
   Textarea,
 } from "@/components/ui";
-import { PlusIcon } from "lucide-react";
-import { useEffect, useState } from "react";
-import { RequestPriority } from "../types";
-import useCreateRequest from "../hooks/useCreateRequest";
-import { toast } from "sonner";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { usePermissions } from "@/app/_lib/permissions";
-import { useProjectStore } from "@/app/_store/useProjectStore";
-import { cn } from "@/app/_lib/utils";
 
 // Define the validation schema with Zod
 const requestFormSchema = z.object({
@@ -143,7 +143,7 @@ export function CreateRequestDialog({
                 <Input
                   id="title"
                   {...register("title")}
-                  className={errors.title ? "border-red-500" : ""}
+                  className={cn(errors.title && "border-red-500")}
                 />
                 {errors.title && (
                   <p className="text-red-500 text-xs mt-1">
@@ -160,7 +160,7 @@ export function CreateRequestDialog({
                 <Textarea
                   id="description"
                   {...register("description")}
-                  className={errors.description ? "border-red-500" : ""}
+                  className={cn(errors.description && "border-red-500")}
                   rows={3}
                 />
                 {errors.description && (

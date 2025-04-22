@@ -1,6 +1,8 @@
 "use client";
 
-import { DataTable } from "@/components/data-table";
+import { useCallback, useEffect, useState } from "react";
+import { Columns4, Table } from "lucide-react";
+import { useRouter } from "next/navigation";
 import {
   Skeleton,
   Tabs,
@@ -8,27 +10,23 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui";
-import { useProjectStore } from "@/store/useProjectStore";
-import { useCallback, useEffect, useState } from "react";
-import KanbanBoard from "@/app/_components/kanban-board/kanban-board";
-import { Columns4, Table } from "lucide-react";
-import useGetRequests from "../requests/hooks/useGetRequests";
-import { requestcolumns } from "@/app/_components/data-table/columns";
-import FilterSet from "@/app/_components/filter-set/filter-set";
-import { CreateRequestDialog } from "../requests/components/create-request-dialog";
-import { RequestFilters } from "../requests/types";
-import RequestStatistics from "../requests/components/request-statistics";
-import useUpdateRequest from "../requests/hooks/useUpdateRequest";
+import { DataTable, requestcolumns } from "@/components/data-table";
+import { KanbanBoard } from "@/components/kanban-board";
 import {
-  UpdateRequestDialog,
-  UpdateRequestDialogProps,
-} from "../requests/components/update-request-dialog";
-import { usePermissions } from "@/app/_lib/permissions";
-import { useRouter } from "next/navigation";
-import {
+  FilterSet,
   filterableColumn,
   searchableColumn,
-} from "@/app/_components/filter-set/types";
+} from "@/components/filter-set";
+import {
+  RequestStatistics,
+  CreateRequestDialog,
+  UpdateRequestDialog,
+  UpdateRequestDialogProps,
+} from "@/dashboard/requests/components";
+import { useGetRequests, useUpdateRequest } from "@/dashboard/requests/hooks";
+import { RequestFilters } from "@/dashboard/requests/types";
+import { usePermissions } from "@/lib/permissions";
+import { useProjectStore } from "@/store/useProjectStore";
 
 export default function Home() {
   const { activeProject } = useProjectStore();
