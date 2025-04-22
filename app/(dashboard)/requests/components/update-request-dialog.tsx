@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
@@ -86,17 +86,12 @@ export function UpdateRequestDialog({
     setValue,
   } = useForm<UpdateRequestFormValues>({
     resolver: zodResolver(updateRequestFormSchema),
-    defaultValues: {
-      title: request.title,
-      description: request.description,
-      priority: request.priority,
-      status: request.status,
-      request_type: request.request_type,
-      complexity: request.complexity,
-      estimation_lower_bound: request.estimation_lower_bound,
-      estimation_upper_bound: request.estimation_upper_bound,
-    },
+    defaultValues: request,
   });
+
+  useEffect(() => {
+    reset(request);
+  }, [request]);
 
   // Handle select changes
   const handleSelectChange = (

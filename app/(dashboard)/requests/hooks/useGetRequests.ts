@@ -35,6 +35,6 @@ export const useGetRequests = (filters?: RequestFilters) => {
   return useQuery({
     queryKey: [queryKeys.requests.list, filters],
     queryFn: () => getRequests(filters),
-    enabled: !filters?.project__uuid || !!filters.project__uuid,
+    enabled: !!filters?.project__uuid,
   });
 };

@@ -39,25 +39,16 @@ export default function Home() {
   const [tab, setTab] = useState<string>("table");
   const { push } = useRouter();
 
-  // Update filters when active project changes
+  // Update filters when active project or tab changes
   useEffect(() => {
     if (activeProject?.uuid) {
-      setFilters((prev) => ({
-        ...prev,
+      setFilters({
         project__uuid: activeProject.uuid,
-      }));
-    }
-  }, [activeProject]);
-
-  // Update filters when tab changes
-  useEffect(() => {
-    if (activeProject?.uuid) {
-      setFilters((prev) => ({
-        ...prev,
+        offset: 0,
         limit: tab === "table" ? 10 : 500,
-      }));
+      });
     }
-  }, [tab, activeProject?.uuid]);
+  }, [activeProject, tab]);
 
   const { data, isLoading, error } = useGetRequests(filters);
   const { mutate: updateRequest } = useUpdateRequest();
@@ -215,7 +206,10 @@ export default function Home() {
                 renderEditComponent={
                   isProjectManager
                     ? (props: UpdateRequestDialogProps) => (
-                        <UpdateRequestDialog {...props} />
+                        <UpdateRequestDialog
+                          key={props.request.uuid}
+                          {...props}
+                        />
                       )
                     : undefined
                 }
