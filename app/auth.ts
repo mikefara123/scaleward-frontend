@@ -1,0 +1,48 @@
+import { CookieStore } from "@/lib/cookie-store";
+import axios from "@/services/axios";
+import NextAuth from "next-auth";
+import Google from "next-auth/providers/google";
+
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
+const GOOGLE_CLIENT_SECRET = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_SECRET || "";
+
+export const COOKIE_TOKEN_NAME = "auth_token";
+
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  providers: [
+    Google({
+      clientId: GOOGLE_CLIENT_ID,
+      clientSecret: GOOGLE_CLIENT_SECRET,
+    }),
+  ],
+  callbacks: {
+    async session({ session, token }) {
+      if (session.user && token.sub) {
+        session.user.id = token.sub;
+      }
+      return session;
+    },
+    async signIn({ account, profile }) {
+      if (account?.provider === "google") {
+        try {
+          const response = await axios.post("/accounts/google", {
+            auth_token: account.id_token,
+          });
+
+          if (response.status === 200 && response.data?.token) {
+            // Store the token in cookies
+            CookieStore.set(COOKIE_TOKEN_NAME, response.data.token);
+            return true;
+          }
+        } catch (error) {
+          console.error("Google auth error:", error);
+          return false;
+        }
+      }
+      return true;
+    },
+  },
+  pages: {
+    signIn: "/login",
+  },
+});

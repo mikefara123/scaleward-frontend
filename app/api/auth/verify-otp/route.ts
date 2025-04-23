@@ -1,3 +1,4 @@
+import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import axios from "@/services/axios";
 import endpoints from "@/services/endpoints";
 import { NextRequest, NextResponse } from "next/server";
@@ -80,7 +81,7 @@ export async function POST(request: NextRequest) {
 
     // Set cookie on the response
     apiResponse.cookies.set({
-      name: "token",
+      name: COOKIE_TOKEN_NAME,
       value: token,
       path: "/",
       maxAge: 60 * 60 * 24 * 365, // 1 year

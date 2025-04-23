@@ -1,3 +1,4 @@
+import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import { routes } from "@/constants/routes";
 import { CookieStore } from "@/lib/cookie-store";
 import axios from "@/services/axios";
@@ -17,7 +18,7 @@ const checkoutSuccess = async (session_id: string) => {
     }
   );
   if (response.data.result.token) {
-    CookieStore.set("token", response.data.result.token);
+    CookieStore.set(COOKIE_TOKEN_NAME, response.data.result.token);
     const searchParams = new URLSearchParams(window.location.search);
     searchParams.delete("session_id");
     window.location.href = `${routes.dashboard}?${searchParams.toString()}`;
