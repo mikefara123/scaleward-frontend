@@ -1,12 +1,12 @@
 "use client";
 
 import { Avatar, AvatarFallback } from "@/components/ui";
-import { Task } from "@/dashboard/tasks/types";
+import { Task } from "@/dashboard/pages/tasks/_types";
 import { User } from "@/types/user";
 import { ColumnDef } from "@tanstack/react-table";
 import { format } from "date-fns";
 import { DataTableColumnHeader } from "./data-table-column-header";
-import { Request } from "@/app/(dashboard)/requests/types";
+import { Request } from "@/dashboard/pages/requests/_types";
 
 // Priority badge component
 const PriorityBadge = ({ priority }: { priority: Task["priority"] }) => {
