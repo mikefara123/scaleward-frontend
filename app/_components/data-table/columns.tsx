@@ -6,6 +6,7 @@ import { User } from "@/types/user";
 import { ColumnDef } from "@tanstack/react-table";
 import { format } from "date-fns";
 import { DataTableColumnHeader } from "./data-table-column-header";
+import { Request } from "@/app/(dashboard)/requests/types";
 
 // Priority badge component
 const PriorityBadge = ({ priority }: { priority: Task["priority"] }) => {
@@ -30,6 +31,8 @@ const TypeBadge = ({ type }: { type: Task["task_type"] }) => {
     issue: `${baseClasses} bg-red-100 text-red-800`,
     optimization: `${baseClasses} bg-blue-100 text-blue-800`,
     setup: `${baseClasses} bg-gray-100 text-gray-800`,
+    bug: `${baseClasses} bg-orange-100 text-orange-800`,
+    other: `${baseClasses} bg-gray-100 text-gray-800`,
   };
 
   return <span className={typeClasses[type] || baseClasses}>{type}</span>;
@@ -136,6 +139,100 @@ export const columns: ColumnDef<Task>[] = [
       <DataTableColumnHeader column={column} title="Start Date" />
     ),
     cell: ({ row }) => formatDate(row.getValue("start_date")),
+    filterFn: (row, id, value) => {
+      // Simple date range filter
+      if (!value.from && !value.to) return true;
+
+      const date = new Date(row.getValue(id));
+
+      if (value.from && value.to) {
+        return date >= value.from && date <= value.to;
+      }
+
+      if (value.from) {
+        return date >= value.from;
+      }
+
+      if (value.to) {
+        return date <= value.to;
+      }
+
+      return true;
+    },
+  },
+];
+
+export const requestcolumns: ColumnDef<Request>[] = [
+  {
+    accessorKey: "title",
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Title" />
+    ),
+    cell: ({ row }) => (
+      <div className="font-medium">{row.getValue("title")}</div>
+    ),
+    filterFn: "includesString",
+  },
+  {
+    accessorKey: "request_type",
+    header: "Type",
+    cell: ({ row }) => <TypeBadge type={row.getValue("request_type")} />,
+    filterFn: (row, id, value) => {
+      return value.includes(row.getValue(id));
+    },
+    enableSorting: false,
+  },
+  {
+    accessorKey: "priority",
+    header: "Priority",
+    cell: ({ row }) => <PriorityBadge priority={row.getValue("priority")} />,
+    filterFn: (row, id, value) => {
+      return value.includes(row.getValue(id));
+    },
+    enableSorting: false,
+  },
+  {
+    accessorKey: "status",
+    header: "Status",
+    cell: ({ row }) => <StatusBadge status={row.getValue("status")} />,
+    filterFn: (row, id, value) => {
+      return value.includes(row.getValue(id));
+    },
+    enableSorting: false,
+  },
+  {
+    accessorKey: "created_at",
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Created At" />
+    ),
+    cell: ({ row }) => formatDate(row.getValue("created_at")),
+    filterFn: (row, id, value) => {
+      // Simple date range filter
+      if (!value.from && !value.to) return true;
+
+      const date = new Date(row.getValue(id));
+
+      if (value.from && value.to) {
+        return date >= value.from && date <= value.to;
+      }
+
+      if (value.from) {
+        return date >= value.from;
+      }
+
+      if (value.to) {
+        return date <= value.to;
+      }
+
+      return true;
+    },
+  },
+  {
+    accessorKey: "updated_at",
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Updated At" />
+    ),
+    cell: ({ row }) => formatDate(row.getValue("updated_at")),
     filterFn: (row, id, value) => {
       // Simple date range filter
       if (!value.from && !value.to) return true;

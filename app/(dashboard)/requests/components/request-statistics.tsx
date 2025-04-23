@@ -12,34 +12,33 @@ import {
   RotateCcw,
   XCircle,
 } from "lucide-react";
-import { taskStatuses } from "../constants";
-import useGetTaskStatistics from "../hooks/useGetTaskStatistics";
-import { TaskStatus } from "../types";
-export default function TaskStatistics() {
+import { RequestStatus } from "@/dashboard/requests/types";
+import { requestStatuses } from "@/dashboard/requests/constants";
+import { useRequestStatistics } from "@/dashboard/requests/hooks";
+
+export function RequestStatistics() {
   const { activeProject } = useProjectStore();
 
-  const { data: taskStatsData, isPending } = useGetTaskStatistics({
+  const { data: requestStatsData, isPending } = useRequestStatistics({
     project__uuid: activeProject?.uuid || "",
   });
-  // Using the exact numbers provided
 
-  const statusIcons: Record<TaskStatus, React.ReactNode> = {
+  const statusIcons: Record<RequestStatus, React.ReactNode> = {
     toDo: <FileText />,
     pending: <Clock />,
     inProgress: <RotateCcw />,
     inReview: <AlertCircle />,
     completed: <CheckCircle2 />,
-    clientPending: <Clock />,
     cancelled: <XCircle />,
   };
 
-  const taskStats = taskStatuses.map((stat) => ({
+  const requestStats = requestStatuses.map((stat) => ({
     ...stat,
-    count: taskStatsData?.result?.[stat.value] || 0,
+    count: requestStatsData?.result?.[stat.value] || 0,
     icon: statusIcons[stat.value],
   }));
 
-  const sortedTaskStats = taskStats.sort((a, b) => {
+  const sortedRequestStats = requestStats.sort((a, b) => {
     const order = [
       "toDo",
       "inReview",
@@ -51,12 +50,11 @@ export default function TaskStatistics() {
     return order.indexOf(a.value) - order.indexOf(b.value);
   });
 
-  // add hover style to the card. when user hover on the card the blur effect will be applied
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-4">Task Statistics</h2>
+      <h2 className="text-2xl font-bold mb-4">Request Statistics</h2>
       <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-        {sortedTaskStats.map((stat) => (
+        {sortedRequestStats.map((stat) => (
           <Card
             key={stat.value}
             className={`overflow-hidden shadow-none rounded-md relative group`}
@@ -73,8 +71,6 @@ export default function TaskStatistics() {
                     <p className="text-3xl font-bold">{stat.count}</p>
                   )}
                 </div>
-                {/* make the icon absolute came from top */}
-
                 <div
                   className={`mix-blend-multiply filter blur-xl blur-0 p-2 pl-14 pb-14 group-hover:pl-30 group-hover:blur-lg group-hover:pb-30 transition-all duration-300 ${stat.bgColor} ${stat.textColor} absolute top-0 right-0`}
                 >

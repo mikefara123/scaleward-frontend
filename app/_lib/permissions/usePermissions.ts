@@ -11,6 +11,8 @@ export const usePermissions = () => {
 
   const isSuperUser = profileData?.result?.is_superuser;
   const isClient = profileData?.result?.user_type?.includes("client");
+  const isProjectManager =
+    profileData?.result?.user_type?.includes("project_manager");
 
   const skip =
     isProfileDataLoading || isSuperUser || isClient || !activeProject?.uuid;
@@ -38,6 +40,7 @@ export const usePermissions = () => {
     hasPermission,
     isClient,
     isSuperUser,
+    isProjectManager,
     PERMISSIONS,
   };
 };
