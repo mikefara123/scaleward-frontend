@@ -1,4 +1,4 @@
-import { Project } from "@/dashboard/projects/types";
+import { Project } from "@/dashboard/pages/projects/_types";
 import { CookieStore } from "@/lib/cookie-store";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";

@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
   useSidebar,
 } from "@/components/ui";
-import useGetProjects from "@/dashboard/projects/hooks/useGetProjects";
+import { useGetProjects } from "@/dashboard/pages/projects/_hooks";
 import { useProjectStore } from "@/store/useProjectStore";
 import { useEffect } from "react";
 

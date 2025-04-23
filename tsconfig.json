@@ -20,15 +20,30 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@/dashboard/*": ["./app/(dashboard)/*"],
-      "@/auth/*": ["./app/(auth)/*"],
+      "@/dashboard/*": [
+        "./app/(pages)/(dashboard)",
+        "./app/(pages)/(dashboard)/*"
+      ],
+      "@/dashboard/pages/*": [
+        "./app/(pages)/(dashboard)/(pages)",
+        "./app/(pages)/(dashboard)/(pages)/*"
+      ],
+      "@/auth/*": ["./app/(pages)/(auth)", "./app/(pages)/(auth)/*"],
+      "@/auth/pages/*": [
+        "./app/(pages)/(auth)/(pages)",
+        "./app/(pages)/(auth)/(pages)/*"
+      ],
+      "@/landing/*": ["./app/(pages)/(landing)", "./app/(pages)/(landing)/*"],
+      "@/landing/pages/*": [
+        "./app/(pages)/(landing)/(pages)",
+        "./app/(pages)/(landing)/(pages)/*"
+      ],
       "@/constants/*": ["./app/_constants/*"],
       "@/components/*": ["./app/_components/*"],
       "@/hooks/*": ["./app/_hooks/*"],
       "@/services/*": ["./app/_services/*"],
       "@/store/*": ["./app/_store/*"],
       "@/types/*": ["./app/_types/*"],
-      "@/types": ["./app/_types"],
       "@/lib/*": ["./app/_lib/*"]
     }
   },

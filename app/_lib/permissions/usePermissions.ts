@@ -1,6 +1,6 @@
 "use client";
-import useGetProfile from "@/dashboard/profile/hooks/useGetProfile";
-import useGetAssignedUserRole from "@/dashboard/projects/hooks/useGetAssignedUserRole";
+import { useGetProfile } from "@/dashboard/pages/profile/_hooks";
+import { useGetAssignedUserRole } from "@/dashboard/pages/projects/_hooks";
 import { useProjectStore } from "@/store/useProjectStore";
 import { PermissionKeys, PERMISSIONS } from "./permissions";
 

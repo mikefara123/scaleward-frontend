@@ -1,10 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-// import { useRouter } from "next/navigation";
 import KanbanItem from "./kanban-item";
-import { KanbanBoardData } from "./kanban-board";
-
-// import { routes } from "routes/routes";
+import { KanbanBoardData } from "./kanban-board.type";
 
 function SortableItem<TEditComponentProps>({
   id,

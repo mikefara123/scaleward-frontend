@@ -2,7 +2,7 @@
 
 import { FolderCode, MessageCircleMoreIcon } from "lucide-react";
 
-import ChatRoom from "@/app/(dashboard)/chat";
+import ChatRoom from "@/dashboard/pages/chat";
 import { useRightSidebar } from "@/app/_hooks/use-right-sidebar";
 import { NavUser } from "@/components/sidebar/nav-user";
 import { ProjectSwitch } from "@/components/sidebar/project-switch";

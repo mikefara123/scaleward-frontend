@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import ChatRoom from "@/app/(dashboard)/chat";
+import ChatRoom from "@/dashboard/pages/chat";
 import { useIsMobile } from "@/app/_hooks/use-mobile";
 import { useRightSidebar } from "@/app/_hooks/use-right-sidebar";
 import { Sidebar, SidebarRail } from "@/components/ui/sidebar";

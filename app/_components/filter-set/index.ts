@@ -1,2 +1,2 @@
 export { default as FilterSet } from "./filter-set";
-export * from "./types";
+export * from "./filter-set.type";

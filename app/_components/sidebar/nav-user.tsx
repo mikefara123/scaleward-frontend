@@ -25,7 +25,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui";
 import { routes } from "@/constants/routes";
-import useGetProfile from "@/dashboard/profile/hooks/useGetProfile";
+import { useGetProfile } from "@/dashboard/pages/profile/_hooks";
 import { useClearProject } from "@/store/useProjectStore";
 import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";

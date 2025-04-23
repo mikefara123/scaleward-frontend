@@ -8,21 +8,10 @@ import {
 } from "@dnd-kit/sortable";
 import DroppableContainer from "./droppable-container";
 import SortableItem from "./sortable-item";
-import { taskStatusesLabels } from "@/app/(dashboard)/tasks/constants";
-import { TaskPriority, TaskStatus } from "@/app/(dashboard)/tasks/types";
 import KanbanDragOverlay from "./kanban-drag-overlay";
 import CustomDndContext from "./custom-dnd-context";
-import { User } from "@/app/_types";
-
-export interface KanbanBoardData {
-  id: UniqueIdentifier;
-  uuid: string;
-  title: string;
-  description: string;
-  status: Exclude<TaskStatus, "clientPending">;
-  priority: TaskPriority;
-  assignees?: User[];
-}
+import { taskStatusesLabels } from "@/dashboard/pages/tasks/_constants";
+import { KanbanBoardProps, KanbanBoardData } from "./kanban-board.type";
 
 function KanbanBoard<TEditComponentProps>({
   data,
@@ -30,19 +19,7 @@ function KanbanBoard<TEditComponentProps>({
   onStatusChange,
   renderEditComponent,
   onItemClick,
-}: Readonly<{
-  data: KanbanBoardData[] | undefined;
-  hasDndPermission?: boolean;
-  renderEditComponent?: (props: TEditComponentProps) => React.ReactNode;
-  onItemClick?: (uuid: string) => void;
-  onStatusChange: (
-    data: {
-      uuid: string;
-      status: KanbanBoardData["status"];
-    },
-    options?: { onSuccess: () => void; onError: () => void }
-  ) => Promise<void>;
-}>) {
+}: KanbanBoardProps<TEditComponentProps>) {
   const [items, setItems] = useState<
     Record<KanbanBoardData["status"], KanbanBoardData[]>
   >({
