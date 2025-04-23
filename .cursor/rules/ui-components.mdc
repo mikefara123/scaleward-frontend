@@ -1,0 +1,43 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# UI Components & Styling
+
+## Component Libraries
+
+This project uses a combination of component libraries:
+
+- [Shadcn UI](mdc:app/_components/ui): For core UI components
+- [Radix UI](mdc:package.json): Primitive UI components 
+- [Tailwind CSS](mdc:tailwind.config.ts): For styling
+
+## Styling Standards
+
+- Use Tailwind CSS for styling components
+- Follow a mobile-first approach for responsive design
+- Use the `class-variance-authority` (cva) for component variations
+- Follow `tailwind-merge` patterns for conditional classes
+- Use semantic color tokens from the theme
+
+## Component Architecture
+
+- Components should be modular and reusable
+- Implement proper loading states and error handling
+- Use the composable component pattern (e.g., Dialog.Root, Dialog.Trigger, Dialog.Content)
+- Ensure accessibility compliance with aria attributes and keyboard navigation
+
+## Form Handling
+
+- Use `react-hook-form` for form state management
+- Apply `zod` for form validation
+- Create custom form component wrappers when needed
+
+## Performance Optimization
+
+- Optimize images with proper sizing and WebP format
+- Implement lazy loading for non-critical components
+- Minimize client-side JavaScript
+- Use proper keys for lists to avoid unnecessary re-renders
+- Optimize Web Vitals (LCP, CLS, FID)

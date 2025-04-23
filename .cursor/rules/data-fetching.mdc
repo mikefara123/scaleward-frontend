@@ -1,0 +1,48 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Data Fetching
+
+## React Query
+
+This project uses React Query for server state management:
+
+- Organize queries in dedicated hook files under the `hooks` directory
+- Use proper query keys for caching and invalidation
+- Implement loading and error states
+- Use optimistic updates for better UX
+- Configure appropriate stale times and refetch intervals
+
+## API Services
+
+- Define API endpoints in [_services/endpoints](mdc:app/_services/endpoints)
+- Use Axios for HTTP requests
+- Create specialized service functions for different data needs
+- Implement proper error handling and response parsing
+- Use middleware for request/response interception when needed
+
+## Server Actions
+
+For Next.js Server Actions:
+
+- Model expected errors as return values in Server Actions
+- Use Server Actions for form submissions and data mutations
+- Combine with React Query for optimistic updates
+- Implement proper validation before processing data
+
+## Authentication
+
+- Handle authentication state with NextAuth.js
+- Protect routes with proper middleware
+- Implement role-based access control
+- Handle session expiration gracefully
+
+## State Management
+
+- Use Zustand for client-side state management
+- Organize stores by feature/domain
+- Keep stores small and focused
+- Use URL search parameters (via nuqs) for shareable filter/sort state
+- Implement proper persistence strategies for relevant state

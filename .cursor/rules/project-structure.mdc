@@ -1,0 +1,35 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Project Structure
+
+This is a Next.js application with TypeScript, following a structured organization pattern.
+
+## Main Directories
+
+- [app](mdc:app): Contains all application routes and components, following Next.js App Router structure
+- [public](mdc:public): Static assets like images, fonts, etc.
+- [auth.ts](mdc:auth.ts): Authentication configuration
+- [middleware.ts](mdc:middleware.ts): Next.js middleware for request interception
+
+## Application Structure
+
+The app directory follows a specific organization:
+
+- **Route Groups**:
+  - [(auth)](mdc:app/(auth)): Authentication-related pages (login, verify-otp)
+  - [(dashboard)](mdc:app/(dashboard)): Main application features (projects, tasks, etc.)
+  - [(landing)](mdc:app/(landing)): Public-facing pages (packages, checkout)
+
+- **Shared Components and Utilities**:
+  - [_components](mdc:app/_components): Reusable UI components
+  - [_hooks](mdc:app/_hooks): Custom React hooks
+  - [_lib](mdc:app/_lib): Utility functions and libraries
+  - [_services](mdc:app/_services): API service functions
+  - [_store](mdc:app/_store): State management (Zustand)
+  - [_types](mdc:app/_types): TypeScript type definitions
+
+- **API Routes**:
+  - [api](mdc:app/api): Backend API endpoints
