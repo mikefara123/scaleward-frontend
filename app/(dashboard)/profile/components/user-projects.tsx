@@ -7,12 +7,14 @@ import {
   CardHeader,
   CardTitle,
   Button,
+  Skeleton,
 } from "@/components/ui";
 import { SquareKanban } from "lucide-react";
 import { Project } from "@/dashboard/projects/types";
 import { routes } from "@/constants/routes";
 import Link from "next/link";
 import useGetProjects from "@/dashboard/projects/hooks/useGetProjects";
+
 const projectStatusColors: Record<Project["status"], string> = {
   active: "bg-green-100 text-green-800",
   paused: "bg-orange-100 text-orange-800",
@@ -131,13 +133,13 @@ function UserProjectsSkeleton() {
               >
                 <div className="space-y-2 w-full">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                    <div className="h-5 w-40 bg-primary/10 animate-pulse rounded" />
-                    <div className="h-5 w-16 bg-primary/10 animate-pulse rounded-full" />
+                    <Skeleton className="h-5 w-40" />
+                    <Skeleton className="h-5 w-16 rounded-full" />
                   </div>
-                  <div className="h-4 w-full bg-primary/10 animate-pulse rounded" />
-                  <div className="h-4 w-3/4 bg-primary/10 animate-pulse rounded" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-3/4" />
                 </div>
-                <div className="h-9 w-28 bg-primary/10 animate-pulse rounded" />
+                <Skeleton className="h-9 w-28" />
               </div>
             ))}
         </div>

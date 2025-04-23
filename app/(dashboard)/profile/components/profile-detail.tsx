@@ -10,20 +10,18 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Skeleton,
 } from "@/components/ui";
-import { Profile } from "../types";
-import { profileUserTypes } from "../constants";
-import { ProfileEditDialog } from "./profile-edit-dialog";
 import { Edit, MapPin, Mail, User, Briefcase, FileText } from "lucide-react";
-import { useIsMobile } from "@/app/_hooks/use-mobile";
-import { capitalizeFirstLetter } from "@/app/_lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { ProfileEditDialog } from "@/dashboard/profile/components/profile-edit-dialog";
+import useGetProfile from "@/dashboard/profile/hooks/useGetProfile";
+import { profileUserTypes } from "@/dashboard/profile/constants";
 
-type ProfileDetailProps = {
-  profile: Profile | undefined;
-  isLoading: boolean;
-};
+export function ProfileDetail() {
+  const { data: profileData, isLoading } = useGetProfile();
+  const profile = profileData?.result;
 
-export function ProfileDetail({ profile, isLoading }: ProfileDetailProps) {
   const isMobile = useIsMobile();
   if (isLoading || !profile) {
     return <ProfileDetailSkeleton />;
@@ -31,9 +29,7 @@ export function ProfileDetail({ profile, isLoading }: ProfileDetailProps) {
 
   const fullName =
     profile.first_name.trim() || profile.last_name.trim()
-      ? `${capitalizeFirstLetter(profile.first_name)} ${capitalizeFirstLetter(
-          profile.last_name
-        )}`
+      ? `${profile.first_name} ${profile.last_name}`
       : "Not specified";
 
   const fullAddress =
@@ -101,7 +97,7 @@ export function ProfileDetail({ profile, isLoading }: ProfileDetailProps) {
                 )}
               </Avatar>
 
-              <h2 className="text-xl font-semibold">{fullName}</h2>
+              <h2 className="text-xl font-semibold capitalize">{fullName}</h2>
               <p className="text-muted-foreground">{profile.email}</p>
 
               <div className="flex flex-wrap gap-2 mt-3">
@@ -173,24 +169,24 @@ export function ProfileDetail({ profile, isLoading }: ProfileDetailProps) {
 
 function ProfileDetailSkeleton() {
   return (
-    <Card className="shadow-sm border-0 bg-white dark:bg-gray-950">
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <div>
-          <div className="h-7 w-48 bg-primary/10 animate-pulse rounded" />
-          <div className="h-4 w-64 bg-primary/10 animate-pulse rounded mt-2" />
+    <Card className="shadow-none">
+      <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-2">
+        <div className="space-y-2">
+          <Skeleton className="h-7 w-48" />
+          <Skeleton className="h-4 w64" />
         </div>
-        <div className="h-9 w-28 bg-primary/10 animate-pulse rounded" />
+        <Skeleton className="h-9 w28" />
       </CardHeader>
 
       <CardContent>
         <div className="flex flex-col md:flex-row gap-8">
           {/* Left column with avatar and basic info */}
           <div className="md:w-1/3 space-y-6">
-            <div className="flex flex-col items-center md:items-start">
-              <div className="h-32 w-32 rounded-xl bg-primary/10 animate-pulse" />
-              <div className="h-6 w-40 bg-primary/10 animate-pulse rounded mt-4" />
-              <div className="h-4 w-48 bg-primary/10 animate-pulse rounded mt-2" />
-              <div className="h-6 w-24 bg-primary/10 animate-pulse rounded mt-3" />
+            <div className="flex flex-col items-center md:items-start space-y-4">
+              <Skeleton className="h-32 w-32" />
+              <Skeleton className="h-6 w-40" />
+              <Skeleton className="h-4 w-48" />
+              <Skeleton className="h-6 w-24" />
             </div>
           </div>
 
@@ -203,10 +199,10 @@ function ProfileDetailSkeleton() {
                   .map((_, i) => (
                     <div key={`left-${i}`} className="space-y-2">
                       <div className="flex items-center gap-2">
-                        <div className="h-4 w-4 bg-primary/10 rounded-full animate-pulse" />
-                        <div className="h-4 w-24 bg-primary/10 animate-pulse rounded" />
+                        <Skeleton className="h-4 w-4" />
+                        <Skeleton className="h-4 w-24" />
                       </div>
-                      <div className="h-5 w-40 bg-primary/10 animate-pulse rounded ml-6" />
+                      <Skeleton className="h-5 w-40" />
                     </div>
                   ))}
               </div>
@@ -217,10 +213,10 @@ function ProfileDetailSkeleton() {
                   .map((_, i) => (
                     <div key={`right-${i}`} className="space-y-2">
                       <div className="flex items-center gap-2">
-                        <div className="h-4 w-4 bg-primary/10 rounded-full animate-pulse" />
-                        <div className="h-4 w-24 bg-primary/10 animate-pulse rounded" />
+                        <Skeleton className="h-4 w-4" />
+                        <Skeleton className="h-4 w-24" />
                       </div>
-                      <div className="h-5 w-40 bg-primary/10 animate-pulse rounded ml-6" />
+                      <Skeleton className="h-5 w-40" />
                     </div>
                   ))}
               </div>
