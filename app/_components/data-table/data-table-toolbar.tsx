@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
   Input,
 } from "@/components/ui";
-import { CreateTaskDialog } from "@/dashboard/tasks/components/create-task-dialog";
+import { CreateTaskDialog } from "@/dashboard/pages/tasks/_components";
 import { Table } from "@tanstack/react-table";
 import { X } from "lucide-react";
 import { DataTableViewOptions } from "./data-table-view-options";
