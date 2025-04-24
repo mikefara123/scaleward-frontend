@@ -45,7 +45,8 @@
       "@/store/*": ["./app/_store/*"],
       "@/types/*": ["./app/_types/*"],
       "@/types": ["./app/_types"],
-      "@/lib/*": ["./app/_lib/*"]
+      "@/lib/*": ["./app/_lib/*"],
+      "@/styles/*": ["./app/_styles/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
