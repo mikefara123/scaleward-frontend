@@ -1,5 +1,5 @@
 "use client";
-import { useSidebarStore } from "@/store/useSidebarStore";
+import { useSidebarStore } from "@store/useSidebarStore";
 import { useCallback } from "react";
 
 export function useRightSidebar() {

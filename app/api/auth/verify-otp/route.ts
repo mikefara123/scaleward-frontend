@@ -1,5 +1,5 @@
-import axios from "@/services/axios";
-import endpoints from "@/services/endpoints";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 

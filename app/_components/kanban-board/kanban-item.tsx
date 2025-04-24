@@ -5,11 +5,11 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../ui";
-import { taskPriorities } from "@/app/(dashboard)/tasks/constants";
+} from "@components/ui";
+import { taskPriorities } from "@tasks/_constants";
 import { Edit } from "lucide-react";
 import KanbannItemAssignees from "./kanban-item-assignees";
-import { KanbanBoardData } from "./kanban-board";
+import { KanbanBoardData } from "./kanban-board.type";
 
 function KanbanItem<TEditComponentProps>({
   data,

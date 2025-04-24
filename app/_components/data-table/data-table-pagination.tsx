@@ -7,7 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui";
+} from "@components/ui";
 import { Table } from "@tanstack/react-table";
 import {
   ChevronLeft,

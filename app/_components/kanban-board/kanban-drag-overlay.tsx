@@ -1,7 +1,7 @@
 import { createPortal } from "react-dom";
 import { DragOverlay, UniqueIdentifier } from "@dnd-kit/core";
 import KanbanItem from "./kanban-item";
-import { KanbanBoardData } from "./kanban-board";
+import { KanbanBoardData } from "./kanban-board.type";
 
 function KanbanDragOverlay({
   activeId,
