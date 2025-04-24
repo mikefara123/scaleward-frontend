@@ -10,9 +10,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   useSidebar,
-} from "@/components/ui";
-import { useGetProjects } from "@/dashboard/pages/projects/_hooks";
-import { useProjectStore } from "@/store/useProjectStore";
+} from "@components/ui";
+import { useGetProjects } from "@projects/_hooks";
+import { useProjectStore } from "@store/useProjectStore";
 import { useEffect } from "react";
 
 export function ProjectSwitch() {

@@ -6,7 +6,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui";
+} from "@components/ui";
 import { Check } from "lucide-react";
 import { PackageItemProps } from "../_types";
 

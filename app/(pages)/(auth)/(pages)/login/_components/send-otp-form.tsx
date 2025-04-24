@@ -4,9 +4,9 @@ import { GalleryVerticalEnd } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { Button, Input, Label } from "@/components/ui";
-import { routes } from "@/constants/routes";
-import { CookieStore } from "@/lib/cookie-store";
+import { Button, Input, Label } from "@components/ui";
+import { routes } from "@constants/routes";
+import { CookieStore } from "@lib/cookie-store";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useSendOtp } from "../_hooks";

@@ -11,9 +11,9 @@ import {
   CardHeader,
   CardTitle,
   Skeleton,
-} from "@/components/ui";
+} from "@components/ui";
 import { Edit, MapPin, Mail, User, Briefcase, FileText } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useIsMobile } from "@hooks/use-mobile";
 import { ProfileEditDialog } from "./profile-edit-dialog";
 import { useGetProfile } from "../_hooks";
 import { profileUserTypes } from "../_constants";

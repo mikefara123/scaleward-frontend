@@ -1,9 +1,9 @@
-import axios from "@/services/axios";
-import endpoints from "@/services/endpoints";
-import queryKeys from "@/services/query-keys";
-import { Response } from "@/types";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import queryKeys from "@services/query-keys";
+import { Response } from "@types";
 import { useQuery } from "@tanstack/react-query";
-import { Package } from "../_types/types";
+import { Package } from "../_types";
 
 export const getPackages = async () => {
   const response = await axios.get<Response<Package[]>>(

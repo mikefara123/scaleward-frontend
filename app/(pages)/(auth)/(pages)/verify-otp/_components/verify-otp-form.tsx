@@ -4,8 +4,8 @@ import { GalleryVerticalEnd } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { Button, Input, Label } from "@/components/ui";
-import { routes } from "@/constants/routes";
+import { Button, Input, Label } from "@components/ui";
+import { routes } from "@constants/routes";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useVerifyOtp } from "../_hooks";
 import OtpTimer from "./otp-timer";

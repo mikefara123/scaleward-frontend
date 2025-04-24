@@ -1,8 +1,8 @@
-import { SidebarLeft, SidebarRight } from "@/components/sidebar";
-import { DynamicBreadcrumb } from "@/components/dynamic-breadcrumb";
-import { Header } from "@/components/layout";
-import { SidebarInset, SidebarProvider } from "@/components/ui";
-import { ProjectStoreInitializer } from "@/store/ProjectStoreInitializer";
+import { SidebarLeft, SidebarRight } from "@layouts/sidebar";
+import { DynamicBreadcrumb } from "@components/dynamic-breadcrumb";
+import { Header } from "@layouts/header";
+import { SidebarInset, SidebarProvider } from "@components/ui";
+import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
 
 export default function DashboardLayout({
   children,

@@ -2,8 +2,8 @@
 
 import type React from "react";
 
-import { Card, CardContent, Skeleton } from "@/components/ui";
-import { useProjectStore } from "@/store/useProjectStore";
+import { Card, CardContent, Skeleton } from "@components/ui";
+import { useProjectStore } from "@store/useProjectStore";
 import {
   AlertCircle,
   CheckCircle2,

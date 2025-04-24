@@ -1,5 +1,5 @@
-import { PermissionKeys } from "@/lib/permissions";
-import { User } from "@/types";
+import { PermissionKeys } from "@lib/permissions";
+import { User } from "@types";
 
 export type ProjectStatus =
   | "active"

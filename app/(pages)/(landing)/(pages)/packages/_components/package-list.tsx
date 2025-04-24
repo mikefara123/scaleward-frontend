@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@components/ui";
 import { useSearchParams } from "next/navigation";
 import { useCheckout } from "../_hooks";
 import {
@@ -7,7 +7,7 @@ import {
   PackageItemProps,
   PackageListProps,
   PackagePeriod,
-} from "../_types/types";
+} from "../_types";
 import PackageItem from "./package-item";
 
 const PackageList = ({ packages }: PackageListProps) => {

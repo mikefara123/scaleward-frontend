@@ -6,11 +6,11 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
+import { taskStatusesLabels } from "@tasks/_constants";
 import DroppableContainer from "./droppable-container";
 import SortableItem from "./sortable-item";
 import KanbanDragOverlay from "./kanban-drag-overlay";
 import CustomDndContext from "./custom-dnd-context";
-import { taskStatusesLabels } from "@/dashboard/pages/tasks/_constants";
 import { KanbanBoardProps, KanbanBoardData } from "./kanban-board.type";
 
 function KanbanBoard<TEditComponentProps>({

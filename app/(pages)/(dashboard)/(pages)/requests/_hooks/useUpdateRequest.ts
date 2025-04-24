@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
-import axios from "@/services/axios";
-import endpoints from "@/services/endpoints";
-import queryKeys from "@/services/query-keys";
-import { getQueryClient } from "@/services/get-query-client";
-import { Response } from "@/types";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import queryKeys from "@services/query-keys";
+import { getQueryClient } from "@services/get-query-client";
+import { Response } from "@types";
 import { Request, UpdateRequestInput } from "../_types";
 
 export const updateRequest = async ({

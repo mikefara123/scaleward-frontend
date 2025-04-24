@@ -8,9 +8,9 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCreateRequest } from "../_hooks";
 import { RequestPriority } from "../_types";
-import { useProjectStore } from "@/store/useProjectStore";
-import { usePermissions } from "@/lib/permissions";
-import { cn } from "@/lib/utils";
+import { useProjectStore } from "@store/useProjectStore";
+import { usePermissions } from "@lib/permissions";
+import { cn } from "@lib/utils";
 import {
   Button,
   Dialog,
@@ -28,7 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
-} from "@/components/ui";
+} from "@components/ui";
 
 // Define the validation schema with Zod
 const requestFormSchema = z.object({

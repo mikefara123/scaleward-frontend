@@ -16,8 +16,8 @@ import {
   Input,
   Label,
   Textarea,
-} from "@/components/ui";
-import { Profile } from "../_types/types";
+} from "@components/ui";
+import { Profile } from "../_types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";

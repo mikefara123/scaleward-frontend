@@ -2,10 +2,10 @@
 
 import * as React from "react";
 
-import ChatRoom from "@/dashboard/pages/chat";
-import { useIsMobile } from "@/app/_hooks/use-mobile";
-import { useRightSidebar } from "@/app/_hooks/use-right-sidebar";
-import { Sidebar, SidebarRail } from "@/components/ui/sidebar";
+import ChatRoom from "@chat/index";
+import { useIsMobile } from "@hooks/use-mobile";
+import { useRightSidebar } from "@hooks/use-right-sidebar";
+import { Sidebar, SidebarRail } from "@components/ui/sidebar";
 
 // This is sample data.
 const data = {

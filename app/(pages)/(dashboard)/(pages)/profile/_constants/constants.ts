@@ -1,4 +1,4 @@
-import { UserType } from "../_types/types";
+import { UserType } from "../_types";
 
 export const profileUserTypes: Record<UserType, string> = {
   client: "Client",

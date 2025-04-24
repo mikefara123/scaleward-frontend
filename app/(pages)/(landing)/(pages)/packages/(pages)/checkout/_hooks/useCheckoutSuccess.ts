@@ -1,11 +1,11 @@
-import { routes } from "@/constants/routes";
-import { CookieStore } from "@/lib/cookie-store";
-import axios from "@/services/axios";
-import endpoints from "@/services/endpoints";
-import queryKeys from "@/services/query-keys";
-import { Response } from "@/types";
+import { routes } from "@constants/routes";
+import { CookieStore } from "@lib/cookie-store";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import queryKeys from "@services/query-keys";
+import { Response } from "@types";
 import { useQuery } from "@tanstack/react-query";
-import { CheckoutSuccessResponse } from "../_types/types";
+import { CheckoutSuccessResponse } from "../_types";
 
 const checkoutSuccess = async (session_id: string) => {
   const response = await axios.get<Response<CheckoutSuccessResponse>>(

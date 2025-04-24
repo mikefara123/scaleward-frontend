@@ -1,7 +1,7 @@
-import axios from "@/services/axios";
-import endpoints from "@/services/endpoints";
-import queryKeys from "@/services/query-keys";
-import { Response } from "@/types";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import queryKeys from "@services/query-keys";
+import { Response } from "@types";
 import { useQuery } from "@tanstack/react-query";
 import { Profile } from "../_types";
 

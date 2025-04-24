@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { ProfileDetail, UserProjects } from "./_components";
-import { Skeleton } from "@/components/ui";
+import { Skeleton } from "@components/ui";
 
 export default function ProfilePage() {
   return (

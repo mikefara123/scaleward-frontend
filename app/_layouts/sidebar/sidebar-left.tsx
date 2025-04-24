@@ -3,9 +3,9 @@
 import { Bot, Settings2, SquareTerminal } from "lucide-react";
 import * as React from "react";
 
-import { NavMain } from "@/components/sidebar/nav-main";
-import { NavRecentlyUpdated } from "@/components/sidebar/nav-recently-updates";
-import { Sidebar, SidebarContent, SidebarRail } from "@/components/ui/sidebar";
+import { NavMain } from "@layouts/sidebar/nav-main";
+import { NavRecentlyUpdated } from "@layouts/sidebar/nav-recently-updates";
+import { Sidebar, SidebarContent, SidebarRail } from "@components/ui/sidebar";
 
 // This is sample data.
 const data = {

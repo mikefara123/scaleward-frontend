@@ -2,11 +2,11 @@
 
 import { FolderCode, MessageCircleMoreIcon } from "lucide-react";
 
-import ChatRoom from "@/dashboard/pages/chat";
-import { useRightSidebar } from "@/app/_hooks/use-right-sidebar";
-import { NavUser } from "@/components/sidebar/nav-user";
-import { ProjectSwitch } from "@/components/sidebar/project-switch";
-import { Button, useSidebar } from "@/components/ui";
+import ChatRoom from "@chat/index";
+import { useRightSidebar } from "@hooks/use-right-sidebar";
+import { NavUser } from "@layouts/sidebar/nav-user";
+import { ProjectSwitch } from "@layouts/sidebar/project-switch";
+import { Button, useSidebar } from "@components/ui";
 
 export function Header() {
   const { toggleSidebar } = useSidebar();

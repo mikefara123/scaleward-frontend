@@ -1,4 +1,4 @@
-import { routes } from "@/constants/routes";
+import { routes } from "@constants/routes";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function guestMiddleware(req: NextRequest) {

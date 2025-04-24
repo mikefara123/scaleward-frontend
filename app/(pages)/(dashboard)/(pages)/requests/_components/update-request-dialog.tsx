@@ -9,8 +9,8 @@ import { z } from "zod";
 import { Request, UpdateRequestInput } from "../_types";
 import { useUpdateRequest } from "../_hooks";
 import { requestStatuses } from "../_constants";
-import { useProjectStore } from "@/store/useProjectStore";
-import { cn } from "@/lib/utils";
+import { useProjectStore } from "@store/useProjectStore";
+import { cn } from "@lib/utils";
 import {
   Button,
   Dialog,
@@ -28,7 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
-} from "@/components/ui";
+} from "@components/ui";
 
 // Define the validation schema with Zod
 const updateRequestFormSchema = z.object({

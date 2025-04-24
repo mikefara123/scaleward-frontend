@@ -1,6 +1,6 @@
 import { UniqueIdentifier } from "@dnd-kit/core";
-import { User } from "@/app/_types";
-import { TaskPriority, TaskStatus } from "@/dashboard/pages/tasks/_types";
+import { User } from "@types";
+import { TaskPriority, TaskStatus } from "@tasks/_types";
 
 export interface KanbanBoardData {
   id: UniqueIdentifier;

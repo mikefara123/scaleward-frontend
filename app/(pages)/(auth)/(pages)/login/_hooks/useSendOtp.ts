@@ -1,5 +1,5 @@
-import { SendOtpResponse } from "@/app/api/auth/send-otp/route";
-import axios from "@/services/axios";
+import { SendOtpResponse } from "@api/auth/send-otp/route";
+import axios from "@services/axios";
 import { useMutation } from "@tanstack/react-query";
 type Props = {
   email: string;

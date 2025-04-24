@@ -17,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
-} from "@/components/ui";
+} from "@components/ui";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { Task } from "../_types";

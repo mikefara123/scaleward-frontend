@@ -14,7 +14,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-} from "@/components/ui";
+} from "@components/ui";
 import Link from "next/link";
 
 type NavMainItem = {

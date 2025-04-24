@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import axios from "@/services/axios";
-import endpoints from "@/services/endpoints";
-import queryKeys from "@/services/query-keys";
-import { PaginatedResponse, Response } from "@/types";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import queryKeys from "@services/query-keys";
+import { PaginatedResponse, Response } from "@types";
 import { Request, RequestFilters } from "../_types";
 
 const convertFiltersToQueryParams = (filters?: RequestFilters) => {

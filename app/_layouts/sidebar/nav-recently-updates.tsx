@@ -25,7 +25,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
   useSidebar,
-} from "@/components/ui";
+} from "@components/ui";
 
 const recentlyUpdated = [
   {

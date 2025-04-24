@@ -1,4 +1,4 @@
-import { RequestStatus } from "../_types/types";
+import { RequestStatus } from "../_types";
 
 // Define request statuses with their styling
 export const requestStatuses = [

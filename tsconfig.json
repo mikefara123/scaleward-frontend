@@ -19,34 +19,45 @@
       }
     ],
     "paths": {
+      // Root
       "@/*": ["./*"],
-      "@/dashboard/*": [
-        "./app/(pages)/(dashboard)",
-        "./app/(pages)/(dashboard)/*"
-      ],
-      "@/dashboard/pages/*": [
-        "./app/(pages)/(dashboard)/(pages)",
-        "./app/(pages)/(dashboard)/(pages)/*"
-      ],
-      "@/auth/*": ["./app/(pages)/(auth)", "./app/(pages)/(auth)/*"],
-      "@/auth/pages/*": [
-        "./app/(pages)/(auth)/(pages)",
-        "./app/(pages)/(auth)/(pages)/*"
-      ],
-      "@/landing/*": ["./app/(pages)/(landing)", "./app/(pages)/(landing)/*"],
-      "@/landing/pages/*": [
-        "./app/(pages)/(landing)/(pages)",
-        "./app/(pages)/(landing)/(pages)/*"
-      ],
-      "@/constants/*": ["./app/_constants/*"],
-      "@/components/*": ["./app/_components/*"],
-      "@/hooks/*": ["./app/_hooks/*"],
-      "@/services/*": ["./app/_services/*"],
-      "@/store/*": ["./app/_store/*"],
-      "@/types/*": ["./app/_types/*"],
-      "@/types": ["./app/_types"],
-      "@/lib/*": ["./app/_lib/*"],
-      "@/styles/*": ["./app/_styles/*"]
+
+      //General
+      "@public/*": ["./public/*"],
+      "@api/*": ["./app/api/*"],
+
+      // Shared
+      "@components/*": ["./app/_components/*"],
+      "@constants/*": ["./app/_constants/*"],
+      "@hooks/*": ["./app/_hooks/*"],
+      "@layouts/*": ["./app/_layouts/*"],
+      "@lib/*": ["./app/_lib/*"],
+      "@services/*": ["./app/_services/*"],
+      "@store/*": ["./app/_store/*"],
+      "@styles/*": ["./app/_styles/*"],
+      "@types/*": ["./app/_types/*"],
+      "@types": ["./app/_types"],
+
+      // Auth Pages
+      "@auth/*": ["./app/(pages)/(auth)/*"],
+      "@login/*": ["./app/(pages)/(auth)/(pages)/login/*"],
+      "@verify-otp/*": ["./app/(pages)/(auth)/(pages)/verify-otp/*"],
+
+      // Dashboard Pages
+      "@dashboard/*": ["./app/(pages)/(dashboard)/*"],
+      "@billing/*": ["./app/(pages)/(dashboard)/(pages)/billing/*"],
+      "@chat/*": ["./app/(pages)/(dashboard)/(pages)/chat/*"],
+      "@notifications/*": ["./app/(pages)/(dashboard)/(pages)/notifications/*"],
+      "@pricing/*": ["./app/(pages)/(dashboard)/(pages)/pricing/*"],
+      "@profile/*": ["./app/(pages)/(dashboard)/(pages)/profile/*"],
+      "@projects/*": ["./app/(pages)/(dashboard)/(pages)/projects/*"],
+      "@requests/*": ["./app/(pages)/(dashboard)/(pages)/requests/*"],
+      "@tasks/*": ["./app/(pages)/(dashboard)/(pages)/tasks/*"],
+      "@tickets/*": ["./app/(pages)/(dashboard)/(pages)/tickets/*"],
+
+      // Landing Pages
+      "@landing/*": ["./app/(pages)/(landing)/*"],
+      "@packages/*": ["./app/(pages)/(landing)/(pages)/packages/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

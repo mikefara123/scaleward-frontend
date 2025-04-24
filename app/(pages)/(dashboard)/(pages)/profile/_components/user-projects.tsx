@@ -8,12 +8,12 @@ import {
   CardTitle,
   Button,
   Skeleton,
-} from "@/components/ui";
+} from "@components/ui";
 import { SquareKanban } from "lucide-react";
-import { routes } from "@/constants/routes";
+import { routes } from "@constants/routes";
 import Link from "next/link";
-import { useGetProjects } from "@/dashboard/pages/projects/_hooks";
-import { Project } from "@/dashboard/pages/projects/_types";
+import { useGetProjects } from "@projects/_hooks";
+import { Project } from "@projects/_types";
 
 const projectStatusColors: Record<Project["status"], string> = {
   active: "bg-green-100 text-green-800",

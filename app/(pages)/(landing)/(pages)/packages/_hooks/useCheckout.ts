@@ -1,8 +1,8 @@
-import axios from "@/services/axios";
-import endpoints from "@/services/endpoints";
-import { Response } from "@/types";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import { Response } from "@types";
 import { useMutation } from "@tanstack/react-query";
-import { CheckoutParams } from "../_types/types";
+import { CheckoutParams } from "../_types";
 
 type CheckoutResponse = {
   checkout_url: string;

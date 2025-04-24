@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import axios from "@/services/axios";
-import endpoints from "@/services/endpoints";
-import queryKeys from "@/services/query-keys";
-import { Response } from "@/types";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import queryKeys from "@services/query-keys";
+import { Response } from "@types";
 import { RequestStatistics, RequestStatisticsParams } from "../_types";
 
 export const getRequestStatistics = async (params: RequestStatisticsParams) => {

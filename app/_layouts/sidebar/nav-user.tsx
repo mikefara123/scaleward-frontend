@@ -23,10 +23,10 @@ import {
   DropdownMenuTrigger,
   SidebarMenu,
   SidebarMenuItem,
-} from "@/components/ui";
-import { routes } from "@/constants/routes";
-import { useGetProfile } from "@/dashboard/pages/profile/_hooks";
-import { useClearProject } from "@/store/useProjectStore";
+} from "@components/ui";
+import { routes } from "@constants/routes";
+import { useGetProfile } from "@profile/_hooks";
+import { useClearProject } from "@store/useProjectStore";
 import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import NextLink from "next/link";

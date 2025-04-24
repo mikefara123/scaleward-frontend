@@ -1,8 +1,8 @@
 "use client";
 
-import { routes } from "@/constants/routes";
-import { CookieStore } from "@/lib/cookie-store";
-import axios from "@/services/axios";
+import { routes } from "@constants/routes";
+import { CookieStore } from "@lib/cookie-store";
+import axios from "@services/axios";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter, useSearchParams } from "next/navigation";
 

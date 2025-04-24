@@ -1,6 +1,6 @@
-import { useSendOtp } from "../../login/_hooks";
-import { Button } from "@/components/ui";
-import { CookieStore } from "@/lib/cookie-store";
+import { useSendOtp } from "@login/_hooks";
+import { Button } from "@components/ui";
+import { CookieStore } from "@lib/cookie-store";
 import { useEffect, useState } from "react";
 
 const OtpTimer = ({ email }: { email: string }) => {

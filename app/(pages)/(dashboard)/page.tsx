@@ -9,27 +9,24 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/components/ui";
-import { DataTable, requestcolumns } from "@/components/data-table";
-import { KanbanBoard } from "@/components/kanban-board";
+} from "@components/ui";
+import { DataTable, requestcolumns } from "@components/data-table";
+import { KanbanBoard } from "@components/kanban-board";
 import {
   FilterSet,
   filterableColumn,
   searchableColumn,
-} from "@/components/filter-set";
+} from "@components/filter-set";
 import {
   RequestStatistics,
   CreateRequestDialog,
   UpdateRequestDialog,
   UpdateRequestDialogProps,
-} from "@/dashboard/pages/requests/_components";
-import {
-  useGetRequests,
-  useUpdateRequest,
-} from "@/dashboard/pages/requests/_hooks";
-import { RequestFilters } from "@/dashboard/pages/requests/_types";
-import { usePermissions } from "@/lib/permissions";
-import { useProjectStore } from "@/store/useProjectStore";
+} from "@requests/_components";
+import { useGetRequests, useUpdateRequest } from "@requests/_hooks";
+import { RequestFilters } from "@requests/_types";
+import { usePermissions } from "@lib/permissions";
+import { useProjectStore } from "@store/useProjectStore";
 
 export default function Home() {
   const { activeProject } = useProjectStore();

@@ -1,12 +1,12 @@
 "use client";
 
-import axios from "@/services/axios";
-import endpoints from "@/services/endpoints";
-import queryKeys from "@/services/query-keys";
-import { Response } from "@/types";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import queryKeys from "@services/query-keys";
+import { Response } from "@types";
 import { useMutation } from "@tanstack/react-query";
-import { Profile, UpdateProfileData } from "../_types/types";
-import { getQueryClient } from "@/app/_services/get-query-client";
+import { Profile, UpdateProfileData } from "../_types";
+import { getQueryClient } from "@services/get-query-client";
 
 // Define a type for the updateProfile function parameters
 export type UpdateProfileParams = {

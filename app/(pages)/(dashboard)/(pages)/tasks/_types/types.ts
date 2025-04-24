@@ -1,4 +1,4 @@
-import { Pagination, User } from "@/types";
+import { Pagination, User } from "@types";
 
 export type TaskPriority = "medium" | "low" | "high" | "critical";
 export type TaskComplexity = "small" | "medium" | "large" | "epic";

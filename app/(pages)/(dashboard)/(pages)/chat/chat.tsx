@@ -6,7 +6,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
-} from "@/components/ui";
+} from "@components/ui";
 import { Plus } from "lucide-react";
 
 const ChatRoom = () => {
