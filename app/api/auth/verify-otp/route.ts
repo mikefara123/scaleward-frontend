@@ -71,6 +71,7 @@ export async function POST(request: NextRequest) {
       });
       return apiResponse;
     }
+
     const apiResponse = NextResponse.json(
       {
         success: true,
@@ -78,6 +79,27 @@ export async function POST(request: NextRequest) {
       },
       { status: 200 }
     );
+    if (token) {
+      const profileData = await axios.get(endpoints.accounts.profile.profile, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const isProfileComplete =
+        Boolean(profileData.data?.result?.first_name) &&
+        Boolean(profileData.data?.result?.last_name);
+
+      if (!isProfileComplete) {
+        apiResponse.cookies.set({
+          name: "isProfileComplete",
+          value: "false",
+          path: "/",
+          maxAge: 60 * 60 * 24 * 365, // 1 year
+          sameSite: "strict",
+        });
+      }
+    }
 
     // Set cookie on the response
     apiResponse.cookies.set({
