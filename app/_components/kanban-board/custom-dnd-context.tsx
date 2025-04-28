@@ -17,7 +17,7 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
-import { KanbanBoardData } from "./kanban-board";
+import { KanbanBoardData } from "./kanban-board.type";
 
 interface CustomDndContextProps {
   children: React.ReactNode;

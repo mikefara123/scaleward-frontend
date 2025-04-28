@@ -1,7 +1,7 @@
 "use client";
-import useGetProfile from "@/dashboard/profile/hooks/useGetProfile";
-import useGetAssignedUserRole from "@/dashboard/projects/hooks/useGetAssignedUserRole";
-import { useProjectStore } from "@/store/useProjectStore";
+import { useGetProfile } from "@profile/_hooks";
+import { useGetAssignedUserRole } from "@projects/_hooks";
+import { useProjectStore } from "@store/useProjectStore";
 import { PermissionKeys, PERMISSIONS } from "./permissions";
 
 export const usePermissions = () => {

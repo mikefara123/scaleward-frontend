@@ -1,6 +1,6 @@
-import { User } from "@/app/_types";
+import { User } from "@types";
 import React from "react";
-import { Avatar, AvatarFallback } from "../ui";
+import { Avatar, AvatarFallback } from "@components/ui";
 
 function KanbannItemAssignees({ data }: { data?: User[] }) {
   if (data && data.length > 0)

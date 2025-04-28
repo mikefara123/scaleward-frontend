@@ -8,10 +8,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   Input,
-} from "@/components/ui";
+} from "@components/ui";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { FilterSetProps, FiltersType } from "./types";
+import { FilterSetProps, FiltersType } from "./filter-set.type";
 
 function checkHasFilter<TFilter>(
   filters: TFilter,

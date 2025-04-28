@@ -1,7 +1,7 @@
 // TODO: Add axios instance
 
-import { routes } from "@/constants/routes";
-import { CookieStore } from "@/lib/cookie-store";
+import { routes } from "@constants/routes";
+import { CookieStore } from "@lib/cookie-store";
 import { default as axioz } from "axios";
 import { toast } from "sonner";
 

@@ -9,8 +9,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   Input,
-} from "@/components/ui";
-import { CreateTaskDialog } from "@/dashboard/tasks/components/create-task-dialog";
+} from "@components/ui";
+import { CreateTaskDialog } from "@tasks/_components";
 import { Table } from "@tanstack/react-table";
 import { X } from "lucide-react";
 import { DataTableViewOptions } from "./data-table-view-options";

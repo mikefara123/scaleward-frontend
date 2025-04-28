@@ -1,6 +1,6 @@
-import { Card, CardContent, CardHeader, CardTitle } from "../ui";
+import { Card, CardContent, CardHeader, CardTitle } from "@components/ui";
 import { useSortable } from "@dnd-kit/sortable";
-import { KanbanBoardData } from "./kanban-board";
+import { KanbanBoardData } from "./kanban-board.type";
 
 interface DroppableContainerProps {
   id: KanbanBoardData["status"];
