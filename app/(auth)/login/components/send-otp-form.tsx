@@ -1,9 +1,9 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { GalleryVerticalEnd } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import Logo from "@/components/layout/_components/logo";
 import { Button, Input, Label } from "@/components/ui";
 import { routes } from "@/constants/routes";
 import { CookieStore } from "@/lib/cookie-store";
@@ -57,10 +57,10 @@ export function SendOtpForm() {
     <div className="flex flex-col gap-6">
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center gap-3">
             <div className="flex flex-col items-center gap-2 font-medium">
-              <div className="flex size-8 items-center justify-center rounded-md">
-                <GalleryVerticalEnd className="size-6" />
+              <div className="flex items-center justify-center">
+                <Logo />
               </div>
               <span className="sr-only">EZPZ Inc.</span>
             </div>

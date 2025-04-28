@@ -31,6 +31,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
+import { DarkModeToggle } from "../layout/_components/dark-mode-toggle";
 const links = [
   {
     label: "Profile",
@@ -82,14 +83,16 @@ export function NavUser() {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button className="h-8 w-8" variant="ghost" size="icon">
-              <Avatar className="h-8 w-8 rounded-lg">
-                {user?.avatar && (
-                  <AvatarImage src={user?.avatar} alt={user?.first_name} />
-                )}
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
-              </Avatar>
-            </Button>
+            <div className="flex items-center">
+              <Button className="h-8 w-8" variant="ghost" size="icon">
+                <Avatar className="h-8 w-8 rounded-lg">
+                  {user?.avatar && (
+                    <AvatarImage src={user?.avatar} alt={user?.first_name} />
+                  )}
+                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                </Avatar>
+              </Button>
+            </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
@@ -124,6 +127,8 @@ export function NavUser() {
                 </NextLink>
               ))}
             </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DarkModeToggle />
             <DropdownMenuSeparator />
             <DropdownMenuItem className="cursor-pointer" onClick={handleLogout}>
               <LogOut />
