@@ -1,3 +1,5 @@
+import { RequestDetailHeader, RequestStatusTimeline } from "./_components";
+
 export default async function RequestsPage({
   params,
 }: {
@@ -6,10 +8,9 @@ export default async function RequestsPage({
   const { uuid } = await params;
 
   return (
-    <div className="container py-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Request ${uuid}</h1>
-      </div>
+    <div className="container py-6 space-y-6">
+      <RequestDetailHeader requestUuid={uuid} />
+      <RequestStatusTimeline requestUuid={uuid} />
     </div>
   );
 }

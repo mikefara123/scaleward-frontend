@@ -1,24 +1,6 @@
-import { Pagination } from "@types";
-
-export type RequestStatus =
-  | "toDo"
-  | "inReview"
-  | "pending"
-  | "inProgress"
-  | "completed"
-  | "cancelled";
-
-export type RequestPriority = "low" | "medium" | "high" | "critical";
+import { Pagination, Priority, Status, Type } from "@types";
 
 export type RequestComplexity = "small" | "medium" | "large" | "epic";
-
-export type RequestType =
-  | "issue"
-  | "feature"
-  | "optimization"
-  | "setup"
-  | "bug"
-  | "other";
 
 export type RequestAttachment = {
   id: number;
@@ -37,10 +19,10 @@ export type Request = {
   project: number;
   title: string;
   description: string;
-  status: RequestStatus;
-  priority: RequestPriority;
+  status: Status;
+  priority: Priority;
   complexity: RequestComplexity;
-  request_type: RequestType;
+  request_type: Type;
   estimation_lower_bound: number;
   estimation_upper_bound: number;
   attachments: RequestAttachment[];

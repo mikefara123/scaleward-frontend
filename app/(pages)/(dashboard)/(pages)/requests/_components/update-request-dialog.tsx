@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Pencil } from "lucide-react";
+import { Edit, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -29,6 +29,7 @@ import {
   SelectValue,
   Textarea,
 } from "@components/ui";
+import { useIsMobile } from "@/app/_hooks/use-mobile";
 
 // Define the validation schema with Zod
 const updateRequestFormSchema = z.object({
@@ -76,6 +77,7 @@ export function UpdateRequestDialog({
   const [open, setOpen] = useState(false);
   const { activeProject } = useProjectStore();
   const { mutate: updateRequest, isPending } = useUpdateRequest();
+  const isMobile = useIsMobile();
 
   // Initialize React Hook Form with Zod validation
   const {
@@ -136,12 +138,17 @@ export function UpdateRequestDialog({
     <div onClick={(event) => event.stopPropagation()}>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          {trigger || (
-            <Button variant="outline" size="sm" className="h-8">
-              <Pencil className="mr-2 h-4 w-4" />
-              Edit
-            </Button>
-          )}
+          {trigger ||
+            (isMobile ? (
+              <Button variant="ghost" size="sm" className="h-8">
+                <Edit className="fill-muted-foreground stroke-white" />
+              </Button>
+            ) : (
+              <Button size="sm" className="h-8">
+                <Pencil className="mr-2 h-4 w-4" />
+                Edit Request
+              </Button>
+            ))}
         </DialogTrigger>
 
         <DialogContent className="sm:max-w-[600px]">
