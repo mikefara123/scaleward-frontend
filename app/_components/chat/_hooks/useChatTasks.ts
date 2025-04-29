@@ -1,0 +1,51 @@
+import { useProjectStore } from "@store/useProjectStore";
+import { useGetTasks } from "@tasks/_hooks";
+import { useMemo, useState } from "react";
+import { ChatTaskProps } from "../types";
+
+export const useChatTasks = (roomId: string, entity: string) => {
+  const [selectedTasks, setSelectedTasks] = useState<ChatTaskProps[]>([]);
+  const { activeProject } = useProjectStore();
+  const projectUUID = activeProject?.uuid;
+  const { data, isLoading } = useGetTasks({
+    project__uuid: projectUUID || "",
+    limit: 50,
+    is_parent: true,
+    offset: 0,
+  });
+
+  const onSelectTask = (task: ChatTaskProps) => {
+    const isSelected = selectedTasks.find((t) => t.uuid === task.uuid);
+    if (isSelected) {
+      setSelectedTasks((prev) => prev.filter((t) => t.uuid !== task.uuid));
+    } else {
+      setSelectedTasks((prev) => [...prev, task]);
+    }
+  };
+
+  const clearSelectedTasks = () => {
+    setSelectedTasks([]);
+  };
+
+  const chatTasks = useMemo(() => {
+    if (data?.result?.results?.length === 0) return [];
+
+    if (entity === "task") {
+      const parentProject = data?.result?.results?.find(
+        (task) => task.uuid === roomId
+      );
+      if (parentProject) {
+        return parentProject.sub_tasks;
+      }
+    }
+    return data?.result?.results;
+  }, [data]);
+
+  return {
+    chatTasks,
+    isLoadingTasks: isLoading,
+    onSelectTask,
+    selectedTasks,
+    clearSelectedTasks,
+  };
+};

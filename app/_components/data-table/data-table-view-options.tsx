@@ -8,7 +8,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui";
+} from "@components/ui";
 import { Table } from "@tanstack/react-table";
 import { SlidersHorizontal } from "lucide-react";
 

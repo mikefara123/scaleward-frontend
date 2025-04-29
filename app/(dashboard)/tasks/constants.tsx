@@ -1,6 +1,6 @@
-import { Avatar, AvatarFallback, Badge } from "@/components/ui";
-import { User } from "@/types/user";
-import { Task, TaskStats, TaskStatus } from "./types";
+import { Avatar, AvatarFallback, Badge } from "@components/ui";
+import { Task, TaskStats, TaskStatus } from "@tasks/_types";
+import { User } from "@types";
 
 // Task statuses labels
 export const taskStatusesLabels: Record<TaskStatus, string> = {

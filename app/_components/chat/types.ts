@@ -1,4 +1,4 @@
-import { Task } from "@/app/(dashboard)/tasks/types";
+import { Task } from "@tasks/_types";
 
 type UserInfo = {
   avatar_url: string;

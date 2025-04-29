@@ -1,6 +1,3 @@
-import useGetTasks from "@/app/(dashboard)/tasks/hooks/useGetTasks";
-import { Task } from "@/app/(dashboard)/tasks/types";
-import { useProjectStore } from "@/app/_store/useProjectStore";
 import {
   Badge,
   Button,
@@ -10,16 +7,19 @@ import {
   SidebarGroupContent,
   SidebarHeader,
   Typography,
-} from "@/components/ui";
-import { PriorityBadge, StatusBadge } from "@/dashboard/tasks/constants";
-import { useRightSidebar } from "@/hooks/use-right-sidebar";
-import { shortenText } from "@/lib/helpers";
+} from "@components/ui";
+import { useRightSidebar } from "@hooks/use-right-sidebar";
+import { shortenText } from "@lib/helpers";
+import { useProjectStore } from "@store/useProjectStore";
+import { PriorityBadge, StatusBadge } from "@tasks/_constants";
+import { useGetTasks } from "@tasks/_hooks";
+import { Task } from "@tasks/_types";
 import { ArrowLeft, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChatContainer } from "./components";
-import ChatRoom from "./components/chat-room";
+import { ChatContainer } from "./_components";
+import ChatRoom from "./_components/chat-room";
 import { ChatRoomsProps, Notification, Room } from "./types";
 type SelectedRoom = {
   entity: "project" | "task";
@@ -43,7 +43,7 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
     project__uuid: projectUUID || "",
     limit: 50,
     is_parent: true,
-    page: 1,
+    offset: 0,
   });
 
   const mergeTasksWithNotifications = (

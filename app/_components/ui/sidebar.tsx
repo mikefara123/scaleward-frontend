@@ -19,10 +19,10 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/components/ui";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { useRightSidebar } from "@/hooks/use-right-sidebar";
-import { cn } from "@/lib/utils";
+} from "@components/ui";
+import { useIsMobile } from "@hooks/use-mobile";
+import { useRightSidebar } from "@hooks/use-right-sidebar";
+import { cn } from "@lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;

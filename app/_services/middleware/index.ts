@@ -1,4 +1,4 @@
-import { routes } from "@/constants/routes";
+import { routes } from "@constants/routes";
 import { NextResponse, type NextRequest } from "next/server";
 import { authMiddleware } from "./auth-middleware";
 import { guestMiddleware } from "./guest-middleware";

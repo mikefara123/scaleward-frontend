@@ -1,4 +1,4 @@
 export type Pagination = {
-  page: number;
+  offset: number;
   limit: number;
 };
