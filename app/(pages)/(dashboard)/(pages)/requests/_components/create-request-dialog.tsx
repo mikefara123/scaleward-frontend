@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCreateRequest } from "../_hooks";
-import { RequestPriority } from "../_types";
+import { Request } from "../_types";
 import { useProjectStore } from "@store/useProjectStore";
 import { usePermissions } from "@lib/permissions";
 import { cn } from "@lib/utils";
@@ -79,7 +79,7 @@ export function CreateRequestDialog({
 
   // Custom handler for priority select since it's not a standard input
   const handlePriorityChange = (value: string) => {
-    setValue("priority", value as RequestPriority);
+    setValue("priority", value as Request["priority"]);
   };
 
   const onSubmit = (data: RequestFormValues) => {

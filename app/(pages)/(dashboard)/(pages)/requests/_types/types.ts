@@ -36,7 +36,7 @@ export type CreateRequestInput = {
   project: number;
   title: string;
   description?: string;
-  priority?: RequestPriority;
+  priority?: Priority;
   attachments?: string[];
 };
 
