@@ -1,5 +1,7 @@
-import { Button, Typography } from "@components/ui";
+import { Button, Skeleton, Typography } from "@components/ui";
 import { FileDown } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
 import { Message } from "../types";
 
 type Props = {
@@ -7,6 +9,8 @@ type Props = {
 };
 
 const ChatFileMessage = ({ message }: Props) => {
+  const [isImageLoading, setIsImageLoading] = useState(true);
+
   const downloadFile = (link: string, fileName: string) => {
     const downloadLink = document.createElement("a");
     downloadLink.setAttribute("href", link);
@@ -19,11 +23,20 @@ const ChatFileMessage = ({ message }: Props) => {
       {message.file_url && (
         <div className="my-2">
           {message.file_type.startsWith("image") && (
-            <img
-              src={message.file_url}
-              alt={message.file_name}
-              className="rounded-lg max-w-[300px]"
-            />
+            <div className="relative">
+              {isImageLoading && (
+                <Skeleton className="w-[300px] bg-accent/10 h-[200px] rounded-lg" />
+              )}
+              <Image
+                src={message.file_url}
+                alt={message.file_name}
+                className="rounded-lg w-auto max-w-[300px] max-h-full"
+                loading="lazy"
+                width={300}
+                height={300}
+                onLoadingComplete={() => setIsImageLoading(false)}
+              />
+            </div>
           )}
           {message.file_type.startsWith("application/") && (
             <div className="flex items-center gap-1 bg-white rounded-lg p-1">

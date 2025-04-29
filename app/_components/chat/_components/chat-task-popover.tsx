@@ -6,6 +6,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
+  Typography,
 } from "@components/ui";
 import { ListTodo } from "lucide-react";
 import { ChatTaskProps } from "../types";
@@ -33,8 +34,13 @@ const ChatTaskPopover = ({ tasks, onSelectTask, selectedTasks }: Props) => {
           <ListTodo />
         </Button>
       </PopoverTrigger>
-      <PopoverContent>
+      <PopoverContent side="top" sideOffset={20}>
         <div className="flex flex-col gap-2">
+          {tasks?.length === 0 && (
+            <div className="flex items-center justify-center h-full">
+              <Typography variant="body_s_regular">No tasks found</Typography>
+            </div>
+          )}
           {tasks.map((task) => (
             <div key={task.uuid} className="flex items-center gap-2">
               <Checkbox

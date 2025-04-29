@@ -1,4 +1,5 @@
 import { FileDown } from "lucide-react";
+import Link from "next/link";
 import { ChatMediaProps } from "../types";
 
 const ChatMedia = ({ messages }: ChatMediaProps) => {
@@ -15,10 +16,11 @@ const ChatMedia = ({ messages }: ChatMediaProps) => {
   return (
     <div className="grid grid-cols-3 gap-2 p-2">
       {mediaMessages.map((message) => (
-        <div
+        <Link
           className="rounded-md overflow-hidden shadow-sm"
           key={message.id}
-          onClick={() => downloadFile(message.file_url, message.file_name)}
+          href={message.file_url}
+          target="_blank"
         >
           {message.file_url && (
             <>
@@ -37,7 +39,7 @@ const ChatMedia = ({ messages }: ChatMediaProps) => {
               )}
             </>
           )}
-        </div>
+        </Link>
       ))}
     </div>
   );

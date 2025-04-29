@@ -75,7 +75,7 @@ const ChatRoom = ({ roomId, entity, entityTitle }: Props) => {
                 setView(view as "chat" | "media");
               }}
             >
-              <TabsList className="flex gap-2.5 w-full rounded-none items-center justify-center h-auto">
+              <TabsList className="flex gap-2.5 w-full rounded-none items-center justify-center h-auto sticky top-0 z-10">
                 <TabsTrigger value="chat" data-testid="chat-tab">
                   Chat
                 </TabsTrigger>
