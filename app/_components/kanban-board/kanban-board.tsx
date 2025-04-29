@@ -65,7 +65,7 @@ function KanbanBoard<TEditComponentProps>({
       onStatusChange={onStatusChange}
     >
       <>
-        <div className="h-full relative flex gap-4 overflow-x-auto px-4 pb-6">
+        <div className="relative flex-1 flex gap-4 overflow-x-auto px-4 pb-6">
           <SortableContext items={[...containers]}>
             {containers.map((containerId) => (
               <DroppableContainer

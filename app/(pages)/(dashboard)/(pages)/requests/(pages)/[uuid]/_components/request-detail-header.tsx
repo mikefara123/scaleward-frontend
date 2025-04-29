@@ -29,19 +29,21 @@ export function RequestDetailHeader({ requestUuid }: { requestUuid: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2 justify-between">
-        <h1 className="text-2xl font-bold truncate capitalize">
-          <span>{request?.title}</span>
-        </h1>
-
-        {isProjectManager && <UpdateRequestDialog request={request} />}
+    <div className="flex justify-between gap-2">
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <h1 className="text-2xl font-bold truncate capitalize">
+            {request?.title}
+          </h1>
+          <div className="flex items-center gap-2 self-start flex-wrap">
+            {request?.status && <StatusBadge status={request.status} />}
+            {request?.priority && <PriorityBadge priority={request.priority} />}
+            {request?.request_type && <TypeBadge type={request.request_type} />}
+          </div>
+        </div>
+        <p className="text-sm text-muted-foreground">{request?.description}</p>
       </div>
-      <div className="flex items-center gap-2 self-start">
-        {request?.status && <StatusBadge status={request.status} />}
-        {request?.priority && <PriorityBadge priority={request.priority} />}
-        {request?.request_type && <TypeBadge type={request.request_type} />}
-      </div>
+      {isProjectManager && <UpdateRequestDialog request={request} />}
     </div>
   );
 }
