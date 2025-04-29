@@ -1,6 +1,65 @@
 import { Avatar, AvatarFallback, Badge } from "@components/ui";
-import { Task, TaskStats, TaskStatus } from "@tasks/_types";
+import {
+  Task,
+  TaskPriority,
+  TaskStats,
+  TaskStatus,
+  TaskType,
+} from "@tasks/_types";
 import { User } from "@types";
+import {
+  ChevronDown,
+  ChevronUp,
+  ChevronsUp,
+  CircleAlert,
+  CodeXml,
+  Equal,
+  Network,
+  PackagePlus,
+} from "lucide-react";
+
+// Task Priority Icons
+export const taskPriorityIcons: Record<TaskPriority, React.ReactNode> = {
+  low: <ChevronDown size={16} className="text-muted-foreground" />,
+  medium: <Equal size={16} className="text-blue-500" />,
+  high: <ChevronUp size={16} className="text-orange-500" />,
+  critical: <ChevronsUp size={16} className="text-red-500" />,
+};
+
+export const taskPriorities = {
+  low: {
+    label: "Low",
+    bgColor: "bg-muted",
+    textColor: "text-muted-foreground",
+    icon: taskPriorityIcons.low,
+  },
+  medium: {
+    label: "Medium",
+    bgColor: "bg-blue-50",
+    textColor: "text-blue-500",
+    icon: taskPriorityIcons.medium,
+  },
+  high: {
+    label: "High",
+    bgColor: "bg-orange-50",
+    textColor: "text-orange-500",
+    icon: taskPriorityIcons.high,
+  },
+  critical: {
+    label: "Critical",
+    bgColor: "bg-red-50",
+    textColor: "text-red-500",
+    icon: taskPriorityIcons.critical,
+  },
+};
+
+// Task Priority Icons
+export const TaskTypeIcons: Record<TaskType, React.ReactNode> = {
+  issue: <CircleAlert className="text-red-500" />,
+  feature: <CodeXml className="text-green-500" />,
+  optimization: <PackagePlus className="text-blue-500" />,
+  setup: <Network className="text-muted-foreground" />,
+};
 
 // Task statuses labels
 export const taskStatusesLabels: Record<TaskStatus, string> = {

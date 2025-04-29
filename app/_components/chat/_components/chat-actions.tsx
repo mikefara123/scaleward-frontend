@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui";
+import { Button } from "@components/ui";
 import { Paperclip, SendHorizonal } from "lucide-react";
 import { ChatTaskProps } from "../types";
 import ChatTaskPopover from "./chat-task-popover";
