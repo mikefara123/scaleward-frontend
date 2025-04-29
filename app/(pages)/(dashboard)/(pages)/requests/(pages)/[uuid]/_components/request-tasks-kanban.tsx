@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PlusIcon } from "lucide-react";
-import { Button } from "@components/ui";
+import { Button, Skeleton } from "@components/ui";
 import {
   filterableColumn,
   FilterSet,
@@ -26,7 +26,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
     request_uuid: requestUuid,
   });
 
-  const { data } = useGetTasks(filters);
+  const { data, isLoading } = useGetTasks(filters);
 
   // Update filters when active project changes
   useEffect(() => {
@@ -37,11 +37,12 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   }, [activeProject]);
 
   // Map task statuses to kanban statuses
-  const tasks = data?.result.results.map((item) => ({
-    ...item,
-    status:
-      item.task_status === "clientPending" ? "inReview" : item.task_status,
-  }));
+  const tasks =
+    data?.result.results.map((item) => ({
+      ...item,
+      status:
+        item.task_status === "clientPending" ? "inReview" : item.task_status,
+    })) ?? [];
 
   const searchableColumns: searchableColumn<TaskFilters>[] = [
     {
@@ -63,6 +64,10 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
     },
   ];
 
+  if (isLoading) {
+    return <Skeleton className="h-64 w-full" />;
+  }
+
   return (
     <>
       <div className="flex justify-between items-center">
@@ -79,13 +84,21 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
           Add Task
         </Button>
       </div>
-      <KanbanBoard
-        data={tasks}
-        // onStatusChange={() => {}}
-        renderEditComponent={() => null}
-        onItemClick={(uuid) => push(`/tasks/${uuid}`)}
-        hasDndPermission={isProjectManager}
-      />
+
+      {tasks.length <= 0 ? (
+        <div className="flex-1 flex items-center justify-center text-center text-gray-500">
+          No tasks found
+        </div>
+      ) : (
+        <KanbanBoard
+          data={tasks}
+          // TODO: add onStatusChange and renderEditComponent
+          // onStatusChange={() => {}}
+          // renderEditComponent={() => null}
+          onItemClick={(uuid) => push(`/tasks/${uuid}`)}
+          hasDndPermission={isProjectManager}
+        />
+      )}
     </>
   );
 }
