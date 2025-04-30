@@ -6,11 +6,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@components/ui";
-import { taskPriorities } from "@tasks/_constants";
 import { Edit } from "lucide-react";
 import KanbannItemAssignees from "./kanban-item-assignees";
 import { KanbanBoardData } from "./kanban-board.type";
-
+import { PriorityBadge } from "@components/priority-badge";
 function KanbanItem<TEditComponentProps>({
   data,
   isDragging,
@@ -53,16 +52,7 @@ function KanbanItem<TEditComponentProps>({
             <KanbannItemAssignees data={data.assignees} />
           </div>
 
-          {data.priority && (
-            <span
-              className={`px-4 py-2 rounded-lg  flex items-center gap-2 text-xs ${
-                taskPriorities[data.priority].bgColor
-              } ${taskPriorities[data.priority].textColor}`}
-            >
-              {taskPriorities[data.priority].icon}
-              {taskPriorities[data.priority].label}
-            </span>
-          )}
+          {data.priority && <PriorityBadge priority={data.priority} />}
         </div>
       </CardContent>
     </Card>

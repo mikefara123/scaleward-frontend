@@ -23,7 +23,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
     limit: 500,
     offset: 0,
     project__uuid: activeProject?.uuid || "",
-    request_uuid: requestUuid,
+    // request_uuid: requestUuid,
   });
 
   const { data, isLoading } = useGetTasks(filters);

@@ -3,13 +3,13 @@ import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
 import { Response } from "@types";
 import { useQuery } from "@tanstack/react-query";
-import { TaskStatus } from "../_types";
+import { Status } from "@/app/_types";
 
 type Params = {
   project__uuid: string;
 };
 
-type TaskStatistics = Record<TaskStatus, number>;
+type TaskStatistics = Record<Status, number>;
 
 export const getTaskStatistics = async (params: Params) => {
   const response = await axios.get<Response<TaskStatistics>>(
