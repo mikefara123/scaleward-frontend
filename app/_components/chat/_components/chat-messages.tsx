@@ -66,7 +66,7 @@ const ChatMessages = ({
                         {message.reply_to && (
                           <div
                             className={cn(
-                              "rounded-lg bg-accent-foreground flex flex-col gap-1 p-1",
+                              "rounded-lg bg-white/10 flex flex-col gap-1 p-1",
                               !isSameUser && "bg-white text-primary"
                             )}
                           >
