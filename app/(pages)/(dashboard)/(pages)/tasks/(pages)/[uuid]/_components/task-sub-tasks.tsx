@@ -10,20 +10,14 @@ import {
   Button,
   Skeleton,
 } from "@components/ui";
-import { StatusBadge } from "@components/status-badge";
-import { PriorityBadge } from "@components/priority-badge";
-import { EditIcon, PlusIcon, UserPlus } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 import { usePermissions } from "@lib/permissions";
-import { TypeBadge } from "@/app/_components/type-badge";
-import { Avatar, AvatarFallback } from "@components/ui";
-import { AssignUserPopover } from "./assign-user-popover";
-import { UpdateTaskDialog } from "./update-task-dialog";
-import { useGetProjectAssignedUsers } from "@projects/_hooks";
+import { CreateTaskDialog } from "@tasks/_components";
+import { SubTaskItem } from "./sub-task-item";
 
 export function TaskSubTasks({ taskUuid }: { taskUuid: string }) {
   const { data, isLoading } = useGetTask(taskUuid);
   const { hasPermission } = usePermissions();
-  const { data: projectAssignedUsers } = useGetProjectAssignedUsers();
   const task = data?.result;
 
   if (isLoading) {
@@ -48,96 +42,23 @@ export function TaskSubTasks({ taskUuid }: { taskUuid: string }) {
           </CardDescription>
         </div>
         {hasPermission(["add_sub_task"]) && (
-          <Button size="sm" className="h-8 gap-1">
-            <PlusIcon className="h-3.5 w-3.5" />
-            <span>Add Sub-Task</span>
-          </Button>
+          <CreateTaskDialog
+            requestId={task.request}
+            parentId={task.id}
+            trigger={
+              <Button size="sm" className="h-8 gap-1">
+                <PlusIcon className="h-3.5 w-3.5" />
+                <span>Add Sub-Task</span>
+              </Button>
+            }
+          />
         )}
       </CardHeader>
       <CardContent>
         {subTasks.length > 0 ? (
           <ul className="space-y-2">
             {subTasks.map((subTask) => (
-              <li key={subTask.id}>
-                <div className="flex items-center justify-between p-3 border rounded-md hover:bg-muted/50 transition-colors group">
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2">
-                      <div className="font-medium group-hover:text-primary transition-colors">
-                        {subTask.title}
-                      </div>
-
-                      <div className="flex gap-2 shrink-0">
-                        {subTask.task_status && (
-                          <StatusBadge status={subTask.task_status} />
-                        )}
-                        {subTask.priority && (
-                          <PriorityBadge priority={subTask.priority} />
-                        )}
-                        {subTask.task_type && (
-                          <TypeBadge type={subTask.task_type} />
-                        )}
-                      </div>
-                    </div>
-                    {subTask.description && (
-                      <div className="text-xs text-muted-foreground line-clamp-1">
-                        {subTask.description}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex gap-2 shrink-0">
-                    <div>
-                      {subTask.assignees && subTask.assignees.length > 0 ? (
-                        <div className="flex -space-x-4">
-                          {subTask.assignees.slice(0, 3).map((assigneeId) => (
-                            <Avatar key={assigneeId} className="size-8">
-                              <AvatarFallback className="size-8 text-xs text-muted-foreground border-2 border-solid border-white">
-                                {projectAssignedUsers?.result
-                                  .find((user) => user.user.id === assigneeId)
-                                  ?.user.first_name?.[0]?.toUpperCase()}
-                                {projectAssignedUsers?.result
-                                  .find((user) => user.user.id === assigneeId)
-                                  ?.user.last_name?.[0]?.toUpperCase()}
-                              </AvatarFallback>
-                            </Avatar>
-                          ))}
-                          {hasPermission(["add_assignee_to_sub_task"]) && (
-                            <AssignUserPopover
-                              taskUuid={subTask.uuid}
-                              taskAssignees={subTask.assignees}
-                              trigger={
-                                <Button
-                                  variant="secondary"
-                                  size="icon"
-                                  className="rounded-full border-2 border-solid border-white z-10 size-8"
-                                >
-                                  <UserPlus />
-                                </Button>
-                              }
-                            />
-                          )}
-                        </div>
-                      ) : (
-                        hasPermission(["add_assignee_to_sub_task"]) && (
-                          <AssignUserPopover
-                            taskUuid={subTask.uuid}
-                            taskAssignees={subTask.assignees}
-                          />
-                        )
-                      )}
-                    </div>
-
-                    <UpdateTaskDialog
-                      task={subTask}
-                      trigger={
-                        <Button variant="ghost" size="icon">
-                          <EditIcon className="size-4" />
-                        </Button>
-                      }
-                    />
-                  </div>
-                </div>
-              </li>
+              <SubTaskItem key={subTask.uuid} subTask={subTask} />
             ))}
           </ul>
         ) : (

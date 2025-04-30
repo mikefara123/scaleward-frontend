@@ -17,16 +17,6 @@ const formatTaskData = (
     // Skip undefined values
     if (value === undefined || value === null) return acc;
 
-    // Format dates to YYYY-MM-DD
-    if (
-      (key === "start_date" || key === "end_date") &&
-      (typeof value === "string" || typeof value === "number")
-    ) {
-      if (value)
-        return { ...acc, [key]: format(new Date(value), "yyyy-MM-dd") };
-      else return acc;
-    }
-
     // Include all other values
     return { ...acc, [key]: value };
   }, {});

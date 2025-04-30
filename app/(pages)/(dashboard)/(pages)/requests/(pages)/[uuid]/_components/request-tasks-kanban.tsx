@@ -14,6 +14,8 @@ import { usePermissions } from "@lib/permissions";
 import { useProjectStore } from "@store/useProjectStore";
 import { useGetTasks } from "@tasks/_hooks";
 import { TaskFilters } from "@tasks/_types";
+import { CreateTaskDialog } from "../../../../tasks/_components/create-task-dialog";
+import { useGetRequest } from "../_hooks";
 
 export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   const { activeProject } = useProjectStore();
@@ -23,9 +25,12 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
     limit: 500,
     offset: 0,
     project__uuid: activeProject?.uuid || "",
-    // request_uuid: requestUuid,
+    request_uuid: requestUuid,
   });
-
+  const { data: request } = useGetRequest({
+    uuid: requestUuid,
+    project__uuid: activeProject?.uuid as string,
+  });
   const { data, isLoading } = useGetTasks(filters);
 
   // Update filters when active project changes
@@ -40,8 +45,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   const tasks =
     data?.result.results.map((item) => ({
       ...item,
-      status:
-        item.task_status === "clientPending" ? "inReview" : item.task_status,
+      status: item.task_status,
     })) ?? [];
 
   const searchableColumns: searchableColumn<TaskFilters>[] = [
@@ -78,11 +82,10 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
           setFilters={setFilters}
         />
 
-        {/* TODO: replace with CreateTaskDialog */}
-        <Button>
-          <PlusIcon className="w-4 h-4" />
-          Add Task
-        </Button>
+        <CreateTaskDialog
+          requestUuid={requestUuid}
+          requestId={request?.result.id}
+        />
       </div>
 
       {tasks.length <= 0 ? (

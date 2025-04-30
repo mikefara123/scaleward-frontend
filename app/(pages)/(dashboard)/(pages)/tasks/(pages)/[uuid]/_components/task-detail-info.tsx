@@ -16,13 +16,42 @@ import {
 import { useGetTask } from "../_hooks";
 import { format } from "date-fns";
 import { CalendarIcon, UsersIcon, InfoIcon } from "lucide-react";
-import { AssignUserPopover } from "./assign-user-popover";
+import { AssignUserPopover } from "@tasks/_components";
 import { usePermissions } from "@lib/permissions/usePermissions";
+import { useEffect, useState } from "react";
+import { useUpdateTask } from "../_hooks/useUpdateTask";
+import { toast } from "sonner";
 
 export function TaskDetailInfo({ taskUuid }: { taskUuid: string }) {
-  const { data, isLoading } = useGetTask(taskUuid);
-  const task = data?.result;
+  const [assignees, setAssignees] = useState<(number | string)[]>([]);
+
   const { hasPermission } = usePermissions();
+  const { data, isLoading } = useGetTask(taskUuid);
+  const { mutate: updateTask, isPending: isUpdatingTask } = useUpdateTask();
+
+  const task = data?.result;
+
+  useEffect(() => {
+    setAssignees(task?.assignees.map((assignee) => assignee.id) || []);
+  }, [data]);
+
+  const handlePopoverClose = () => {
+    updateTask(
+      {
+        uuid: taskUuid,
+        assignees: assignees,
+      },
+      {
+        onSuccess: () => {
+          toast.success("Task updated successfully");
+        },
+        onError: (error) => {
+          console.error("Update error", error);
+          toast.error("Failed to update task");
+        },
+      }
+    );
+  };
 
   if (isLoading) {
     return <Skeleton className="h-64 w-full" />;
@@ -97,8 +126,10 @@ export function TaskDetailInfo({ taskUuid }: { taskUuid: string }) {
               </h3>
               {hasPermission(["add_assignee_to_task"]) && (
                 <AssignUserPopover
-                  taskUuid={taskUuid}
-                  taskAssignees={task.assignees.map((assignee) => assignee.id)}
+                  assignees={assignees}
+                  setAssignees={setAssignees}
+                  onPopoverClose={handlePopoverClose}
+                  isLoading={isUpdatingTask}
                 />
               )}
             </div>

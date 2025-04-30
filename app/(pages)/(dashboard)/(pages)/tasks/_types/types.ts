@@ -59,3 +59,20 @@ export type TaskStats = {
   bgColor: string;
   textColor: string;
 };
+
+export type CreateTaskInput = {
+  project__uuid?: string;
+  request_uuid?: string;
+  title: string;
+  description?: string;
+  priority: Priority;
+  task_status: Status;
+  task_type: Type;
+  complexity: TaskComplexity;
+  estimation_lower_bound?: number;
+  estimation_upper_bound?: number;
+  finished_note?: string;
+  assignees?: (number | string)[];
+  parent?: string | number | null;
+  request?: string | number | null;
+};
