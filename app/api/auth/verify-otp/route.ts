@@ -11,6 +11,7 @@ type VerifyOtpResponse = {
     is_created: boolean;
     access: string;
     refresh: string;
+    is_verified: boolean;
   };
 };
 // Define validation schema for OTP verification
@@ -50,6 +51,7 @@ export async function POST(request: NextRequest) {
 
     // Extract token from response
     const token = response.data.result.access;
+    const isVerified = response.data.result.is_verified;
     // Create response with the data
 
     if (!token) {
@@ -80,17 +82,7 @@ export async function POST(request: NextRequest) {
       { status: 200 }
     );
     if (token) {
-      const profileData = await axios.get(endpoints.accounts.profile.profile, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const isProfileComplete =
-        Boolean(profileData.data?.result?.first_name) &&
-        Boolean(profileData.data?.result?.last_name);
-
-      if (!isProfileComplete) {
+      if (!isVerified) {
         apiResponse.cookies.set({
           name: "isProfileComplete",
           value: "false",

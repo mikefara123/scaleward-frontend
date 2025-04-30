@@ -4,23 +4,24 @@ import { GalleryVerticalEnd } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import useGetProfile from "@/app/(dashboard)/profile/hooks/useGetProfile";
 import { Button, Input, Label } from "@/components/ui";
 import { routes } from "@/constants/routes";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { toast } from "sonner";
 import useUpdateInformation from "../hooks/useUpdateInformation";
-
+// add phone number validation to form
 const updateInformationSchema = z.object({
   first_name: z.string().min(1, { message: "First name is required" }),
   last_name: z.string().min(1, { message: "Last name is required" }),
+  phone_number: z.string().min(1, { message: "Phone number is required" }),
 });
 
 type UpdateInformationFormData = z.infer<typeof updateInformationSchema>;
 
 export function UpdateInformationForm() {
-  const searchParams = useSearchParams();
-  const error = searchParams.get("error");
-  const errorMessage = searchParams.get("errorMessage");
+  const { data: profileData } = useGetProfile();
   const { mutateAsync: updateInformation, isPending } = useUpdateInformation();
   const router = useRouter();
 
@@ -28,14 +29,24 @@ export function UpdateInformationForm() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<UpdateInformationFormData>({
     resolver: zodResolver(updateInformationSchema),
     defaultValues: {
       first_name: "",
       last_name: "",
+      phone_number: "",
     },
   });
+
+  useEffect(() => {
+    reset({
+      first_name: profileData?.result?.first_name || "",
+      last_name: profileData?.result?.last_name || "",
+      phone_number: profileData?.result?.phone_number || "",
+    });
+  }, [profileData]);
 
   // Handle form submission
   const onSubmit = async (data: UpdateInformationFormData) => {
@@ -100,6 +111,27 @@ export function UpdateInformationForm() {
               {errors.last_name && (
                 <p className="text-sm text-destructive">
                   {errors.last_name.message}
+                </p>
+              )}
+            </div>
+            <div className="grid gap-3">
+              <Label
+                htmlFor="phone_number"
+                className={errors.phone_number ? "text-destructive" : ""}
+              >
+                Phone Number
+              </Label>
+              <Input
+                id="phone_number"
+                type="text"
+                placeholder="Enter your phone number"
+                className={errors.phone_number ? "border-destructive" : ""}
+                disabled={isPending}
+                {...register("phone_number")}
+              />
+              {errors.phone_number && (
+                <p className="text-sm text-destructive">
+                  {errors.phone_number.message}
                 </p>
               )}
             </div>

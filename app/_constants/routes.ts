@@ -2,6 +2,7 @@ export const routes = {
   auth: {
     login: "/login",
     verifyOtp: "/verify-otp",
+    googleCallback: "/google/callback",
   },
   landing: {
     packages: "/packages",
