@@ -168,77 +168,88 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
         />
       ) : (
         <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <div
-                className="flex items-start gap-2 whitespace-nowrap border-b p-4 text-sm leading-tight hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer"
-                onClick={() =>
-                  onRoomClick(
-                    projectUUID || "",
-                    activeProject?.name || "",
-                    "project",
-                    generalProjectNotificationCount || 0
-                  )
-                }
-              >
-                <div className="flex w-full items-center gap-2">
-                  <span className="font-medium">{activeProject?.name}</span>
-                  <Badge
-                    variant="secondary"
-                    className="bg-purple-700 text-purple-50"
+          {projectUUID ? (
+            <>
+              <SidebarGroup>
+                <SidebarGroupContent>
+                  <div
+                    className="flex items-start gap-2 whitespace-nowrap border-b p-4 text-sm leading-tight hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer"
+                    onClick={() =>
+                      onRoomClick(
+                        projectUUID || "",
+                        activeProject?.name || "",
+                        "project",
+                        generalProjectNotificationCount || 0
+                      )
+                    }
                   >
-                    {activeProject?.status}
-                  </Badge>
+                    <div className="flex w-full items-center gap-2">
+                      <span className="font-medium">{activeProject?.name}</span>
+                      <Badge
+                        variant="secondary"
+                        className="bg-purple-700 text-purple-50"
+                      >
+                        {activeProject?.status}
+                      </Badge>
+                    </div>
+                    {generalProjectNotificationCount && (
+                      <Badge variant="outline">
+                        {generalProjectNotificationCount}
+                      </Badge>
+                    )}
+                  </div>
+                </SidebarGroupContent>
+              </SidebarGroup>
+
+              <Typography
+                variant="body_m_bold"
+                className="p-2"
+                data-testid="tasks-rooms"
+              >
+                Tasks Rooms ({tasks?.length})
+              </Typography>
+              {isTasksLoading && (
+                <div className="flex justify-center items-center h-full">
+                  <Loader variant="dots" />
                 </div>
-                {generalProjectNotificationCount && (
-                  <Badge variant="outline">
-                    {generalProjectNotificationCount}
-                  </Badge>
-                )}
-              </div>
-            </SidebarGroupContent>
-          </SidebarGroup>
-          <Typography
-            variant="body_m_bold"
-            className="p-2"
-            data-testid="tasks-rooms"
-          >
-            Tasks Rooms ({tasks?.length})
-          </Typography>
-          {isTasksLoading && (
-            <div className="flex justify-center items-center h-full">
-              <Loader variant="dots" />
+              )}
+              <SidebarGroup>
+                <SidebarGroupContent>
+                  {tasks?.map((task) => (
+                    <div
+                      key={task.uuid}
+                      className="flex items-start gap-2 whitespace-nowrap border-b p-4 text-sm leading-tight last:border-b-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer"
+                      onClick={() =>
+                        onRoomClick(
+                          task.uuid,
+                          task.title,
+                          "task",
+                          task.notificationCount
+                        )
+                      }
+                    >
+                      <div className="flex w-full items-center gap-2">
+                        <Typography variant="label_l_medium">
+                          {task.title}
+                        </Typography>
+                        <StatusBadge status={task.task_status} />
+                        <PriorityBadge priority={task.priority} />
+                      </div>
+                      {task.notificationCount > 0 && (
+                        <Badge variant="outline">
+                          {task.notificationCount}
+                        </Badge>
+                      )}
+                    </div>
+                  ))}
+                </SidebarGroupContent>
+              </SidebarGroup>
+            </>
+          ) : (
+            <div className="flex flex-col items-center justify-center h-full">
+              <Typography variant="body_m_bold">No project selected</Typography>
             </div>
           )}
-          <SidebarGroup>
-            <SidebarGroupContent>
-              {tasks?.map((task) => (
-                <div
-                  key={task.uuid}
-                  className="flex items-start gap-2 whitespace-nowrap border-b p-4 text-sm leading-tight last:border-b-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer"
-                  onClick={() =>
-                    onRoomClick(
-                      task.uuid,
-                      task.title,
-                      "task",
-                      task.notificationCount
-                    )
-                  }
-                >
-                  <div className="flex w-full items-center gap-2">
-                    <Typography variant="label_l_medium">
-                      {task.title}
-                    </Typography>
-                    <StatusBadge status={task.task_status} />
-                    <PriorityBadge priority={task.priority} />
-                  </div>
-                  {task.notificationCount > 0 && (
-                    <Badge variant="outline">{task.notificationCount}</Badge>
-                  )}
-                </div>
-              ))}
-            </SidebarGroupContent>
-          </SidebarGroup>
         </SidebarContent>
       )}
     </ChatContainer>
