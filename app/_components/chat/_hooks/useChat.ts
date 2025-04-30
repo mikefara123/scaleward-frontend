@@ -29,6 +29,7 @@ export const useChat = ({
   const [isReadingHistory, setIsReadingHistory] = useState(false);
   const [isHistoryEnd, setIsHistoryEnd] = useState(false);
   const [page, setPage] = useState(1);
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
   const pageSize = 10;
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -60,7 +61,7 @@ export const useChat = ({
     shouldReconnect: (closeEvent) => true, // Auto-reconnect on disconnection
   });
 
-  const handleSetMessages = (data: Message[]) => {
+  const handleSetMessages = (data: Message[], isHistoryMessage = false) => {
     setMessages((prevMessages) => {
       data.forEach((message: Message) => {
         message.page = page;
@@ -83,6 +84,12 @@ export const useChat = ({
       });
     }
   };
+
+  const scrollToBottom = () => {
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
   useEffect(() => {
     if (lastMessage !== null) {
       const data = JSON.parse(lastMessage.data);
@@ -90,7 +97,7 @@ export const useChat = ({
       if (data.type === "history") {
         if (data.is_history_end) setIsHistoryEnd(true);
 
-        handleSetMessages(data.messages);
+        handleSetMessages(data.messages, true);
         const lastPage = page - 1;
         const lastPageDiv = document.getElementById(`page-${lastPage}`);
         if (lastPageDiv) {
@@ -98,6 +105,11 @@ export const useChat = ({
             lastPageDiv.scrollIntoView();
             setLoading(false);
           }, 100);
+        }
+
+        // If this is the first history message, mark initial load as complete
+        if (page === 1) {
+          setIsInitialLoad(false);
         }
       } else if (data.type === "chat_message" || data.type === "file_message") {
         handleSetMessages([data]);
@@ -108,14 +120,21 @@ export const useChat = ({
   }, [lastMessage]);
 
   useEffect(() => {
-    if (isReadingHistory) return;
+    // Don't auto-scroll to bottom if we're loading more history or during initial load
+    if (isReadingHistory || isInitialLoad) return;
 
-    if (messagesEndRef.current && messages.length > 0) {
+    // Only auto-scroll to the latest message when a new message arrives (not on initial load)
+    if (
+      messagesEndRef.current &&
+      messages.length > 0 &&
+      view === "chat" &&
+      page === 1
+    ) {
       setTimeout(() => {
-        messagesEndRef?.current?.scrollIntoView({ behavior: "smooth" });
+        scrollToBottom();
       }, 100);
     }
-  }, [messages, isReadingHistory]);
+  }, [messages, isReadingHistory, isInitialLoad, view, page]);
 
   useEffect(() => {
     if (view === "media") {
@@ -151,6 +170,7 @@ export const useChat = ({
           };
           sendWsMessage(JSON.stringify(messageData));
           setInputMessage("");
+          clearSelectedTasks();
           setFile(null);
         };
         reader.readAsDataURL(file);
@@ -169,15 +189,13 @@ export const useChat = ({
         sendWsMessage(JSON.stringify(messageData));
         setInputMessage("");
         clearSelectedTasks();
-        // scroll to the end of the messages
-        if (messagesEndRef.current) {
-          messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
-        }
+        scrollToBottom();
       }
     }
   };
 
   const loadMoreMessages = () => {
+    console.log("load");
     if (!loading && !isHistoryEnd) {
       setLoading(true);
       setIsReadingHistory(true);
@@ -235,5 +253,6 @@ export const useChat = ({
     view,
     setView,
     mediaMessages,
+    isInitialLoad,
   };
 };

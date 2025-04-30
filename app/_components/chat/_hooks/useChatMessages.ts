@@ -40,8 +40,7 @@ export const useChatMessages = (messages: Message[]) => {
           fullName: message.user_info?.full_name || "",
           userEmail: message.user_info?.email || "",
           page: message.page || 1,
-          avatarUrl:
-            message.user_info?.avatar_url || "/images/avatar/avatar.webp",
+          avatarUrl: message.user_info?.avatar_url || "/avatar.webp",
           messages: [message],
         });
       }

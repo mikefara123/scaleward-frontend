@@ -25,7 +25,7 @@ const ChatFileMessage = ({ message }: Props) => {
           {message.file_type.startsWith("image") && (
             <div className="relative">
               {isImageLoading && (
-                <Skeleton className="w-[300px] bg-accent/10 h-[200px] rounded-lg" />
+                <Skeleton className="w-[300px] bg-white/90 h-[200px] rounded-lg" />
               )}
               <Image
                 src={message.file_url}

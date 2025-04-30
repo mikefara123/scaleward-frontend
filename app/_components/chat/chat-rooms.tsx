@@ -129,6 +129,7 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
 
   return (
     <ChatContainer>
+      {/*  add a blur style to sidebar header */}
       <SidebarHeader className="flex flex-row items-center justify-center p-4 border-b relative">
         <div className="absolute left-4">
           <Button

@@ -14,7 +14,7 @@ const ChatMedia = ({ messages }: ChatMediaProps) => {
     (message) => message.file_url && message.file_type.startsWith("image")
   );
   return (
-    <div className="grid grid-cols-3 gap-2 p-2">
+    <div className="grid grid-cols-3 gap-2 p-2 pt-12">
       {mediaMessages.map((message) => (
         <Link
           className="rounded-md overflow-hidden shadow-sm"
