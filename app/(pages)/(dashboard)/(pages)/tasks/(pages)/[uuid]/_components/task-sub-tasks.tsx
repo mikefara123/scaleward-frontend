@@ -73,8 +73,8 @@ export function TaskSubTasks({ taskUuid }: { taskUuid: string }) {
           <div className="flex flex-col items-center justify-center py-8 text-center">
             <h3 className="text-sm font-medium">No Sub-Tasks</h3>
             <p className="text-sm text-muted-foreground max-w-xs mt-1">
-              This task doesn't have any sub-tasks yet. Add sub-tasks to break
-              down this task into smaller pieces.
+              This task doesn&apos;t have any sub-tasks yet. Add sub-tasks to
+              break down this task into smaller pieces.
             </p>
           </div>
         )}
