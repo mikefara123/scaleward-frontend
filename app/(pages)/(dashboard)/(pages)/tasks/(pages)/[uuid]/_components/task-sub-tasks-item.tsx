@@ -27,14 +27,14 @@ export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
 
   return (
     <li key={subTask.id}>
-      <div className="flex items-center justify-between p-3 border rounded-md hover:bg-muted/50 transition-colors group">
+      <div className="flex flex-col gap-2 sm:items-center sm:flex-row sm:justify-between p-3 border rounded-md hover:bg-muted/50 transition-colors group">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col gap-2 sm:items-center sm:flex-row">
             <div className="font-medium group-hover:text-primary transition-colors">
               {subTask.title}
             </div>
 
-            <div className="flex gap-2 shrink-0">
+            <div className="flex flex-wrap gap-2">
               {subTask.task_status && (
                 <StatusBadge status={subTask.task_status} />
               )}
@@ -51,7 +51,7 @@ export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
           )}
         </div>
 
-        <div className="flex gap-2 shrink-0">
+        <div className="self-end flex gap-2 shrink-0 sm:self-stretch">
           <div>
             {subTask.assignees && subTask.assignees.length > 0 ? (
               <div className="flex -space-x-4">
