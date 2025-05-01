@@ -4,6 +4,7 @@ import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
 import { Response } from "@types";
 import { RequestStatistics, RequestStatisticsParams } from "../_types";
+import { useProjectStore } from "@/app/_store/useProjectStore";
 
 export const getRequestStatistics = async (params: RequestStatisticsParams) => {
   const response = await axios.get<Response<RequestStatistics>>(
@@ -16,10 +17,15 @@ export const getRequestStatistics = async (params: RequestStatisticsParams) => {
   return response.data;
 };
 
-export const useRequestStatistics = (params: RequestStatisticsParams) => {
+export const useRequestStatistics = (params?: RequestStatisticsParams) => {
+  const { activeProject } = useProjectStore();
+  const finalParams = {
+    project__uuid: params?.project__uuid ?? activeProject?.uuid ?? "",
+  };
+
   return useQuery({
-    queryKey: [queryKeys.requests.statistics, params],
-    queryFn: () => getRequestStatistics(params),
-    enabled: !!params.project__uuid,
+    queryKey: [queryKeys.requests.statistics, finalParams],
+    queryFn: () => getRequestStatistics(finalParams),
+    enabled: !!finalParams.project__uuid,
   });
 };

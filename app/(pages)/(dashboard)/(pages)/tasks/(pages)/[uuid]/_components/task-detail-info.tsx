@@ -1,5 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { CalendarIcon, UsersIcon, InfoIcon } from "lucide-react";
+import { toast } from "sonner";
+import { format } from "date-fns";
 import {
   Avatar,
   AvatarFallback,
@@ -13,14 +17,10 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@components/ui";
-import { useGetTask } from "../_hooks";
-import { format } from "date-fns";
-import { CalendarIcon, UsersIcon, InfoIcon } from "lucide-react";
-import { AssignUserPopover } from "@tasks/_components";
 import { usePermissions } from "@lib/permissions/usePermissions";
-import { useEffect, useState } from "react";
-import { useUpdateTask } from "../_hooks/useUpdateTask";
-import { toast } from "sonner";
+import { AssignUserPopover } from "@tasks/_components";
+import { useUpdateTask } from "@tasks/_hooks";
+import { useGetTask } from "../_hooks";
 
 export function TaskDetailInfo({ taskUuid }: { taskUuid: string }) {
   const [assignees, setAssignees] = useState<(number | string)[]>([]);
@@ -36,30 +36,27 @@ export function TaskDetailInfo({ taskUuid }: { taskUuid: string }) {
   }, [data]);
 
   const handlePopoverClose = () => {
-    updateTask(
-      {
-        uuid: taskUuid,
-        assignees: assignees,
-      },
-      {
-        onSuccess: () => {
-          toast.success("Task updated successfully");
-        },
-        onError: (error) => {
-          console.error("Update error", error);
-          toast.error("Failed to update task");
-        },
-      }
-    );
+    updateTask({
+      uuid: taskUuid,
+      assignees: assignees,
+    });
   };
 
-  if (isLoading) {
-    return <Skeleton className="h-64 w-full" />;
-  }
+  if (isLoading) return <Skeleton className="h-64 w-full" />;
 
-  if (!task) {
-    return <div>Task information not available</div>;
-  }
+  if (!task)
+    return (
+      <Card className="shadow-none">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-base font-medium">Task Details</CardTitle>
+        </CardHeader>
+        <CardContent className="flex justify-center items-center">
+          <div className="text-sm text-muted-foreground">
+            Task information not available
+          </div>
+        </CardContent>
+      </Card>
+    );
 
   return (
     <Card className="shadow-none">

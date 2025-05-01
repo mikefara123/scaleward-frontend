@@ -3,12 +3,10 @@ import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
 import { getQueryClient } from "@services/get-query-client";
-import { Response } from "@types";
-import { Task } from "@tasks/_types";
 import { useProjectStore } from "@store/useProjectStore";
+import { Response } from "@types";
+import { Task, UpdateTaskInput } from "@tasks/_types";
 import { toast } from "sonner";
-import { UpdateTaskInput } from "../_types";
-import { format } from "date-fns";
 
 const formatTaskData = (
   data: Omit<UpdateTaskInput, "uuid" | "project__uuid">
@@ -63,6 +61,10 @@ export const useUpdateTask = () => {
       queryClient.invalidateQueries({
         queryKey: [queryKeys.tasks.statistics],
       });
+    },
+    onError: (error) => {
+      toast.error("Failed to update task");
+      console.error(error);
     },
   });
 };

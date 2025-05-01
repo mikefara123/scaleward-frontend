@@ -206,10 +206,7 @@ export default function Home() {
                 renderEditComponent={
                   isProjectManager
                     ? (props: UpdateRequestDialogProps) => (
-                        <UpdateRequestDialog
-                          key={props.request.uuid}
-                          {...props}
-                        />
+                        <UpdateRequestDialog key={props.data.uuid} {...props} />
                       )
                     : undefined
                 }

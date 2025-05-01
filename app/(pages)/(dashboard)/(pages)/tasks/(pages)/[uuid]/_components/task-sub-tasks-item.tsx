@@ -1,18 +1,15 @@
-import { PriorityBadge } from "@components/priority-badge";
-import { StatusBadge } from "@components/status-badge";
-import { TypeBadge } from "@components/type-badge";
-import React from "react";
-import { Task } from "@tasks/_types";
-import { Avatar, AvatarFallback } from "@components/ui";
-import { AssignUserPopover } from "@tasks/_components";
-import { Button } from "@components/ui";
-import { EditIcon, UserPlus } from "lucide-react";
-import { useGetProjectAssignedUsers } from "@projects/_hooks";
-import { usePermissions } from "@lib/permissions/usePermissions";
-import { useUpdateTask } from "../_hooks/useUpdateTask";
-import { toast } from "sonner";
 import { useState } from "react";
-import { UpdateTaskDialog } from "./update-task-dialog";
+import { EditIcon, UserPlus } from "lucide-react";
+import { toast } from "sonner";
+import { Avatar, AvatarFallback, Button } from "@components/ui";
+import { StatusBadge } from "@components/status-badge";
+import { PriorityBadge } from "@components/priority-badge";
+import { TypeBadge } from "@components/type-badge";
+import { usePermissions } from "@lib/permissions/usePermissions";
+import { AssignUserPopover, UpdateTaskDialog } from "@tasks/_components";
+import { useUpdateTask } from "@tasks/_hooks";
+import { Task } from "@tasks/_types";
+import { useGetProjectAssignedUsers } from "@projects/_hooks";
 
 export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
   const { data: projectAssignedUsers } = useGetProjectAssignedUsers();
@@ -22,21 +19,10 @@ export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
   const [assignees, setAssignees] = useState<(number | string)[]>([]);
 
   const handlePopoverClose = () => {
-    updateTask(
-      {
-        uuid: subTask.uuid,
-        assignees: assignees,
-      },
-      {
-        onSuccess: () => {
-          toast.success("Task updated successfully");
-        },
-        onError: (error) => {
-          console.error("Update error", error);
-          toast.error("Failed to update task");
-        },
-      }
-    );
+    updateTask({
+      uuid: subTask.uuid,
+      assignees: assignees,
+    });
   };
 
   return (
@@ -112,7 +98,7 @@ export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
           </div>
 
           <UpdateTaskDialog
-            task={subTask}
+            data={subTask}
             trigger={
               <Button variant="ghost" size="icon">
                 <EditIcon className="size-4" />

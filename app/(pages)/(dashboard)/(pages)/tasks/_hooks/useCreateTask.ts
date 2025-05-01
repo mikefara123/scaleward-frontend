@@ -61,5 +61,9 @@ export const useCreateTask = () => {
         queryKey: [queryKeys.tasks.detail],
       });
     },
+    onError: (error) => {
+      toast.error("Failed to create task");
+      console.error("Error creating task:", error);
+    },
   });
 };

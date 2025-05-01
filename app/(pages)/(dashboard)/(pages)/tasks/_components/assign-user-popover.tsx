@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { Check, UserPlus } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -10,9 +12,7 @@ import {
   Input,
   Spinner,
 } from "@components/ui";
-import { Check, UserPlus } from "lucide-react";
 import { useGetProjectAssignedUsers } from "@projects/_hooks";
-import { useEffect, useState } from "react";
 
 export function AssignUserPopover({
   assignees,
@@ -22,7 +22,6 @@ export function AssignUserPopover({
   isLoading,
   alignPopover = "end",
 }: {
-  // Because of the use of the subTaskAssignees, we need to use the type (string | number)[]
   trigger?: React.ReactNode;
   assignees: (string | number)[];
   setAssignees: React.Dispatch<React.SetStateAction<(string | number)[]>>;

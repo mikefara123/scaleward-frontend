@@ -31,7 +31,7 @@ function KanbanItem<TEditComponentProps>({
 
           {renderEditComponent &&
             renderEditComponent({
-              request: data,
+              data: data,
               trigger: (
                 <Button variant="ghost" size="sm" className="h-8">
                   <Edit className="fill-muted-foreground stroke-white" />

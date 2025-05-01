@@ -1,9 +1,8 @@
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
-import { Response } from "@types";
+import { Response, Status } from "@types";
 import { useQuery } from "@tanstack/react-query";
-import { Status } from "@/app/_types";
 
 type Params = {
   project__uuid: string;

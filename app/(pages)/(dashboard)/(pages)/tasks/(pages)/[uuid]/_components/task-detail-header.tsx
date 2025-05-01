@@ -1,12 +1,12 @@
 "use client";
 
 import { Skeleton } from "@components/ui";
-import { useGetTask } from "../_hooks";
 import { StatusBadge } from "@components/status-badge";
 import { PriorityBadge } from "@components/priority-badge";
 import { TypeBadge } from "@components/type-badge";
-import { UpdateTaskDialog } from "./update-task-dialog";
 import { usePermissions } from "@lib/permissions";
+import { UpdateTaskDialog } from "@tasks/_components";
+import { useGetTask } from "../_hooks";
 
 export function TaskDetailHeader({ taskUuid }: { taskUuid: string }) {
   const { data, isLoading } = useGetTask(taskUuid);
@@ -14,13 +14,9 @@ export function TaskDetailHeader({ taskUuid }: { taskUuid: string }) {
 
   const task = data?.result;
 
-  if (isLoading) {
-    return <Skeleton className="h-12 w-48" />;
-  }
+  if (isLoading) return <Skeleton className="h-12 w-48" />;
 
-  if (!task) {
-    return <div>Task not found</div>;
-  }
+  if (!task) return <div>Task not found</div>;
 
   return (
     <div className="flex justify-between gap-2">
@@ -37,7 +33,7 @@ export function TaskDetailHeader({ taskUuid }: { taskUuid: string }) {
         </div>
         <p className="text-sm text-muted-foreground">{task.description}</p>
       </div>
-      {hasPermission(["change_task"]) && <UpdateTaskDialog task={task} />}
+      {hasPermission(["change_task"]) && <UpdateTaskDialog data={task} />}
     </div>
   );
 }

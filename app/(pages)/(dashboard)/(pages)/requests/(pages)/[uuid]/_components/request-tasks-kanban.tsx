@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { PlusIcon } from "lucide-react";
-import { Button, Skeleton } from "@components/ui";
+import { Skeleton } from "@components/ui";
 import {
   filterableColumn,
   FilterSet,
@@ -12,14 +11,19 @@ import {
 import { KanbanBoard } from "@components/kanban-board";
 import { usePermissions } from "@lib/permissions";
 import { useProjectStore } from "@store/useProjectStore";
-import { useGetTasks } from "@tasks/_hooks";
+import {
+  CreateTaskDialog,
+  UpdateTaskDialog,
+  UpdateTaskDialogProps,
+} from "@tasks/_components";
+import { useGetTasks, useUpdateTask } from "@tasks/_hooks";
 import { TaskFilters } from "@tasks/_types";
-import { CreateTaskDialog } from "../../../../tasks/_components/create-task-dialog";
+import { Status } from "@types";
 import { useGetRequest } from "../_hooks";
 
 export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   const { activeProject } = useProjectStore();
-  const { isProjectManager } = usePermissions();
+  const { isClient } = usePermissions();
   const { push } = useRouter();
   const [filters, setFilters] = useState<TaskFilters>({
     limit: 500,
@@ -32,6 +36,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
     project__uuid: activeProject?.uuid as string,
   });
   const { data, isLoading } = useGetTasks(filters);
+  const { mutate: updateTask } = useUpdateTask();
 
   // Update filters when active project changes
   useEffect(() => {
@@ -95,11 +100,21 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
       ) : (
         <KanbanBoard
           data={tasks}
-          // TODO: add onStatusChange and renderEditComponent
-          // onStatusChange={() => {}}
-          // renderEditComponent={() => null}
+          onStatusChange={async (data, options) => {
+            updateTask({ uuid: data.uuid, task_status: data.status }, options);
+          }}
+          renderEditComponent={({
+            data,
+            ...rest
+          }: UpdateTaskDialogProps & { data: { status: Status } }) => (
+            <UpdateTaskDialog
+              key={data.uuid}
+              data={{ ...data, task_status: data.status }}
+              {...rest}
+            />
+          )}
           onItemClick={(uuid) => push(`/tasks/${uuid}`)}
-          hasDndPermission={isProjectManager}
+          hasDndPermission={!isClient}
         />
       )}
     </>

@@ -27,9 +27,9 @@ import {
   Avatar,
   AvatarFallback,
 } from "@components/ui";
-import { useCreateTask } from "@tasks/_hooks/";
 import { statuses, priorities, types } from "@constants/task-and-request";
 import { AssignUserPopover } from "@tasks/_components";
+import { useCreateTask } from "@tasks/_hooks/";
 import { useGetProjectAssignedUsers } from "@projects/_hooks";
 
 // Define the validation schema with Zod
@@ -135,10 +135,6 @@ export function CreateTaskDialog({
           if (onTaskCreated) {
             onTaskCreated();
           }
-        },
-        onError: (error: any) => {
-          console.error("Error creating task:", error);
-          toast.error("Failed to create task");
         },
       }
     );

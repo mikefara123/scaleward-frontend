@@ -1,41 +1,22 @@
 "use client";
 
-import type React from "react";
-
 import { Card, CardContent, Skeleton } from "@components/ui";
-import { useProjectStore } from "@store/useProjectStore";
-import {
-  AlertCircle,
-  CheckCircle2,
-  Clock,
-  FileText,
-  RotateCcw,
-  XCircle,
-} from "lucide-react";
-import { Request } from "../_types";
-import { requestStatuses } from "../_constants";
-import { useRequestStatistics } from "../_hooks";
+import { statuses } from "@constants/task-and-request";
+import { useRequestStatistics } from "@requests/_hooks";
+import { Status } from "@types";
 
 export function RequestStatistics() {
-  const { activeProject } = useProjectStore();
+  const { data: requestStatsData, isPending } = useRequestStatistics();
 
-  const { data: requestStatsData, isPending } = useRequestStatistics({
-    project__uuid: activeProject?.uuid || "",
-  });
+  const statusValues = Object.keys(statuses) as Status[];
 
-  const statusIcons: Record<Request["status"], React.ReactNode> = {
-    toDo: <FileText />,
-    pending: <Clock />,
-    inProgress: <RotateCcw />,
-    inReview: <AlertCircle />,
-    completed: <CheckCircle2 />,
-    cancelled: <XCircle />,
-  };
-
-  const requestStats = requestStatuses.map((stat) => ({
-    ...stat,
-    count: requestStatsData?.result?.[stat.value] || 0,
-    icon: statusIcons[stat.value],
+  const requestStats = statusValues.map((statusKey) => ({
+    value: statusKey,
+    label: statuses[statusKey].label,
+    bgColor: statuses[statusKey].bgColor,
+    textColor: statuses[statusKey].textColor,
+    count: requestStatsData?.result?.[statusKey] || 0,
+    icon: statuses[statusKey].icon,
   }));
 
   const sortedRequestStats = requestStats.sort((a, b) => {

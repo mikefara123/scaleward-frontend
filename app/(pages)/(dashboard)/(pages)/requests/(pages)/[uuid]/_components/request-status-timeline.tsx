@@ -1,9 +1,9 @@
 "use client";
 
-import { StatusHistory } from "@components/status-history";
-import { useGetRequestStatusHistory } from "../_hooks";
 import { Skeleton } from "@components/ui";
+import { StatusHistory } from "@components/status-history";
 import { useProjectStore } from "@store/useProjectStore";
+import { useGetRequestStatusHistory } from "../_hooks";
 
 export function RequestStatusTimeline({
   requestUuid,
