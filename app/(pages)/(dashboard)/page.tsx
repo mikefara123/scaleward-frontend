@@ -95,7 +95,7 @@ export default function Home() {
   }
 
   // Extract tasks from the nested response structure and ensure it's the correct type
-  const requests = data?.result.results;
+  const requests = data?.result.results ?? [];
   const totalCount = data?.result.count || 0;
   const pageCount = Math.ceil(totalCount / filters.limit);
 
@@ -185,7 +185,7 @@ export default function Home() {
             <TabsContent value="table">
               <DataTable
                 columns={requestcolumns}
-                data={requests ?? []}
+                data={requests}
                 pageCount={pageCount}
                 onPaginationChange={handlePaginationChange}
                 pageSize={filters.limit}
@@ -194,24 +194,33 @@ export default function Home() {
               />
             </TabsContent>
             <TabsContent value="kanban" className="flex flex-col gap-4">
-              <KanbanBoard
-                data={requests}
-                hasDndPermission={!!isProjectManager}
-                onStatusChange={async (data, options) => {
-                  updateRequest(
-                    { project__uuid: activeProject.uuid, ...data },
-                    options
-                  );
-                }}
-                renderEditComponent={
-                  isProjectManager
-                    ? (props: UpdateRequestDialogProps) => (
-                        <UpdateRequestDialog key={props.data.uuid} {...props} />
-                      )
-                    : undefined
-                }
-                onItemClick={(uuid) => push(`/requests/${uuid}`)}
-              />
+              {requests.length <= 0 ? (
+                <div className="flex-1 flex items-center justify-center text-center text-gray-500">
+                  No requests found
+                </div>
+              ) : (
+                <KanbanBoard
+                  data={requests}
+                  hasDndPermission={!!isProjectManager}
+                  onStatusChange={async (data, options) => {
+                    updateRequest(
+                      { project__uuid: activeProject.uuid, ...data },
+                      options
+                    );
+                  }}
+                  renderEditComponent={
+                    isProjectManager
+                      ? (props: UpdateRequestDialogProps) => (
+                          <UpdateRequestDialog
+                            key={props.data.uuid}
+                            {...props}
+                          />
+                        )
+                      : undefined
+                  }
+                  onItemClick={(uuid) => push(`/requests/${uuid}`)}
+                />
+              )}
             </TabsContent>
           </>
         )}
