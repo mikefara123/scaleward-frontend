@@ -1,0 +1,45 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Error Handling
+
+## General Principles
+
+- Handle errors and edge cases early in the execution flow
+- Use early returns and guard clauses for better readability
+- Implement proper error logging
+- Display user-friendly error messages
+- Provide recovery mechanisms where possible
+
+## Form Validation
+
+- Use Zod for schema validation
+- Implement client-side validation for immediate feedback
+- Ensure server-side validation for security
+- Display validation errors in-line with form fields
+- Group related validation errors
+
+## API Error Handling
+
+- Model expected errors as return values in Server Actions
+- Use consistent error response structure
+- Handle network errors gracefully
+- Implement proper retry mechanisms for transient failures
+- Display appropriate UI feedback for API errors (toasts, inline messages, etc.)
+
+## UI Error States
+
+- Implement error boundaries for unexpected errors
+- Design clear error states for components
+- Provide actionable error messages 
+- Include retry/refresh functionality where appropriate
+- Handle loading, empty, and error states consistently
+
+## Authentication Errors
+
+- Properly handle session expiration
+- Redirect to login for authentication failures
+- Provide clear permission denied messages
+- Implement secure token refresh flows

@@ -1,0 +1,50 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Next.js App Router
+
+## Route Organization
+
+- Use route groups (parentheses) for logical organization
+- Follow the nested structure for URL paths
+- Implement dynamic routes with appropriate segments
+- Use loading.tsx for Suspense loading states
+- Implement error.tsx for error boundaries
+
+## Server vs Client Components
+
+- Default to Server Components when possible
+- Add `'use client'` directive only when necessary:
+  - When using React hooks (useState, useEffect, etc.)
+  - When using browser APIs
+  - When using client-side libraries
+- Keep client components small and focused
+
+## Data Fetching
+
+For Server Components:
+- Use async/await directly in components
+- Fetch data at the highest level possible
+- Use React cache() for deduplication when appropriate
+
+For Client Components:
+- Use React Query hooks for data fetching
+- Implement proper loading and error states
+- Use optimistic updates for better UX
+
+## Layouts and Templates
+
+- Use layout.tsx for persistent UI elements
+- Implement nested layouts for shared UI across routes
+- Use page.tsx for the main content of each route
+- Consider template.tsx for layouts that re-render on navigation
+
+## Middleware
+
+- Use middleware.ts for request interception
+- Implement route protection
+- Handle redirects based on authentication state
+- Apply consistent headers
+- Configure proper matching paths
