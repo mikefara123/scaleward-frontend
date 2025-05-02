@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { useNotifications } from "../_hooks/useNotification";
 import ChatRooms from "../chat-rooms";
+
 const ChatSidebarTrigger = () => {
   const { setContent, isOpen, setRightSidebarOpen } = useRightSidebar();
   const pathname = usePathname();

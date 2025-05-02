@@ -47,9 +47,9 @@ const ChatMessages = ({
                       <div
                         key={message.id}
                         className={cn(
-                          "flex relative w-fit flex-col rounded-t-[12px] rounded-br-[12px] rounded-bl-[12px] py-2 px-3 bg-accent hover:shadow-sm",
+                          "flex relative w-fit flex-col rounded-t-[12px] rounded-br-[12px] rounded-bl-[12px] py-2 px-3 bg-gray-100 dark:bg-sidebar hover:shadow-sm",
                           userId === message.user_info?.uuid &&
-                            "bg-primary text-white"
+                            "bg-primary dark:bg-primary text-white dark:text-white"
                         )}
                         onMouseEnter={(e) => {
                           const replyButton =
