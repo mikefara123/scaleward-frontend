@@ -6,13 +6,12 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { taskStatusesLabels } from "@tasks/_constants";
 import DroppableContainer from "./droppable-container";
 import SortableItem from "./sortable-item";
 import KanbanDragOverlay from "./kanban-drag-overlay";
 import CustomDndContext from "./custom-dnd-context";
 import { KanbanBoardProps, KanbanBoardData } from "./kanban-board.type";
-
+import { statuses } from "@/app/_constants/task-and-request";
 function KanbanBoard<TEditComponentProps>({
   data,
   hasDndPermission = true,
@@ -65,14 +64,14 @@ function KanbanBoard<TEditComponentProps>({
       onStatusChange={onStatusChange}
     >
       <>
-        <div className="h-full relative flex gap-4 overflow-x-auto px-4 pb-6">
+        <div className="relative flex-1 flex gap-4 overflow-x-auto px-4 pb-6">
           <SortableContext items={[...containers]}>
             {containers.map((containerId) => (
               <DroppableContainer
                 key={containerId}
                 id={containerId}
                 items={items[containerId]}
-                label={taskStatusesLabels[containerId]}
+                label={statuses[containerId].label}
               >
                 <SortableContext
                   items={items[containerId]}

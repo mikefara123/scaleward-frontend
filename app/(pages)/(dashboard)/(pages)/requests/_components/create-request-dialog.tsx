@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCreateRequest } from "../_hooks";
-import { RequestPriority } from "../_types";
+import { Request } from "../_types";
 import { useProjectStore } from "@store/useProjectStore";
 import { usePermissions } from "@lib/permissions";
 import { cn } from "@lib/utils";
@@ -29,7 +29,7 @@ import {
   SelectValue,
   Textarea,
 } from "@components/ui";
-
+import { priorities } from "@constants/task-and-request";
 // Define the validation schema with Zod
 const requestFormSchema = z.object({
   title: z
@@ -79,7 +79,7 @@ export function CreateRequestDialog({
 
   // Custom handler for priority select since it's not a standard input
   const handlePriorityChange = (value: string) => {
-    setValue("priority", value as RequestPriority);
+    setValue("priority", value as Request["priority"]);
   };
 
   const onSubmit = (data: RequestFormValues) => {
@@ -107,10 +107,6 @@ export function CreateRequestDialog({
           if (onRequestCreated) {
             onRequestCreated();
           }
-        },
-        onError: (error) => {
-          console.error("Error creating request:", error);
-          toast.error("Failed to create request");
         },
       }
     );
@@ -188,10 +184,18 @@ export function CreateRequestDialog({
                     <SelectValue placeholder="Select priority" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="low">Low</SelectItem>
-                    <SelectItem value="medium">Medium</SelectItem>
-                    <SelectItem value="high">High</SelectItem>
-                    <SelectItem value="critical">Critical</SelectItem>
+                    <SelectItem value="low">
+                      {priorities["low"].icon} Low
+                    </SelectItem>
+                    <SelectItem value="medium">
+                      {priorities["medium"].icon} Medium
+                    </SelectItem>
+                    <SelectItem value="high">
+                      {priorities["high"].icon} High
+                    </SelectItem>
+                    <SelectItem value="critical">
+                      {priorities["critical"].icon} Critical
+                    </SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.priority && (

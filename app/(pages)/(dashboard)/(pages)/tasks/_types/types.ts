@@ -1,37 +1,37 @@
-import { Pagination, User } from "@types";
+import { Pagination, Priority, Status, Type, User } from "@types";
 
-export type TaskPriority = "medium" | "low" | "high" | "critical";
 export type TaskComplexity = "small" | "medium" | "large" | "epic";
-export type TaskType = "issue" | "feature" | "optimization" | "setup";
-export type TaskStatus =
-  | "toDo"
-  | "inProgress"
-  | "clientPending"
-  | "completed"
-  | "inReview"
-  | "pending"
-  | "inProgress"
-  | "cancelled";
+
+export type TaskAttachment = {
+  id: number;
+  uuid: string;
+  file_id: string;
+  file_name: string;
+  file_type: string | null;
+  file_size: number | null;
+  file_url: string;
+  created_at: string;
+};
 
 export type Task = {
   id: number;
   uuid: string;
   title: string;
-  priority: TaskPriority;
+  priority: Priority;
   description: string;
   repository: number | null;
   project: number;
   request: number;
-  task_type: TaskType;
-  task_status: TaskStatus;
-  sub_tasks: Task[];
+  task_type: Type;
+  task_status: Status;
+  sub_tasks: (Omit<Task, "assignees"> & { assignees: (number | string)[] })[];
   assignees: User[];
-  start_date: string;
-  end_date: string;
   complexity: TaskComplexity;
-  rough_estimation: number;
+  estimation_lower_bound: number;
+  estimation_upper_bound: number;
   finished_note: string;
   parent: number | null;
+  attachments: TaskAttachment[];
   created_at: string;
   updated_at: string;
 };
@@ -41,8 +41,6 @@ export type TaskFilters = Pagination & {
   complexity?: Task["complexity"];
   priority?: Task["priority"];
   task_status?: Task["task_status"];
-  end_date?: Task["end_date"];
-  start_date?: Task["start_date"];
   repository_uuid?: string;
   request_uuid?: string;
   is_parent?: boolean;
@@ -54,10 +52,42 @@ export type TaskActionsProps = {
 };
 
 export type TaskStats = {
-  value: TaskStatus;
+  value: Status;
   label: string;
   count?: number;
   icon?: React.ReactNode;
   bgColor: string;
   textColor: string;
+};
+
+export type CreateTaskInput = {
+  project__uuid?: string;
+  request_uuid?: string;
+  title: string;
+  description?: string;
+  priority: Priority;
+  task_status: Status;
+  task_type: Type;
+  complexity: TaskComplexity;
+  estimation_lower_bound?: number;
+  estimation_upper_bound?: number;
+  finished_note?: string;
+  assignees?: (number | string)[];
+  parent?: string | number | null;
+  request?: string | number | null;
+};
+
+export type UpdateTaskInput = {
+  uuid: string;
+  project__uuid?: string;
+  title?: string;
+  description?: string;
+  priority?: Priority;
+  task_status?: Status;
+  task_type?: Type;
+  complexity?: TaskComplexity;
+  estimation_lower_bound?: number;
+  estimation_upper_bound?: number;
+  finished_note?: string;
+  assignees?: (number | string)[];
 };

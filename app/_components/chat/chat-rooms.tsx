@@ -11,7 +11,7 @@ import {
 import { useRightSidebar } from "@hooks/use-right-sidebar";
 import { shortenText } from "@lib/helpers";
 import { useProjectStore } from "@store/useProjectStore";
-import { PriorityBadge, StatusBadge } from "@tasks/_constants";
+import { PriorityBadge, StatusBadge } from "@tasks/_constants/constants";
 import { useGetTasks } from "@tasks/_hooks";
 import { Task } from "@tasks/_types";
 import { ArrowLeft, X } from "lucide-react";
@@ -21,6 +21,7 @@ import { useEffect, useState } from "react";
 import { ChatContainer } from "./_components";
 import ChatRoom from "./_components/chat-room";
 import { ChatRoomsProps, Notification, Room } from "./types";
+
 type SelectedRoom = {
   entity: "project" | "task";
   title: string;

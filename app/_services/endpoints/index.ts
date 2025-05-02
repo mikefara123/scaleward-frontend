@@ -6,6 +6,8 @@ import projects from "./projects";
 import stripe from "./stripe";
 import tasks from "./tasks";
 import requests from "./requests";
+import requestStatusHistory from "./request-status-history";
+import taskStatusHistory from "./task-status-history";
 
 const endpoints = {
   accounts,
@@ -16,6 +18,8 @@ const endpoints = {
   tasks,
   stripe,
   requests,
+  requestStatusHistory,
+  taskStatusHistory,
 };
 
 export default endpoints;

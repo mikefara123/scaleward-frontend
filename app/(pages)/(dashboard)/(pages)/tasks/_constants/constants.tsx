@@ -1,12 +1,6 @@
 import { Avatar, AvatarFallback, Badge } from "@components/ui";
-import {
-  Task,
-  TaskPriority,
-  TaskStats,
-  TaskStatus,
-  TaskType,
-} from "@tasks/_types";
-import { User } from "@types";
+import { TaskStats } from "@tasks/_types";
+import { Priority, Status, Type, User } from "@types";
 import {
   ChevronDown,
   ChevronUp,
@@ -19,7 +13,7 @@ import {
 } from "lucide-react";
 
 // Task Priority Icons
-export const taskPriorityIcons: Record<TaskPriority, React.ReactNode> = {
+export const taskPriorityIcons: Record<Priority, React.ReactNode> = {
   low: <ChevronDown size={16} className="text-muted-foreground" />,
   medium: <Equal size={16} className="text-blue-500" />,
   high: <ChevronUp size={16} className="text-orange-500" />,
@@ -54,22 +48,23 @@ export const taskPriorities = {
 };
 
 // Task Priority Icons
-export const TaskTypeIcons: Record<TaskType, React.ReactNode> = {
+export const TaskTypeIcons: Record<Type, React.ReactNode> = {
   issue: <CircleAlert className="text-red-500" />,
   feature: <CodeXml className="text-green-500" />,
   optimization: <PackagePlus className="text-blue-500" />,
   setup: <Network className="text-muted-foreground" />,
+  bug: <CircleAlert className="text-red-500" />,
+  other: <CircleAlert className="text-muted-foreground" />,
 };
 
 // Task statuses labels
-export const taskStatusesLabels: Record<TaskStatus, string> = {
+export const taskStatusesLabels: Record<Status, string> = {
   toDo: "To Do",
   pending: "Pending",
   inProgress: "In Progress",
   inReview: "In Review",
   completed: "Completed",
   cancelled: "Cancelled",
-  clientPending: "Client Pending",
 };
 
 // Task statuses
@@ -113,7 +108,7 @@ export const taskStatuses: TaskStats[] = [
 ];
 
 // Priority badge component
-export const PriorityBadge = ({ priority }: { priority: Task["priority"] }) => {
+export const PriorityBadge = ({ priority }: { priority: Priority }) => {
   const priorityClasses = {
     low: "bg-green-100 text-green-800",
     medium: "bg-blue-100 text-blue-800",
@@ -129,12 +124,14 @@ export const PriorityBadge = ({ priority }: { priority: Task["priority"] }) => {
 };
 
 // Type badge component
-export const TypeBadge = ({ type }: { type: Task["task_type"] }) => {
+export const TypeBadge = ({ type }: { type: Type }) => {
   const typeClasses = {
     feature: "bg-purple-100 text-purple-800",
     issue: "bg-red-100 text-red-800",
     optimization: "bg-blue-100 text-blue-800",
     setup: "bg-gray-100 text-gray-800",
+    bug: "bg-orange-100 text-orange-800",
+    other: "bg-muted-foreground text-muted-foreground",
   };
 
   return (
@@ -145,7 +142,7 @@ export const TypeBadge = ({ type }: { type: Task["task_type"] }) => {
 };
 
 // Status badge component
-export const StatusBadge = ({ status }: { status: Task["task_status"] }) => {
+export const StatusBadge = ({ status }: { status: Status }) => {
   const statusClasses = {
     toDo: "bg-gray-100 text-gray-800",
     inProgress: "bg-blue-100 text-blue-800",

@@ -94,6 +94,19 @@ export function getBreadcrumbs(pathname: string): Breadcrumb[] {
 
       return breadcrumbs;
     }
+
+    if (baseRoute === "/tasks" && pathSegments.length === 2) {
+      // Add dashboard as root
+      breadcrumbs.push({ label: "Dashboard", href: "/" });
+
+      // Add projects as parent
+      breadcrumbs.push({ label: "Tasks", href: "/tasks" });
+
+      // Add current project as current page
+      breadcrumbs.push({ label: "Task Details", isCurrentPage: true });
+
+      return breadcrumbs;
+    }
   }
 
   // Handle static routes
