@@ -1,14 +1,14 @@
-import { TaskStats, TaskStatus, TaskPriority, TaskType } from "../_types";
 import {
   ChevronDown,
-  Equal,
   ChevronUp,
   ChevronsUp,
-  CodeXml,
-  PackagePlus,
-  Network,
   CircleAlert,
+  CodeXml,
+  Equal,
+  Network,
+  PackagePlus,
 } from "lucide-react";
+import { TaskPriority, TaskStats, TaskStatus, TaskType } from "../_types";
 
 // Task statuses labels
 export const taskStatusesLabels: Record<TaskStatus, string> = {
@@ -72,26 +72,26 @@ export const taskPriorityIcons: Record<TaskPriority, React.ReactNode> = {
 export const taskPriorities = {
   low: {
     label: "Low",
-    bgColor: "bg-muted",
-    textColor: "text-muted-foreground",
+    bgColor: "bg-muted dark:bg-secondary",
+    textColor: "text-muted-foreground dark:text-gray-900",
     icon: taskPriorityIcons.low,
   },
   medium: {
     label: "Medium",
-    bgColor: "bg-blue-50",
-    textColor: "text-blue-500",
+    bgColor: "bg-blue-50 dark:bg-blue-900",
+    textColor: "text-blue-500 dark:text-blue-100",
     icon: taskPriorityIcons.medium,
   },
   high: {
     label: "High",
-    bgColor: "bg-orange-50",
-    textColor: "text-orange-500",
+    bgColor: "bg-orange-50 dark:bg-orange-900",
+    textColor: "text-orange-500 dark:text-orange-100",
     icon: taskPriorityIcons.high,
   },
   critical: {
     label: "Critical",
-    bgColor: "bg-red-50",
-    textColor: "text-red-500",
+    bgColor: "bg-red-50 dark:bg-red-900",
+    textColor: "text-red-500 dark:text-red-100",
     icon: taskPriorityIcons.critical,
   },
 };
