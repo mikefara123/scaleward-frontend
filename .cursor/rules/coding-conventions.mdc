@@ -1,0 +1,49 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Coding Conventions
+
+## TypeScript Usage
+
+- Use TypeScript for all code
+- Prefer `type` over `interface`
+- Avoid enums; use Maps instead
+- Use explicit typing for function parameters and return values
+- Define shared types in dedicated type files (either page-level `types.ts` or global `_types`)
+
+## React & Next.js Patterns
+
+- Use functional components with TypeScript types
+- Prefer React Server Components (RSC) where possible
+- Minimize `use client` directives - only use for:
+  - Components requiring client-side interactivity
+  - Components using browser APIs
+- Wrap client components in Suspense with fallbacks
+- Use React Query for data fetching with proper hooks organization
+
+## File Structure & Naming
+
+- Use lowercase with dashes for directories (e.g., `components/task-list`)
+- Prefer named exports for components
+- Organize components: exported component, subcomponents, helpers, static content, types
+- Use descriptive variable names with auxiliary verbs (e.g., `isLoading`, `hasError`)
+- Structure files with the main export first, followed by helpers and types
+
+## Page Organization
+
+- Create a dedicated folder inside the app directory for each page
+- Store page-specific components in a components folder within each page directory
+- Use page name for component naming (e.g., `projects/components/projects-list.tsx`)
+- Create a `types.ts` file for each page to centralize all type definitions
+- Implement the main page component in `page.tsx`
+- Keep component-specific logic within their respective files
+- Organize React Query hooks in a hooks folder (e.g., `useGetProjects.ts`)
+
+## State Management & Data Fetching
+
+- Use React Query for server state
+- Use Zustand for client-side state
+- Use `nuqs` for URL search parameter state management
+- Model expected errors as return values in Server Actions

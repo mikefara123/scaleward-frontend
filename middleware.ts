@@ -16,6 +16,6 @@ export const config = {
      * - static/images (custom static images)
      * - favicon.ico (favicon file)
      */
-    "/((?!api|token|creative/p/|_next/static|_next/image|_next/images|static/images|favicon.ico).*)",
+    "/((?!api|_next/static|_next/image|_next/images|static/images|favicon.ico).*)",
   ],
 };

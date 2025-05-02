@@ -2,12 +2,14 @@ export const routes = {
   auth: {
     login: "/login",
     verifyOtp: "/verify-otp",
+    googleCallback: "/google/callback",
   },
   landing: {
     packages: "/packages",
     checkout: "/packages/checkout",
   },
   dashboard: "/",
+  updateInformation: "/update-information",
   projects: "/projects",
   tasks: (uuid: string | null | undefined) =>
     uuid === undefined || uuid === null ? "/tasks" : `/tasks/${uuid}`,

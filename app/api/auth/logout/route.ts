@@ -1,3 +1,4 @@
+import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
@@ -6,7 +7,7 @@ export async function POST(request: NextRequest) {
     { status: 200 }
   );
 
-  response.cookies.delete("token");
+  response.cookies.delete(COOKIE_TOKEN_NAME);
 
   return response;
 }

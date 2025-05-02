@@ -1,3 +1,4 @@
+import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import { NextRequest, NextResponse } from "next/server";
@@ -10,6 +11,7 @@ type VerifyOtpResponse = {
     is_created: boolean;
     access: string;
     refresh: string;
+    is_verified: boolean;
   };
 };
 // Define validation schema for OTP verification
@@ -49,6 +51,7 @@ export async function POST(request: NextRequest) {
 
     // Extract token from response
     const token = response.data.result.access;
+    const isVerified = response.data.result.is_verified;
     // Create response with the data
 
     if (!token) {
@@ -70,6 +73,7 @@ export async function POST(request: NextRequest) {
       });
       return apiResponse;
     }
+
     const apiResponse = NextResponse.json(
       {
         success: true,
@@ -77,10 +81,21 @@ export async function POST(request: NextRequest) {
       },
       { status: 200 }
     );
+    if (token) {
+      if (!isVerified) {
+        apiResponse.cookies.set({
+          name: "isProfileComplete",
+          value: "false",
+          path: "/",
+          maxAge: 60 * 60 * 24 * 365, // 1 year
+          sameSite: "strict",
+        });
+      }
+    }
 
     // Set cookie on the response
     apiResponse.cookies.set({
-      name: "token",
+      name: COOKIE_TOKEN_NAME,
       value: token,
       path: "/",
       maxAge: 60 * 60 * 24 * 365, // 1 year

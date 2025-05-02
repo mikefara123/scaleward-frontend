@@ -1,5 +1,6 @@
 // TODO: Add axios instance
 
+import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import { routes } from "@constants/routes";
 import { CookieStore } from "@lib/cookie-store";
 import { default as axioz } from "axios";
@@ -16,7 +17,7 @@ const axios = axioz.create({
 // Request interceptor for adding auth token
 axios.interceptors.request.use(
   (config) => {
-    const token = CookieStore.get("token");
+    const token = CookieStore.get(COOKIE_TOKEN_NAME);
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -41,7 +42,7 @@ axios.interceptors.response.use(
         switch (response.status) {
           case 401:
             toast.error("Authentication failed. Please log in again.");
-            CookieStore.remove("token");
+            CookieStore.remove(COOKIE_TOKEN_NAME);
             // Redirect to login page after a short delay
             setTimeout(() => {
               window.location.href = routes.auth.login;

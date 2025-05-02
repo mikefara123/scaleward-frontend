@@ -6,6 +6,7 @@ export type Profile = {
   is_superuser: boolean;
   first_name: string;
   last_name: string;
+  phone_number: string;
   username: string;
   avatar: string | null;
   groups: {
