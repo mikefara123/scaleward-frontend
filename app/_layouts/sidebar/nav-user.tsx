@@ -9,6 +9,7 @@ import {
   Ticket,
 } from "lucide-react";
 
+import { DarkModeToggle } from "@components/layout/_components/dark-mode-toggle";
 import {
   Avatar,
   AvatarFallback,
@@ -82,14 +83,16 @@ export function NavUser() {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button className="h-8 w-8" variant="ghost" size="icon">
-              <Avatar className="h-8 w-8 rounded-lg">
-                {user?.avatar && (
-                  <AvatarImage src={user?.avatar} alt={user?.first_name} />
-                )}
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
-              </Avatar>
-            </Button>
+            <div className="flex items-center">
+              <Button className="h-8 w-8" variant="ghost" size="icon">
+                <Avatar className="h-8 w-8 rounded-lg">
+                  {user?.avatar && (
+                    <AvatarImage src={user?.avatar} alt={user?.first_name} />
+                  )}
+                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                </Avatar>
+              </Button>
+            </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
@@ -118,15 +121,17 @@ export function NavUser() {
               {links.map((link) => (
                 <NextLink href={link.href} key={link.label}>
                   <DropdownMenuItem className="cursor-pointer">
-                    <link.icon />
+                    <link.icon className="hover:text-accent" />
                     {link.label}
                   </DropdownMenuItem>
                 </NextLink>
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
+            <DarkModeToggle />
+            <DropdownMenuSeparator />
             <DropdownMenuItem className="cursor-pointer" onClick={handleLogout}>
-              <LogOut />
+              <LogOut className="hover:text-accent" />
               Log out
             </DropdownMenuItem>
           </DropdownMenuContent>
