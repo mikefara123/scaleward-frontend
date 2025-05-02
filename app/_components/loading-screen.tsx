@@ -1,9 +1,9 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { Spinner } from "@components/ui/spinner";
+import { cn } from "@lib/utils";
 import { motion, useAnimation } from "motion/react";
 import { useEffect } from "react";
-import { Spinner } from "./ui/spinner";
 
 const LoadingScreen = ({
   wrapperClassName,

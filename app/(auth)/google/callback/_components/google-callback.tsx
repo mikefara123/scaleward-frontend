@@ -1,9 +1,9 @@
 "use client";
 
 import LoadingScreen from "@/app/_components/loading-screen";
-import { Button } from "@/components/ui";
-import { routes } from "@/constants/routes";
-import { CookieStore } from "@/lib/cookie-store";
+import { Button } from "@components/ui";
+import { routes } from "@constants/routes";
+import { CookieStore } from "@lib/cookie-store";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import useGoogleCallback from "../_hooks/useGoogleCallback";

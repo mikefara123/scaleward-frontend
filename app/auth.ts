@@ -1,5 +1,5 @@
-import { CookieStore } from "@/lib/cookie-store";
-import axios from "@/services/axios";
+import { CookieStore } from "@lib/cookie-store";
+import axios from "@services/axios";
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 

@@ -1,8 +1,8 @@
-import { routes } from "@/app/_constants/routes";
-import { CookieStore } from "@/app/_lib/cookie-store";
-import axios from "@/app/_services/axios";
-import endpoints from "@/app/_services/endpoints";
 import { COOKIE_TOKEN_NAME } from "@/app/auth";
+import { routes } from "@constants/routes";
+import { CookieStore } from "@lib/cookie-store";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 

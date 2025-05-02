@@ -7,8 +7,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui";
-import { getBreadcrumbs } from "@/lib/get-breadcrumbs";
+} from "@components/ui";
+import { getBreadcrumbs } from "@lib/get-breadcrumbs";
 import { usePathname } from "next/navigation";
 
 export function DynamicBreadcrumb() {

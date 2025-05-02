@@ -1,5 +1,5 @@
 import { COOKIE_TOKEN_NAME } from "@/app/auth";
-import { routes } from "@/constants/routes";
+import { routes } from "@constants/routes";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function authMiddleware(req: NextRequest) {

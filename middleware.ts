@@ -1,4 +1,4 @@
-import { middlewareHandler } from "@/services/middleware";
+import { middlewareHandler } from "@services/middleware";
 import { NextRequest } from "next/server";
 
 export async function middleware(req: NextRequest) {

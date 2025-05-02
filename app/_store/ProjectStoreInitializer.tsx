@@ -1,7 +1,7 @@
 "use client";
 
-import useGetProjects from "@/dashboard/projects/hooks/useGetProjects";
-import { CookieStore } from "@/lib/cookie-store";
+import { useGetProjects } from "@projects/_hooks";
+import { CookieStore } from "@lib/cookie-store";
 import { useEffect } from "react";
 import { useProjectStore } from "./useProjectStore";
 

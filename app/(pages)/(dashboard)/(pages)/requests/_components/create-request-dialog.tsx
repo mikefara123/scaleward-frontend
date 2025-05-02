@@ -1,0 +1,214 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { PlusIcon } from "lucide-react";
+import { toast } from "sonner";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useCreateRequest } from "../_hooks";
+import { Request } from "../_types";
+import { useProjectStore } from "@store/useProjectStore";
+import { usePermissions } from "@lib/permissions";
+import { cn } from "@lib/utils";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Textarea,
+} from "@components/ui";
+
+// Define the validation schema with Zod
+const requestFormSchema = z.object({
+  title: z
+    .string()
+    .min(1, "Title must be at least one character")
+    .max(255, "Title must be less than 255 characters"),
+  description: z.string(),
+  priority: z.enum(["low", "medium", "high", "critical"] as const),
+});
+
+// Type for the form values
+type RequestFormValues = z.infer<typeof requestFormSchema>;
+
+interface CreateRequestDialogProps {
+  onRequestCreated?: () => void;
+}
+
+export function CreateRequestDialog({
+  onRequestCreated,
+}: CreateRequestDialogProps) {
+  const [open, setOpen] = useState(false);
+  const { mutate: createRequest, isPending } = useCreateRequest();
+  const { isClient } = usePermissions();
+
+  const { activeProject } = useProjectStore();
+
+  // Initialize React Hook Form with Zod validation
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+    setValue,
+  } = useForm<RequestFormValues>({
+    resolver: zodResolver(requestFormSchema),
+    defaultValues: {
+      title: "",
+      description: "",
+      priority: "medium",
+    },
+  });
+
+  // Reset the
+  useEffect(() => {
+    if (!open) reset();
+  }, [open, reset]);
+
+  // Custom handler for priority select since it's not a standard input
+  const handlePriorityChange = (value: string) => {
+    setValue("priority", value as Request["priority"]);
+  };
+
+  const onSubmit = (data: RequestFormValues) => {
+    if (!isClient) return;
+
+    if (!activeProject) {
+      toast.error("No project selected");
+      return;
+    }
+
+    createRequest(
+      {
+        ...data,
+        project: activeProject.id,
+        project__uuid: activeProject.uuid,
+      },
+      {
+        onSuccess: () => {
+          // Reset form and close dialog
+          reset();
+          setOpen(false);
+          toast.success("Request created successfully");
+
+          // Notify parent component
+          if (onRequestCreated) {
+            onRequestCreated();
+          }
+        },
+        onError: (error) => {
+          console.error("Error creating request:", error);
+          toast.error("Failed to create request");
+        },
+      }
+    );
+  };
+
+  if (!isClient) return null;
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="default" size="sm" className="h-8">
+          <PlusIcon className="mr-2 h-4 w-4" />
+          New Request
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <DialogHeader>
+            <DialogTitle>Create New Request</DialogTitle>
+            <DialogDescription>
+              Fill in the details to create a new request for your project.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="title" className="text-right">
+                Title
+              </Label>
+              <div className="col-span-3">
+                <Input
+                  id="title"
+                  {...register("title")}
+                  className={cn(errors.title && "border-red-500")}
+                />
+                {errors.title && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.title.message}
+                  </p>
+                )}
+              </div>
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="description" className="text-right">
+                Description
+              </Label>
+              <div className="col-span-3">
+                <Textarea
+                  id="description"
+                  {...register("description")}
+                  className={cn(errors.description && "border-red-500")}
+                  rows={3}
+                />
+                {errors.description && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.description.message}
+                  </p>
+                )}
+              </div>
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="priority" className="text-right">
+                Priority
+              </Label>
+              <div className="col-span-3">
+                <Select
+                  defaultValue="medium"
+                  onValueChange={handlePriorityChange}
+                >
+                  <SelectTrigger
+                    className={cn(
+                      errors.priority && "border-red-500",
+                      "w-full"
+                    )}
+                  >
+                    <SelectValue placeholder="Select priority" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="low">Low</SelectItem>
+                    <SelectItem value="medium">Medium</SelectItem>
+                    <SelectItem value="high">High</SelectItem>
+                    <SelectItem value="critical">Critical</SelectItem>
+                  </SelectContent>
+                </Select>
+                {errors.priority && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.priority.message}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button type="submit" disabled={isPending}>
+              {isPending ? "Creating..." : "Create Request"}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}

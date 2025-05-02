@@ -19,7 +19,7 @@ const accounts = {
   // Profile
   profile: {
     profile: `${prefix}/profile/`,
-    state: `${prefix}/state`,
+    state: `${prefix}/state/`,
   },
 };
 
