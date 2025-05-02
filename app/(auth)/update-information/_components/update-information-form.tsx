@@ -7,6 +7,7 @@ import { z } from "zod";
 import { Button, Input, Label } from "@components/ui";
 import { routes } from "@constants/routes";
 import { useGetProfile } from "@profile/_hooks/useGetProfile";
+import { Profile } from "@profile/_types";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { toast } from "sonner";
@@ -50,7 +51,15 @@ export function UpdateInformationForm() {
 
   // Handle form submission
   const onSubmit = async (data: UpdateInformationFormData) => {
-    const response = await updateInformation(data);
+    // remove values that are not changed from data
+    const dataToUpdate = Object.fromEntries(
+      Object.entries(data).filter(
+        ([key, value]) => value !== profileData?.result?.[key as keyof Profile]
+      )
+    );
+    const response = await updateInformation(
+      dataToUpdate as UpdateInformationFormData
+    );
     if (response?.status === 200) {
       // add otp to url if it exists
       toast.success("Information updated successfully");
