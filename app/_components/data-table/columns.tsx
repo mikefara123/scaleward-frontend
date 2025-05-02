@@ -1,21 +1,21 @@
 "use client";
 
 import { Avatar, AvatarFallback } from "@components/ui";
+import { Request } from "@requests/_types";
+import { ColumnDef } from "@tanstack/react-table";
 import { Task } from "@tasks/_types";
 import { User } from "@types";
-import { ColumnDef } from "@tanstack/react-table";
 import { format } from "date-fns";
 import { DataTableColumnHeader } from "./data-table-column-header";
-import { Request } from "@requests/_types";
 
 // Priority badge component
 const PriorityBadge = ({ priority }: { priority: Task["priority"] }) => {
   const baseClasses = "px-2 py-1 rounded-full text-xs font-medium";
   const priorityClasses = {
-    low: `${baseClasses} bg-green-100 text-green-800`,
-    medium: `${baseClasses} bg-blue-100 text-blue-800`,
-    high: `${baseClasses} bg-orange-100 text-orange-800`,
-    critical: `${baseClasses} bg-red-100 text-red-800`,
+    low: `${baseClasses} bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100`,
+    medium: `${baseClasses} bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100`,
+    high: `${baseClasses} bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100`,
+    critical: `${baseClasses} bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100`,
   };
 
   return (
@@ -27,12 +27,12 @@ const PriorityBadge = ({ priority }: { priority: Task["priority"] }) => {
 const TypeBadge = ({ type }: { type: Task["task_type"] }) => {
   const baseClasses = "px-2 py-1 rounded-full text-xs font-medium";
   const typeClasses = {
-    feature: `${baseClasses} bg-purple-100 text-purple-800`,
-    issue: `${baseClasses} bg-red-100 text-red-800`,
-    optimization: `${baseClasses} bg-blue-100 text-blue-800`,
-    setup: `${baseClasses} bg-gray-100 text-gray-800`,
-    bug: `${baseClasses} bg-orange-100 text-orange-800`,
-    other: `${baseClasses} bg-gray-100 text-gray-800`,
+    feature: `${baseClasses} bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-100`,
+    issue: `${baseClasses} bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100`,
+    optimization: `${baseClasses} bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100`,
+    setup: `${baseClasses} bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100`,
+    bug: `${baseClasses} bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100`,
+    other: `${baseClasses} bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100`,
   };
 
   return <span className={typeClasses[type] || baseClasses}>{type}</span>;
@@ -42,13 +42,13 @@ const TypeBadge = ({ type }: { type: Task["task_type"] }) => {
 const StatusBadge = ({ status }: { status: Task["task_status"] }) => {
   const baseClasses = "px-2 py-1 rounded-full text-xs font-medium";
   const statusClasses = {
-    toDo: `${baseClasses} bg-gray-100 text-gray-800`,
-    inProgress: `${baseClasses} bg-blue-100 text-blue-800`,
-    completed: `${baseClasses} bg-green-100 text-green-800`,
-    inReview: `${baseClasses} bg-yellow-100 text-yellow-800`,
-    clientPending: `${baseClasses} bg-purple-100 text-purple-800`,
-    pending: `${baseClasses} bg-orange-100 text-orange-800`,
-    cancelled: `${baseClasses} bg-red-100 text-red-800`,
+    toDo: `${baseClasses} bg-gray-100 text-gray-800 dark:bg-secondary dark:text-gray-900`,
+    inProgress: `${baseClasses} bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100`,
+    completed: `${baseClasses} bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100`,
+    inReview: `${baseClasses} bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100`,
+    clientPending: `${baseClasses} bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-100`,
+    pending: `${baseClasses} bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100`,
+    cancelled: `${baseClasses} bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100`,
   };
 
   return <span className={statusClasses[status] || baseClasses}>{status}</span>;

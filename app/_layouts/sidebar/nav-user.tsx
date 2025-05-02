@@ -121,7 +121,7 @@ export function NavUser() {
               {links.map((link) => (
                 <NextLink href={link.href} key={link.label}>
                   <DropdownMenuItem className="cursor-pointer">
-                    <link.icon />
+                    <link.icon className="hover:text-accent" />
                     {link.label}
                   </DropdownMenuItem>
                 </NextLink>
@@ -131,7 +131,7 @@ export function NavUser() {
             <DarkModeToggle />
             <DropdownMenuSeparator />
             <DropdownMenuItem className="cursor-pointer" onClick={handleLogout}>
-              <LogOut />
+              <LogOut className="hover:text-accent" />
               Log out
             </DropdownMenuItem>
           </DropdownMenuContent>

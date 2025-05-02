@@ -2,6 +2,7 @@
 
 import { ChevronsUpDown, Plus } from "lucide-react";
 
+import { cn } from "@/app/_lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,14 +10,12 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  useSidebar,
 } from "@components/ui";
 import { useGetProjects } from "@projects/_hooks";
 import { useProjectStore } from "@store/useProjectStore";
 import { useEffect } from "react";
 
 export function ProjectSwitch() {
-  const { isMobile } = useSidebar();
   const { activeProject, setActiveProject } = useProjectStore();
 
   const { data } = useGetProjects();
@@ -59,21 +58,21 @@ export function ProjectSwitch() {
           <DropdownMenuItem
             key={project.uuid}
             onClick={() => setActiveProject(project)}
-            className={`gap-2 p-2 cursor-pointer ${
-              activeProject?.uuid === project.uuid ? "bg-accent" : ""
-            }`}
+            className={cn(
+              "gap-2 p-2 cursor-pointer",
+              activeProject?.uuid === project.uuid &&
+                "bg-primary text-accent-foreground"
+            )}
           >
             {project.name}
           </DropdownMenuItem>
         ))}
         {projects && projects?.length > 0 && <DropdownMenuSeparator />}
-        <DropdownMenuItem className="gap-2 p-2">
-          <div className="bg-background flex size-6 items-center justify-center rounded-md border">
-            <Plus className="size-4" />
+        <DropdownMenuItem className="gap-2 p-2 cursor-pointer">
+          <div className="bg-accent hover:bg-accent-foreground text-accent-foreground hover:text-accent-foreground flex size-6 items-center justify-center rounded-full border">
+            <Plus className="size-4 hover:text-accent-foreground" />
           </div>
-          <div className="text-muted-foreground font-medium">
-            Create Project
-          </div>
+          <div className="font-medium">Create Project</div>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
