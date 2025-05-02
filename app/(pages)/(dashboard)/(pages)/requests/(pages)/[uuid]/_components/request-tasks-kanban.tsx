@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { PlusIcon } from "lucide-react";
-import { Button, Skeleton } from "@components/ui";
+import { Skeleton } from "@components/ui";
 import {
   filterableColumn,
   FilterSet,
@@ -12,12 +11,19 @@ import {
 import { KanbanBoard } from "@components/kanban-board";
 import { usePermissions } from "@lib/permissions";
 import { useProjectStore } from "@store/useProjectStore";
-import { useGetTasks } from "@tasks/_hooks";
+import {
+  CreateTaskDialog,
+  UpdateTaskDialog,
+  UpdateTaskDialogProps,
+} from "@tasks/_components";
+import { useGetTasks, useUpdateTask } from "@tasks/_hooks";
 import { TaskFilters } from "@tasks/_types";
+import { Status } from "@types";
+import { useGetRequest } from "../_hooks";
 
 export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   const { activeProject } = useProjectStore();
-  const { isProjectManager } = usePermissions();
+  const { isClient } = usePermissions();
   const { push } = useRouter();
   const [filters, setFilters] = useState<TaskFilters>({
     limit: 500,
@@ -25,8 +31,12 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
     project__uuid: activeProject?.uuid || "",
     request_uuid: requestUuid,
   });
-
+  const { data: request } = useGetRequest({
+    uuid: requestUuid,
+    project__uuid: activeProject?.uuid as string,
+  });
   const { data, isLoading } = useGetTasks(filters);
+  const { mutate: updateTask } = useUpdateTask();
 
   // Update filters when active project changes
   useEffect(() => {
@@ -40,8 +50,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   const tasks =
     data?.result.results.map((item) => ({
       ...item,
-      status:
-        item.task_status === "clientPending" ? "inReview" : item.task_status,
+      status: item.task_status,
     })) ?? [];
 
   const searchableColumns: searchableColumn<TaskFilters>[] = [
@@ -78,11 +87,10 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
           setFilters={setFilters}
         />
 
-        {/* TODO: replace with CreateTaskDialog */}
-        <Button>
-          <PlusIcon className="w-4 h-4" />
-          Add Task
-        </Button>
+        <CreateTaskDialog
+          requestUuid={requestUuid}
+          requestId={request?.result.id}
+        />
       </div>
 
       {tasks.length <= 0 ? (
@@ -92,11 +100,21 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
       ) : (
         <KanbanBoard
           data={tasks}
-          // TODO: add onStatusChange and renderEditComponent
-          // onStatusChange={() => {}}
-          // renderEditComponent={() => null}
+          onStatusChange={async (data, options) => {
+            updateTask({ uuid: data.uuid, task_status: data.status }, options);
+          }}
+          renderEditComponent={({
+            data,
+            ...rest
+          }: UpdateTaskDialogProps & { data: { status: Status } }) => (
+            <UpdateTaskDialog
+              key={data.uuid}
+              data={{ ...data, task_status: data.status }}
+              {...rest}
+            />
+          )}
           onItemClick={(uuid) => push(`/tasks/${uuid}`)}
-          hasDndPermission={isProjectManager}
+          hasDndPermission={!isClient}
         />
       )}
     </>

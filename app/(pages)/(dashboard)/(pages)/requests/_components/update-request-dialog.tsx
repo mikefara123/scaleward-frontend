@@ -6,9 +6,8 @@ import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Request, UpdateRequestInput } from "../_types";
-import { useUpdateRequest } from "../_hooks";
-import { requestStatuses } from "../_constants";
+import { Request, UpdateRequestInput } from "@requests/_types";
+import { useUpdateRequest } from "@requests/_hooks";
 import { useProjectStore } from "@store/useProjectStore";
 import { cn } from "@lib/utils";
 import {
@@ -29,7 +28,8 @@ import {
   SelectValue,
   Textarea,
 } from "@components/ui";
-import { useIsMobile } from "@/app/_hooks/use-mobile";
+import { useIsMobile } from "@hooks/use-mobile";
+import { statuses, priorities, types } from "@constants/task-and-request";
 
 // Define the validation schema with Zod
 const updateRequestFormSchema = z.object({
@@ -64,13 +64,13 @@ const updateRequestFormSchema = z.object({
 type UpdateRequestFormValues = z.infer<typeof updateRequestFormSchema>;
 
 export interface UpdateRequestDialogProps {
-  request: Request;
+  data: Request;
   trigger?: React.ReactNode;
   onRequestUpdated?: () => void;
 }
 
 export function UpdateRequestDialog({
-  request,
+  data,
   trigger,
   onRequestUpdated,
 }: UpdateRequestDialogProps) {
@@ -88,12 +88,12 @@ export function UpdateRequestDialog({
     setValue,
   } = useForm<UpdateRequestFormValues>({
     resolver: zodResolver(updateRequestFormSchema),
-    defaultValues: request,
+    defaultValues: data,
   });
 
   useEffect(() => {
-    reset(request);
-  }, [request]);
+    reset(data);
+  }, [data]);
 
   // Handle select changes
   const handleSelectChange = (
@@ -103,18 +103,18 @@ export function UpdateRequestDialog({
     setValue(field, value as any);
   };
 
-  const onSubmit = (data: UpdateRequestFormValues) => {
+  const onSubmit = (newData: UpdateRequestFormValues) => {
     const updateData: UpdateRequestInput = {
       project__uuid: activeProject?.uuid ?? "",
-      uuid: request.uuid,
-      title: data.title,
-      description: data.description,
-      priority: data.priority,
-      status: data.status,
-      request_type: data.request_type,
-      complexity: data.complexity,
-      estimation_lower_bound: data.estimation_lower_bound,
-      estimation_upper_bound: data.estimation_upper_bound,
+      uuid: data.uuid,
+      title: newData.title,
+      description: newData.description,
+      priority: newData.priority,
+      status: newData.status,
+      request_type: newData.request_type,
+      complexity: newData.complexity,
+      estimation_lower_bound: newData.estimation_lower_bound,
+      estimation_upper_bound: newData.estimation_upper_bound,
     };
 
     updateRequest(updateData, {
@@ -201,7 +201,7 @@ export function UpdateRequestDialog({
                 </Label>
                 <div className="col-span-3">
                   <Select
-                    defaultValue={request.status}
+                    defaultValue={data.status}
                     onValueChange={(value) =>
                       handleSelectChange("status", value)
                     }
@@ -215,11 +215,24 @@ export function UpdateRequestDialog({
                       <SelectValue placeholder="Select status" />
                     </SelectTrigger>
                     <SelectContent>
-                      {requestStatuses.map((status) => (
-                        <SelectItem key={status.value} value={status.value}>
-                          {status.label}
-                        </SelectItem>
-                      ))}
+                      <SelectItem value="toDo">
+                        {statuses["toDo"].icon} To Do
+                      </SelectItem>
+                      <SelectItem value="inProgress">
+                        {statuses["inProgress"].icon} In Progress
+                      </SelectItem>
+                      <SelectItem value="inReview">
+                        {statuses["inReview"].icon} In Review
+                      </SelectItem>
+                      <SelectItem value="pending">
+                        {statuses["pending"].icon} Pending
+                      </SelectItem>
+                      <SelectItem value="completed">
+                        {statuses["completed"].icon} Completed
+                      </SelectItem>
+                      <SelectItem value="cancelled">
+                        {statuses["cancelled"].icon} Cancelled
+                      </SelectItem>
                     </SelectContent>
                   </Select>
                   {errors.status && (
@@ -235,7 +248,7 @@ export function UpdateRequestDialog({
                 </Label>
                 <div className="col-span-3">
                   <Select
-                    defaultValue={request.priority}
+                    defaultValue={data.priority}
                     onValueChange={(value) =>
                       handleSelectChange("priority", value)
                     }
@@ -249,10 +262,18 @@ export function UpdateRequestDialog({
                       <SelectValue placeholder="Select priority" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="low">Low</SelectItem>
-                      <SelectItem value="medium">Medium</SelectItem>
-                      <SelectItem value="high">High</SelectItem>
-                      <SelectItem value="critical">Critical</SelectItem>
+                      <SelectItem value="low">
+                        {priorities["low"].icon} Low
+                      </SelectItem>
+                      <SelectItem value="medium">
+                        {priorities["medium"].icon} Medium
+                      </SelectItem>
+                      <SelectItem value="high">
+                        {priorities["high"].icon} High
+                      </SelectItem>
+                      <SelectItem value="critical">
+                        {priorities["critical"].icon} Critical
+                      </SelectItem>
                     </SelectContent>
                   </Select>
                   {errors.priority && (
@@ -268,7 +289,7 @@ export function UpdateRequestDialog({
                 </Label>
                 <div className="col-span-3">
                   <Select
-                    defaultValue={request.request_type}
+                    defaultValue={data.request_type}
                     onValueChange={(value) =>
                       handleSelectChange("request_type", value)
                     }
@@ -282,12 +303,24 @@ export function UpdateRequestDialog({
                       <SelectValue placeholder="Select request type" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="issue">Issue</SelectItem>
-                      <SelectItem value="feature">Feature</SelectItem>
-                      <SelectItem value="optimization">Optimization</SelectItem>
-                      <SelectItem value="setup">Setup</SelectItem>
-                      <SelectItem value="bug">Bug</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
+                      <SelectItem value="issue">
+                        {types["issue"].icon} Issue
+                      </SelectItem>
+                      <SelectItem value="feature">
+                        {types["feature"].icon} Feature
+                      </SelectItem>
+                      <SelectItem value="optimization">
+                        {types["optimization"].icon} Optimization
+                      </SelectItem>
+                      <SelectItem value="setup">
+                        {types["setup"].icon} Setup
+                      </SelectItem>
+                      <SelectItem value="bug">
+                        {types["bug"].icon} Bug
+                      </SelectItem>
+                      <SelectItem value="other">
+                        {types["other"].icon} Other
+                      </SelectItem>
                     </SelectContent>
                   </Select>
                   {errors.request_type && (
@@ -303,7 +336,7 @@ export function UpdateRequestDialog({
                 </Label>
                 <div className="col-span-3">
                   <Select
-                    defaultValue={request.complexity}
+                    defaultValue={data.complexity}
                     onValueChange={(value) =>
                       handleSelectChange("complexity", value)
                     }

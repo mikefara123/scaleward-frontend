@@ -29,7 +29,7 @@ import {
   SelectValue,
   Textarea,
 } from "@components/ui";
-
+import { priorities } from "@constants/task-and-request";
 // Define the validation schema with Zod
 const requestFormSchema = z.object({
   title: z
@@ -108,10 +108,6 @@ export function CreateRequestDialog({
             onRequestCreated();
           }
         },
-        onError: (error) => {
-          console.error("Error creating request:", error);
-          toast.error("Failed to create request");
-        },
       }
     );
   };
@@ -188,10 +184,18 @@ export function CreateRequestDialog({
                     <SelectValue placeholder="Select priority" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="low">Low</SelectItem>
-                    <SelectItem value="medium">Medium</SelectItem>
-                    <SelectItem value="high">High</SelectItem>
-                    <SelectItem value="critical">Critical</SelectItem>
+                    <SelectItem value="low">
+                      {priorities["low"].icon} Low
+                    </SelectItem>
+                    <SelectItem value="medium">
+                      {priorities["medium"].icon} Medium
+                    </SelectItem>
+                    <SelectItem value="high">
+                      {priorities["high"].icon} High
+                    </SelectItem>
+                    <SelectItem value="critical">
+                      {priorities["critical"].icon} Critical
+                    </SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.priority && (

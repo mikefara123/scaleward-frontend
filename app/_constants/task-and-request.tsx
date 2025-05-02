@@ -9,21 +9,23 @@ import {
   Equal,
   ChevronUp,
   ChevronsUp,
-  Settings,
   File,
   Bug,
   TriangleAlert,
+  CodeXml,
+  PackagePlus,
+  Network,
 } from "lucide-react";
 import { Status, Priority, Type } from "@types";
 
 // Status Icons
 export const statusIcons: Record<Status, React.ReactNode> = {
-  toDo: <FileText size={16} />,
-  pending: <Clock size={16} />,
-  inProgress: <RotateCcw size={16} />,
-  inReview: <AlertCircle size={16} />,
-  completed: <CheckCircle2 size={16} />,
-  cancelled: <XCircle size={16} />,
+  toDo: <FileText size={16} className="text-blue-500" />,
+  inReview: <AlertCircle size={16} className="text-orange-500" />,
+  pending: <Clock size={16} className="text-yellow-500" />,
+  inProgress: <RotateCcw size={16} className="text-purple-500" />,
+  completed: <CheckCircle2 size={16} className="text-green-500" />,
+  cancelled: <XCircle size={16} className="text-red-500" />,
 };
 
 // Statuses
@@ -76,10 +78,10 @@ export const statuses: Record<
 
 // Priority Icons
 export const priorityIcons: Record<Priority, React.ReactNode> = {
-  low: <ChevronDown size={16} />,
-  medium: <Equal size={16} />,
-  high: <ChevronUp size={16} />,
-  critical: <ChevronsUp size={16} />,
+  low: <ChevronDown size={16} className="text-muted-foreground" />,
+  medium: <Equal size={16} className="text-blue-500" />,
+  high: <ChevronUp size={16} className="text-orange-500" />,
+  critical: <ChevronsUp size={16} className="text-red-500" />,
 };
 
 // Priorities
@@ -120,12 +122,12 @@ export const priorities: Record<
 
 // Type Icons
 export const typeIcons: Record<Type, React.ReactNode> = {
-  issue: <TriangleAlert size={16} />,
-  feature: <FileText size={16} />,
-  optimization: <RotateCcw size={16} />,
-  setup: <Settings size={16} />,
-  bug: <Bug size={16} />,
-  other: <File size={16} />,
+  issue: <TriangleAlert size={16} className="text-orange-500" />,
+  feature: <CodeXml size={16} className="text-blue-500" />,
+  optimization: <PackagePlus size={16} className="text-purple-500" />,
+  setup: <Network size={16} className="text-green-500" />,
+  bug: <Bug size={16} className="text-red-500" />,
+  other: <File size={16} className="text-gray-500" />,
 };
 
 // Types

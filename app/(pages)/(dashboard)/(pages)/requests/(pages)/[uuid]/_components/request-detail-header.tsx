@@ -1,13 +1,13 @@
 "use client";
 
 import { Skeleton } from "@components/ui";
-import { useGetRequest } from "../_hooks";
 import { useProjectStore } from "@store/useProjectStore";
 import { UpdateRequestDialog } from "@requests/_components";
 import { usePermissions } from "@lib/permissions";
 import { StatusBadge } from "@components/status-badge";
 import { PriorityBadge } from "@components/priority-badge";
 import { TypeBadge } from "@components/type-badge";
+import { useGetRequest } from "../_hooks";
 
 export function RequestDetailHeader({ requestUuid }: { requestUuid: string }) {
   const { activeProject } = useProjectStore();
@@ -43,7 +43,7 @@ export function RequestDetailHeader({ requestUuid }: { requestUuid: string }) {
         </div>
         <p className="text-sm text-muted-foreground">{request?.description}</p>
       </div>
-      {isProjectManager && <UpdateRequestDialog request={request} />}
+      {isProjectManager && <UpdateRequestDialog data={request} />}
     </div>
   );
 }

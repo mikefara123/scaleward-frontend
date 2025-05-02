@@ -1,14 +1,13 @@
 import { UniqueIdentifier } from "@dnd-kit/core";
-import { User } from "@types";
-import { TaskPriority, TaskStatus } from "@tasks/_types";
+import { Priority, Status, User } from "@types";
 
 export interface KanbanBoardData {
   id: UniqueIdentifier;
   uuid: string;
   title: string;
   description: string;
-  status: Exclude<TaskStatus, "clientPending">;
-  priority: TaskPriority;
+  status: Status;
+  priority: Priority;
   assignees?: User[];
 }
 

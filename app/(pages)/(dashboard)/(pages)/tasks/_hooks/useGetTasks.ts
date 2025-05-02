@@ -3,7 +3,7 @@ import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
 import { PaginatedResponse, Response } from "@types";
 import { useQuery } from "@tanstack/react-query";
-import { Task, TaskFilters } from "../_types";
+import { Task, TaskFilters } from "@tasks/_types";
 
 export const getTasks = async (filters: TaskFilters) => {
   const response = await axios.get<Response<PaginatedResponse<Task>>>(
