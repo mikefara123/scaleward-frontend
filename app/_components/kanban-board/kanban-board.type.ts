@@ -17,7 +17,7 @@ export type KanbanBoardProps<TEditComponentProps> = Readonly<{
   hasDndPermission?: boolean;
   renderEditComponent?: (props: TEditComponentProps) => React.ReactNode;
   onItemClick?: (uuid: string) => void;
-  onStatusChange: (
+  onStatusChange?: (
     data: {
       uuid: string;
       status: KanbanBoardData["status"];

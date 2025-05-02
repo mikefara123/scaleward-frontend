@@ -12,7 +12,7 @@ import {
   RotateCcw,
   XCircle,
 } from "lucide-react";
-import { RequestStatus } from "../_types";
+import { Request } from "../_types";
 import { requestStatuses } from "../_constants";
 import { useRequestStatistics } from "../_hooks";
 
@@ -23,7 +23,7 @@ export function RequestStatistics() {
     project__uuid: activeProject?.uuid || "",
   });
 
-  const statusIcons: Record<RequestStatus, React.ReactNode> = {
+  const statusIcons: Record<Request["status"], React.ReactNode> = {
     toDo: <FileText />,
     pending: <Clock />,
     inProgress: <RotateCcw />,

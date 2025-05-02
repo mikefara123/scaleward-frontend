@@ -37,7 +37,7 @@ interface CustomDndContextProps {
   setItems: React.Dispatch<
     React.SetStateAction<Record<KanbanBoardData["status"], KanbanBoardData[]>>
   >;
-  onStatusChange: (
+  onStatusChange?: (
     data: {
       uuid: string;
       status: KanbanBoardData["status"];
@@ -253,7 +253,7 @@ function CustomDndContext({
       (item) => item.id === active.id
     );
 
-    if (!isInOwnContainer && activeItem) {
+    if (!isInOwnContainer && activeItem && onStatusChange) {
       await onStatusChange(
         {
           uuid: activeItem.uuid,
