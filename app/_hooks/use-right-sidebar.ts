@@ -11,28 +11,18 @@ export function useRightSidebar() {
     setRightSidebarChildren,
   } = useSidebarStore();
 
-  const openRightSidebar = useCallback(() => {
-    setRightSidebarOpen(true);
-  }, [setRightSidebarOpen]);
-
-  const closeRightSidebar = useCallback(() => {
-    setRightSidebarChildren(null);
-    setRightSidebarOpen(false);
-  }, [setRightSidebarOpen]);
-
   const setContent = useCallback(
     (content: React.ReactNode) => {
       setRightSidebarChildren(content);
     },
-    [setRightSidebarChildren, openRightSidebar]
+    [setRightSidebarChildren]
   );
 
   return {
     isOpen,
     children,
     toggleRightSidebar,
-    openRightSidebar,
-    closeRightSidebar,
+    setRightSidebarOpen,
     setContent,
   };
 }

@@ -2,10 +2,9 @@
 
 import * as React from "react";
 
-import ChatRoom from "@chat/index";
+import { Sidebar, SidebarRail } from "@components/ui/sidebar";
 import { useIsMobile } from "@hooks/use-mobile";
 import { useRightSidebar } from "@hooks/use-right-sidebar";
-import { Sidebar, SidebarRail } from "@components/ui/sidebar";
 
 // This is sample data.
 const data = {
@@ -61,7 +60,7 @@ export function SidebarRight({
       className="top-[var(--header-height)] !h-[calc(100svh-var(--header-height))]"
       {...props}
     >
-      {children || <ChatRoom />}
+      {children}
       <SidebarRail onClick={toggleRightSidebar} className="cursor-e-resize" />
     </Sidebar>
   );

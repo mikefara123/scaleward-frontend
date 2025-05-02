@@ -4,7 +4,7 @@ import { routes } from "@constants/routes";
 import { CookieStore } from "@lib/cookie-store";
 import axios from "@services/axios";
 import { useMutation } from "@tanstack/react-query";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 type Props = {
   email: string;
@@ -20,20 +20,21 @@ export const verifyOtp = async (data: Props) => {
 
 export const useVerifyOtp = () => {
   const router = useRouter();
-  const isNewUser = CookieStore.get("isNewUser");
-  const searchParams = useSearchParams();
-  const email = searchParams.get("email");
+  // const isNewUser = CookieStore.get("isNewUser");
   return useMutation({
     mutationFn: verifyOtp,
     onSuccess: () => {
-      if (isNewUser) {
-        router.replace(`${routes.landing.packages}?email=${email}`);
-      } else {
-        const searchParams = new URLSearchParams(window.location.search);
-        const redirect = searchParams.get("redirect") || routes.dashboard;
-        searchParams.delete("email");
-        router.replace(`${redirect}?${searchParams.toString()}`);
-      }
+      // if (isNewUser) {
+      // router.replace(`${routes.landing.packages}?email=${email}`);
+      // } else {
+      const searchParams = new URLSearchParams(window.location.search);
+      const redirect = searchParams.get("redirect") || routes.dashboard;
+      searchParams.delete("email");
+      CookieStore.remove("otp_duration_as_seconds");
+      CookieStore.remove("isNewUser");
+      searchParams.delete("otp");
+      router.replace(`${redirect}?${searchParams.toString()}`);
+      // }
     },
   });
 };

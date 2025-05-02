@@ -1,5 +1,6 @@
 import { CookieStore } from "@lib/cookie-store";
 import axios from "@services/axios";
+import endpoints from "@services/endpoints";
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 
@@ -25,7 +26,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async signIn({ account, profile }) {
       if (account?.provider === "google") {
         try {
-          const response = await axios.post("/accounts/google", {
+          const response = await axios.post(endpoints.accounts.auth.google, {
             auth_token: account.id_token,
           });
 

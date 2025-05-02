@@ -1,41 +1,77 @@
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-/**
- * A hook that debounces a value, only updating the returned value after
- * the specified delay has passed without the input value changing.
- *
- * @param value The value to debounce
- * @param delay The delay in milliseconds (default: 500ms)
- * @returns The debounced value
- *
- * @example
- * // Search input that only triggers a search after typing stops for 300ms
- * const [searchTerm, setSearchTerm] = useState("");
- * const debouncedSearchTerm = useDebounce(searchTerm, 300);
- *
- * useEffect(() => {
- *   if (debouncedSearchTerm) {
- *     performSearch(debouncedSearchTerm);
- *   }
- * }, [debouncedSearchTerm]);
- */
-function useDebounce<T>(value: T, delay = 500): T {
+// Define a type for the function signature
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyFunction = (...args: any[]) => any; // Allow any for internal flexibility
+
+// Define a type for the debounced function including the cancel method
+type DebouncedFunction<F extends AnyFunction> = {
+  (...args: Parameters<F>): void;
+  cancel: () => void;
+};
+
+function useDebounceFunction<F extends AnyFunction>(
+  fn: F,
+  waitTime: number = 400
+): DebouncedFunction<F> {
+  // Use ReturnType<typeof setTimeout> for portability
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fnRef = useRef<F>(fn);
+
+  // Keep function reference fresh without triggering effect
+  useEffect(() => {
+    fnRef.current = fn;
+  }, [fn]);
+
+  // The actual debounced function
+  const debouncedFn = useCallback(
+    (...args: Parameters<F>) => {
+      // Clear any pending execution
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+
+      // Set up new timer
+      timeoutRef.current = setTimeout(() => {
+        fnRef.current(...args);
+        timeoutRef.current = null;
+      }, waitTime);
+    },
+    [waitTime]
+  );
+
+  // Create the cancel function
+  const cancel = useCallback(() => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  }, []);
+
+  // Assign the cancel method to the debounced function
+  // We need to cast because useCallback doesn't know about the cancel property yet
+  (debouncedFn as DebouncedFunction<F>).cancel = cancel;
+
+  return debouncedFn as DebouncedFunction<F>;
+}
+
+// Now the actual value debounce hook
+export function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
 
-  useEffect(() => {
-    // Set up a timer to update the debounced value after the specified delay
-    const timer = setTimeout(() => {
-      setDebouncedValue(value);
-    }, delay);
+  const updateValue = useDebounceFunction(
+    // Explicitly type the callback parameter
+    (newValue: T) => setDebouncedValue(newValue),
+    delay
+  );
 
-    // Clean up the timer if value changes before the delay has passed
-    // or if the component unmounts
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [value, delay]);
+  useEffect(() => {
+    // Update the debounced value
+    updateValue(value);
+    // Cleanup function to cancel the timeout on unmount or when value/delay changes
+    return () => updateValue.cancel();
+    // Ensure effect runs if delay changes
+  }, [value, delay, updateValue]);
 
   return debouncedValue;
 }
-
-export default useDebounce;

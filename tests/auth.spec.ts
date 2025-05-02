@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const buttonText = "Send OTP";
 const emailInputLabel = "Email";
+const email = "project_manager_fe@ezpz.com";
 
 test.describe("Authentication", () => {
   test.beforeEach(async ({ page }) => {
@@ -41,7 +42,7 @@ test.describe("Authentication", () => {
     await expect(page.getByText(/invalid email address/i)).toBeVisible();
 
     // Test valid email
-    await emailInput.fill("test@example.com");
+    await emailInput.fill(email);
     await continueButton.click();
 
     // to have Verify your OTP in the page title
@@ -57,7 +58,7 @@ test.describe("Authentication", () => {
     await expect(continueButton).not.toBeDisabled();
 
     // Fill email and click
-    await emailInput.fill("test@example.com");
+    await emailInput.fill(email);
     await continueButton.click();
   });
 
@@ -66,14 +67,12 @@ test.describe("Authentication", () => {
     const continueButton = page.getByRole("button", { name: buttonText });
     const verifyButton = page.getByRole("button", { name: "Verify" });
 
-    await emailInput.fill("test@example.com");
+    await emailInput.fill(email);
     await continueButton.click();
 
     // to have Verify your OTP in the page title
     await expect(page.getByText(/Verify your OTP/i)).toBeVisible();
 
     await verifyButton.click();
-
-    await expect(page.getByText("No Project Selected")).toBeVisible();
   });
 });

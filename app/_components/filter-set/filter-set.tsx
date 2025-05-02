@@ -1,4 +1,3 @@
-import useDebounce from "@/app/_hooks/use-debounce";
 import {
   Button,
   DropdownMenu,
@@ -9,6 +8,7 @@ import {
   DropdownMenuTrigger,
   Input,
 } from "@components/ui";
+import { useDebounce } from "@hooks/use-debounce";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FilterSetProps, FiltersType } from "./filter-set.type";
