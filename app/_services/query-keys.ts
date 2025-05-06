@@ -14,6 +14,10 @@ const queryKeys = {
     detail: "tasks/detail",
     statistics: "tasks/statistics",
   },
+  tickets: {
+    list: "tickets",
+    detail: "tickets/detail",
+  },
   profile: "profile",
   packages: "packages",
   checkoutSuccess: "checkout-success",

@@ -8,6 +8,7 @@ import tasks from "./tasks";
 import requests from "./requests";
 import requestStatusHistory from "./request-status-history";
 import taskStatusHistory from "./task-status-history";
+import tickets from "./tickets";
 
 const endpoints = {
   accounts,
@@ -20,6 +21,7 @@ const endpoints = {
   requests,
   requestStatusHistory,
   taskStatusHistory,
+  tickets,
 };
 
 export default endpoints;

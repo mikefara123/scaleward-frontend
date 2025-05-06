@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
       {
         hostname: "ezpz-files.s3.amazonaws.com",
       },
+      {
+        hostname: "ezpz-be-dev.webcentriq.services",
+      },
     ],
   },
 };
