@@ -1,8 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { Columns4, Table } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { DataTable, requestcolumns } from "@components/data-table";
+import {
+  FilterSet,
+  filterableColumn,
+  searchableColumn,
+} from "@components/filter-set";
+import { KanbanBoard } from "@components/kanban-board";
 import {
   Skeleton,
   Tabs,
@@ -10,23 +14,20 @@ import {
   TabsList,
   TabsTrigger,
 } from "@components/ui";
-import { DataTable, requestcolumns } from "@components/data-table";
-import { KanbanBoard } from "@components/kanban-board";
+import { usePermissions } from "@lib/permissions";
 import {
-  FilterSet,
-  filterableColumn,
-  searchableColumn,
-} from "@components/filter-set";
-import {
-  RequestStatistics,
   CreateRequestDialog,
+  RequestStatistics,
   UpdateRequestDialog,
   UpdateRequestDialogProps,
 } from "@requests/_components";
 import { useGetRequests, useUpdateRequest } from "@requests/_hooks";
 import { RequestFilters } from "@requests/_types";
-import { usePermissions } from "@lib/permissions";
 import { useProjectStore } from "@store/useProjectStore";
+import { Columns4, Table } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { UserAssignmentDialog } from "./(pages)/projects/_components/user-assignment-dialog";
 
 export default function Home() {
   const { activeProject } = useProjectStore();
@@ -157,14 +158,17 @@ export default function Home() {
       >
         <div className="flex items-center justify-between gap-6">
           <h1 className="text-2xl font-bold">{activeProject.name} Requests</h1>
-          <TabsList className="grid grid-cols-2">
-            <TabsTrigger value="table">
-              <Table />
-            </TabsTrigger>
-            <TabsTrigger value="kanban">
-              <Columns4 />
-            </TabsTrigger>
-          </TabsList>
+          <div className="flex items-center gap-2">
+            <UserAssignmentDialog />
+            <TabsList className="grid grid-cols-2">
+              <TabsTrigger value="table">
+                <Table />
+              </TabsTrigger>
+              <TabsTrigger value="kanban">
+                <Columns4 />
+              </TabsTrigger>
+            </TabsList>
+          </div>
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
