@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
   Skeleton,
-} from "@/app/_components/ui";
+} from "@components/ui";
 import { useGetTicketMessages, useGetTicketDetail } from "@tickets/_hooks";
 import { Ticket } from "@tickets/_types";
 import { formatDistanceToNow } from "date-fns";
@@ -26,7 +26,7 @@ export function TicketDetail({ uuid }: { uuid: string }) {
   if (isLoading) return <Skeleton className="h-full w-full" />;
 
   return (
-    <Card className="shadow-none h-full flex flex-col">
+    <Card className="shadow-none h-full">
       <CardHeader className="px-6 pb-4 border-b border-border/30 flex-shrink-0">
         <div className="flex items-center justify-between">
           <div>

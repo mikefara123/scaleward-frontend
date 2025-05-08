@@ -6,8 +6,6 @@ import { useQuery } from "@tanstack/react-query";
 import { TicketMessage } from "@tickets/_types";
 
 export const getTicketMessages = async (ticket_uuid: string) => {
-  if (!ticket_uuid) return null;
-
   const response = await axios.get<Response<TicketMessage[]>>(
     endpoints.tickets.getMessages(ticket_uuid)
   );

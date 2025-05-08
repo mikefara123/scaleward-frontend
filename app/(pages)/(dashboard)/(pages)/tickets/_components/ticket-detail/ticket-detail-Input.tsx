@@ -97,7 +97,7 @@ function TicketDetailInput({ uuid }: { uuid: string }) {
             onClick={handleSendMessage}
             disabled={!inputMessage.trim()}
           >
-            <SendHorizonal className="h-4 w-4" />
+            <SendHorizonal className="size-4" />
           </Button>
         </div>
       </div>

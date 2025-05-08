@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { PlusIcon, PaperclipIcon, XIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -37,13 +37,11 @@ const ticketFormSchema = z.object({
 // Type for the form values
 type TicketFormValues = z.infer<typeof ticketFormSchema>;
 
-interface CreateTicketDialogProps {
-  onTicketCreated?: () => void;
-}
-
 export function CreateTicketDialog({
   onTicketCreated,
-}: CreateTicketDialogProps) {
+}: {
+  onTicketCreated?: (uuid: string) => void;
+}) {
   const [open, setOpen] = useState(false);
   const [attachment, setAttachment] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -62,14 +60,6 @@ export function CreateTicketDialog({
       content: "",
     },
   });
-
-  // Reset the form when dialog closes
-  useEffect(() => {
-    if (!open) {
-      reset();
-      setAttachment(null);
-    }
-  }, [open, reset]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -91,22 +81,31 @@ export function CreateTicketDialog({
     };
 
     createTicket(ticketData, {
-      onSuccess: () => {
+      onSuccess: (data) => {
         // Reset form and close dialog
         reset();
         setAttachment(null);
         setOpen(false);
 
-        // Notify parent component
+        // notify parent about the new ticket
         if (onTicketCreated) {
-          onTicketCreated();
+          onTicketCreated(data.result.ticket.uuid);
         }
       },
     });
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(open) => {
+        if (!open) {
+          reset();
+          setAttachment(null);
+        }
+        setOpen(open);
+      }}
+    >
       <DialogTrigger asChild>
         <Button variant="default" size="sm" className="h-8">
           <PlusIcon className="mr-2 h-4 w-4" />

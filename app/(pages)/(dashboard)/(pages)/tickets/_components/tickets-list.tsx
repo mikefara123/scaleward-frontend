@@ -8,9 +8,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  ScrollArea,
   Skeleton,
-} from "@components/ui";
-import {
   Pagination,
   PaginationContent,
   PaginationEllipsis,
@@ -18,7 +17,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@components/ui/pagination";
+} from "@components/ui";
 import { cn } from "@lib/utils";
 import { format } from "date-fns";
 import { CreateTicketDialog } from "./create-ticket-dialog";
@@ -32,7 +31,7 @@ export function TicketsList({
   onTicketClick: (uuid: string) => void;
 }) {
   const [page, setPage] = useState(1);
-  const pageSize = 5;
+  const pageSize = 10;
   const offset = (page - 1) * pageSize;
 
   const { data, isLoading } = useGetTickets({
@@ -151,78 +150,82 @@ export function TicketsList({
   }, [page, totalPages]);
 
   return (
-    <Card className="overflow-hidden shadow-none gap-0">
+    <Card className="overflow-hidden shadow-none gap-0 h-full">
       <CardHeader className="px-6 pb-4 border-b border-border/30">
         <CardTitle>
           <div className="flex items-center justify-between">
-            <span className="text-xl font-semibold">Tickets</span>
-            <CreateTicketDialog />
+            <span className="text-3xl font-bold">Tickets</span>
+            <CreateTicketDialog
+              onTicketCreated={(uuid) => onTicketClick(uuid)}
+            />
           </div>
         </CardTitle>
       </CardHeader>
 
-      <CardContent className="p-0">
-        {isLoading ? (
-          <div className="space-y-3 p-4">
-            {[...Array(5)].map((_, i) => (
-              <div key={i} className="flex items-center justify-between p-2">
-                <div className="space-y-2">
-                  <Skeleton className="h-4 w-[250px]" />
-                  <Skeleton className="h-3 w-[120px]" />
-                </div>
-                <Skeleton className="h-6 w-20 rounded-full" />
-              </div>
-            ))}
-          </div>
-        ) : tickets.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-            <InboxIcon className="h-12 w-12 text-muted-foreground/60 mb-4" />
-            <h3 className="text-lg font-medium">No tickets found</h3>
-            <p className="text-muted-foreground mt-1 max-w-md">
-              There are no tickets to display. Create your first ticket to get
-              started.
-            </p>
-          </div>
-        ) : (
-          <ul className="divide-y divide-border/30">
-            {tickets.map((ticket) => (
-              <li
-                key={ticket.id}
-                className={cn(
-                  "px-6 py-4 transition-colors cursor-pointer",
-                  selectedTicket !== ticket.uuid && "hover:bg-muted",
-                  selectedTicket === ticket.uuid && "bg-primary/10"
-                )}
-                onClick={() => onTicketClick(ticket.uuid)}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex flex-col">
-                    <span className="text-foreground font-medium">
-                      {ticket.subject}
-                    </span>
-                    {ticket.created_at && (
-                      <span className="text-xs text-muted-foreground mt-1">
-                        {format(ticket?.created_at, "dd MMM yyyy")}
-                      </span>
-                    )}
+      <CardContent className="p-0 flex-grow overflow-hidden relative">
+        <ScrollArea className="h-full">
+          {isLoading ? (
+            <div className="space-y-3 p-4">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="flex items-center justify-between p-2">
+                  <div className="space-y-2">
+                    <Skeleton className="h-4 w-[250px]" />
+                    <Skeleton className="h-3 w-[120px]" />
                   </div>
-
-                  <span
-                    className={`text-xs px-3 py-1 rounded-full font-medium ${
-                      ticket.status === "opened"
-                        ? "bg-blue-50 text-blue-600"
-                        : ticket.status === "closed"
-                        ? "bg-red-50 text-red-600"
-                        : "bg-green-50 text-green-600"
-                    }`}
-                  >
-                    {ticket.status}
-                  </span>
+                  <Skeleton className="h-6 w-20 rounded-full" />
                 </div>
-              </li>
-            ))}
-          </ul>
-        )}
+              ))}
+            </div>
+          ) : tickets.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
+              <InboxIcon className="h-12 w-12 text-muted-foreground/60 mb-4" />
+              <h3 className="text-lg font-medium">No tickets found</h3>
+              <p className="text-muted-foreground mt-1 max-w-md">
+                There are no tickets to display. Create your first ticket to get
+                started.
+              </p>
+            </div>
+          ) : (
+            <ul className="divide-y divide-border/30">
+              {tickets.map((ticket) => (
+                <li
+                  key={ticket.id}
+                  className={cn(
+                    "px-6 py-4 transition-colors cursor-pointer",
+                    selectedTicket !== ticket.uuid && "hover:bg-muted",
+                    selectedTicket === ticket.uuid && "bg-primary/10"
+                  )}
+                  onClick={() => onTicketClick(ticket.uuid)}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex flex-col">
+                      <span className="text-foreground font-medium">
+                        {ticket.subject}
+                      </span>
+                      {ticket.created_at && (
+                        <span className="text-xs text-muted-foreground mt-1">
+                          {format(ticket?.created_at, "dd MMM yyyy")}
+                        </span>
+                      )}
+                    </div>
+
+                    <span
+                      className={`text-xs px-3 py-1 rounded-full font-medium ${
+                        ticket.status === "opened"
+                          ? "bg-blue-50 text-blue-600"
+                          : ticket.status === "closed"
+                          ? "bg-red-50 text-red-600"
+                          : "bg-green-50 text-green-600"
+                      }`}
+                    >
+                      {ticket.status}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </ScrollArea>
       </CardContent>
 
       {totalPages > 1 && (

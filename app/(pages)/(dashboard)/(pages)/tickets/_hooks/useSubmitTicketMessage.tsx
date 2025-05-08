@@ -43,7 +43,6 @@ export const useSubmitTicketMessage = () => {
   return useMutation({
     mutationFn: submitTicketMessage,
     onSuccess: (_, variables) => {
-      toast.success("Message sent successfully");
       queryClient.invalidateQueries({
         queryKey: [queryKeys.tickets.detail, variables.ticket_uuid, "messages"],
       });

@@ -30,7 +30,7 @@ function TicketDetailMessages({ uuid }: { uuid: string }) {
     );
 
   return (
-    <ScrollArea className="h-full max-h-[calc(100vh-300px)]">
+    <ScrollArea className="h-full">
       <div className="px-6 py-4 flex flex-col gap-4">
         {messages.map((message: TicketMessage) => (
           <TicketDetailMessage
