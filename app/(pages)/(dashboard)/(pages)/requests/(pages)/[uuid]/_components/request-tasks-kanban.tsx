@@ -23,7 +23,7 @@ import { useGetRequest } from "../_hooks";
 
 export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   const { activeProject } = useProjectStore();
-  const { isClient } = usePermissions();
+  const { hasPermission } = usePermissions();
   const { push } = useRouter();
   const [filters, setFilters] = useState<TaskFilters>({
     limit: 500,
@@ -106,15 +106,17 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
           renderEditComponent={({
             data,
             ...rest
-          }: UpdateTaskDialogProps & { data: { status: Status } }) => (
-            <UpdateTaskDialog
-              key={data.uuid}
-              data={{ ...data, task_status: data.status }}
-              {...rest}
-            />
-          )}
+          }: UpdateTaskDialogProps & { data: { status: Status } }) =>
+            hasPermission(["change_task"]) && (
+              <UpdateTaskDialog
+                key={data.uuid}
+                data={{ ...data, task_status: data.status }}
+                {...rest}
+              />
+            )
+          }
           onItemClick={(uuid) => push(`/tasks/${uuid}`)}
-          hasDndPermission={!isClient}
+          hasDndPermission={hasPermission(["change_task"])}
         />
       )}
     </>

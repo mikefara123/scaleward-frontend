@@ -6,6 +6,7 @@ import { getQueryClient } from "@services/get-query-client";
 import { Response } from "@types";
 import { CreateRequestInput, Request } from "../_types";
 import { toast } from "sonner";
+import { AxiosError } from "axios";
 
 export const createRequest = async (
   data: CreateRequestInput
@@ -34,9 +35,9 @@ export const useCreateRequest = () => {
         queryKey: [queryKeys.requests.list],
       });
     },
-    onError: (error) => {
+    onError: (error: AxiosError<any>) => {
+      toast.error(error.response?.data?.detail || "Failed to create request");
       console.error("Error creating request:", error);
-      toast.error("Failed to create request");
     },
   });
 };

@@ -97,14 +97,16 @@ export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
             )}
           </div>
 
-          <UpdateTaskDialog
-            data={subTask}
-            trigger={
-              <Button variant="ghost" size="icon">
-                <EditIcon className="size-4" />
-              </Button>
-            }
-          />
+          {hasPermission(["change_sub_task"]) && (
+            <UpdateTaskDialog
+              data={subTask}
+              trigger={
+                <Button variant="ghost" size="icon">
+                  <EditIcon className="size-4" />
+                </Button>
+              }
+            />
+          )}
         </div>
       </div>
     </li>

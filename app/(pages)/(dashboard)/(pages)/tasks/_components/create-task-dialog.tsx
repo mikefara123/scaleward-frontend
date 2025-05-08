@@ -31,6 +31,7 @@ import { statuses, priorities, types } from "@constants/task-and-request";
 import { AssignUserPopover } from "@tasks/_components";
 import { useCreateTask } from "@tasks/_hooks/";
 import { useGetProjectAssignedUsers } from "@projects/_hooks";
+import { usePermissions } from "@lib/permissions";
 
 // Define the validation schema with Zod
 const createTaskFormSchema = z.object({
@@ -85,6 +86,7 @@ export function CreateTaskDialog({
   const { mutate: createTask, isPending } = useCreateTask();
   const [assignees, setAssignees] = useState<(number | string)[]>([]);
   const { data: projectAssignedUsers } = useGetProjectAssignedUsers();
+  const { hasPermission } = usePermissions();
 
   // Initialize React Hook Form with Zod validation
   const {
@@ -139,6 +141,13 @@ export function CreateTaskDialog({
       }
     );
   };
+
+  if (
+    (!parentId && !hasPermission(["add_task"])) ||
+    (parentId && !hasPermission(["add_sub_task"]))
+  ) {
+    return null;
+  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
