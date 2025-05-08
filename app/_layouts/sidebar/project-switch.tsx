@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronsUpDown, Plus } from "lucide-react";
+import { ChevronsUpDown } from "lucide-react";
 
 import { cn } from "@/app/_lib/utils";
 import {
@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@components/ui";
+import { CreateProjectModal } from "@projects/_components";
 import { useGetProjects } from "@projects/_hooks";
 import { useProjectStore } from "@store/useProjectStore";
 import { useEffect } from "react";
@@ -68,12 +69,8 @@ export function ProjectSwitch() {
           </DropdownMenuItem>
         ))}
         {projects && projects?.length > 0 && <DropdownMenuSeparator />}
-        <DropdownMenuItem className="gap-2 p-2 cursor-pointer">
-          <div className="bg-accent hover:bg-accent-foreground text-accent-foreground hover:text-accent-foreground flex size-6 items-center justify-center rounded-full border">
-            <Plus className="size-4 hover:text-accent-foreground" />
-          </div>
-          <div className="font-medium">Create Project</div>
-        </DropdownMenuItem>
+
+        <CreateProjectModal />
       </DropdownMenuContent>
     </DropdownMenu>
   );

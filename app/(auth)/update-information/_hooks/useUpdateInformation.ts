@@ -11,7 +11,7 @@ const updateInformation = async (data: UpdateInformationFormData) => {
   return response.data;
 };
 
-const useUpdateInformation = () => {
+export const useUpdateInformation = () => {
   const router = useRouter();
   return useMutation({
     mutationFn: updateInformation,
@@ -21,5 +21,3 @@ const useUpdateInformation = () => {
     },
   });
 };
-
-export default useUpdateInformation;

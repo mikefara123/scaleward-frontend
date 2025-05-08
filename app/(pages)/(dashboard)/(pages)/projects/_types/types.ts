@@ -29,3 +29,10 @@ export type AssignedUserRole = {
     permissions: PermissionKeys[];
   };
 };
+
+export type CreateProjectFormData = {
+  name: string;
+  software_introduction: string;
+  goals?: string;
+  status?: ProjectStatus;
+};
