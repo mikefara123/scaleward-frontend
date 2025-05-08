@@ -6,12 +6,12 @@ import { z } from "zod";
 
 import { Button, Input, Label } from "@components/ui";
 import { routes } from "@constants/routes";
-import { useGetProfile } from "@profile/_hooks/useGetProfile";
+import { useGetProfile } from "@profile/_hooks";
 import { Profile } from "@profile/_types";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { toast } from "sonner";
-import useUpdateInformation from "../_hooks/useUpdateInformation";
+import { useUpdateInformation } from "../_hooks";
 
 const updateInformationSchema = z.object({
   first_name: z.string().min(1, { message: "First name is required" }),

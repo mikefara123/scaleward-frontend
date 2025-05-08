@@ -1,9 +1,9 @@
-import endpoints from "@/app/_services/endpoints";
-import queryKeys from "@/app/_services/query-keys";
-import { useProjectStore } from "@/app/_store/useProjectStore";
 import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import queryKeys from "@services/query-keys";
+import { useProjectStore } from "@store/useProjectStore";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { CreateProjectFormData } from "../_types/types";
+import { CreateProjectFormData } from "../_types";
 
 const createProject = async (data: CreateProjectFormData) => {
   const response = await axios.post(endpoints.projects.create, data);

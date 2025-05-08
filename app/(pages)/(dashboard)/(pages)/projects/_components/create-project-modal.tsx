@@ -22,8 +22,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import { useCreateProject } from "../_hooks/useCreateProject";
-import { CreateProjectFormData } from "../_types/types";
+import { useCreateProject } from "../_hooks";
+import { CreateProjectFormData } from "../_types";
 
 const schema = z.object({
   name: z
