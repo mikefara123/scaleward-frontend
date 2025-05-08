@@ -34,4 +34,11 @@ export type AssignedUserForm = {
   user: string;
   user_role: string;
   project?: string;
+}
+
+export type CreateProjectFormData = {
+  name: string;
+  software_introduction: string;
+  goals?: string;
+  status?: ProjectStatus;
 };
