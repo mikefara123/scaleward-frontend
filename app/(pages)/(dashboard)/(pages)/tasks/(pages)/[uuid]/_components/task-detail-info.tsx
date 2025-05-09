@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarIcon, UsersIcon, InfoIcon } from "lucide-react";
-import { toast } from "sonner";
+import { UsersIcon, InfoIcon, NotebookPen } from "lucide-react";
 import { format } from "date-fns";
 import {
   Avatar,
@@ -92,26 +91,29 @@ export function TaskDetailInfo({ taskUuid }: { taskUuid: string }) {
 
           {/* Second Column */}
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-medium mb-4">
+            {/* <h3 className="flex items-center gap-2 text-sm font-medium mb-4">
               <CalendarIcon className="h-4 w-4 text-muted-foreground" />
               Schedule
-            </h3>
+            </h3> 
 
-            <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+             <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
               <dt className="text-muted-foreground">Estimate (hours)</dt>
               <dd className="font-medium text-right">
                 {task.estimation_lower_bound && task.estimation_upper_bound
                   ? `${task.estimation_lower_bound} - ${task.estimation_upper_bound}`
                   : "Not estimated"}
               </dd>
-            </dl>
+            </dl> 
 
-            <div className="mt-4 pt-3 border-t">
-              <p className="text-sm font-medium mb-1">Completion Note:</p>
-              <p className="text-sm text-muted-foreground">
-                {task.finished_note}
-              </p>
-            </div>
+             <div className="mt-4 pt-3 border-t"> */}
+            <p className="flex items-center gap-2 text-sm font-medium mb-4">
+              <NotebookPen className="size-4 text-muted-foreground" />
+              Completion Note:
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {task.finished_note}
+            </p>
+            {/* </div> */}
           </div>
 
           {/* Third Column */}

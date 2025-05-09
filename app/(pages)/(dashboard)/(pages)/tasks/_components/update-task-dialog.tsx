@@ -53,8 +53,6 @@ const updateTaskFormSchema = z.object({
     "other",
   ] as const),
   complexity: z.enum(["small", "medium", "large", "epic"] as const),
-  estimation_lower_bound: z.coerce.number().optional(),
-  estimation_upper_bound: z.coerce.number().optional(),
   finished_note: z.string().optional(),
 });
 
@@ -289,27 +287,6 @@ export function UpdateTaskDialog({
                     <SelectItem value="epic">Epic</SelectItem>
                   </SelectContent>
                 </Select>
-              </div>
-
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="rough_estimation" className="text-right">
-                  Estimation (hours)
-                </Label>
-                <div className="col-span-3 flex items-center gap-2">
-                  <Input
-                    id="estimation_lower_bound"
-                    type="number"
-                    className="w-1/2"
-                    {...register("estimation_lower_bound")}
-                  />{" "}
-                  -
-                  <Input
-                    id="estimation_upper_bound"
-                    type="number"
-                    className="w-1/2"
-                    {...register("estimation_upper_bound")}
-                  />
-                </div>
               </div>
 
               <div className="grid grid-cols-4 items-start gap-4">
