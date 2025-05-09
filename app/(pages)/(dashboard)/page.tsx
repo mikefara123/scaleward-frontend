@@ -15,6 +15,7 @@ import {
   TabsTrigger,
 } from "@components/ui";
 import { usePermissions } from "@lib/permissions";
+import { UserAssignmentDialog } from "@projects/_components";
 import {
   CreateRequestDialog,
   RequestStatistics,
@@ -27,7 +28,6 @@ import { useProjectStore } from "@store/useProjectStore";
 import { Columns4, Table } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { UserAssignmentDialog } from "./(pages)/projects/_components/user-assignment-dialog";
 
 export default function Home() {
   const { activeProject } = useProjectStore();
