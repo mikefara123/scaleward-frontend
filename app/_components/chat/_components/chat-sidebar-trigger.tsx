@@ -32,6 +32,7 @@ const ChatSidebarTrigger = () => {
     routes.profile,
     routes.notifications,
     routes.tickets,
+    routes.onboarding,
   ];
 
   const isNotAcceptableRoute = notAcceptableRoutes.includes(pathname);
