@@ -10,6 +10,7 @@ import {
 } from "@components/ui";
 import { getBreadcrumbs } from "@lib/get-breadcrumbs";
 import { usePathname } from "next/navigation";
+import { Fragment } from "react";
 
 export function DynamicBreadcrumb() {
   const pathname = usePathname();
@@ -26,16 +27,18 @@ export function DynamicBreadcrumb() {
         <Breadcrumb>
           <BreadcrumbList>
             {breadcrumbs.map((breadcrumb, index) => (
-              <BreadcrumbItem key={index}>
-                {breadcrumb.isCurrentPage ? (
-                  <BreadcrumbPage>{breadcrumb.label}</BreadcrumbPage>
-                ) : (
-                  <BreadcrumbLink href={breadcrumb.href || "#"}>
-                    {breadcrumb.label}
-                  </BreadcrumbLink>
-                )}
+              <Fragment key={index}>
+                <BreadcrumbItem>
+                  {breadcrumb.isCurrentPage ? (
+                    <BreadcrumbPage>{breadcrumb.label}</BreadcrumbPage>
+                  ) : (
+                    <BreadcrumbLink href={breadcrumb.href || "#"}>
+                      {breadcrumb.label}
+                    </BreadcrumbLink>
+                  )}
+                </BreadcrumbItem>
                 {index < breadcrumbs.length - 1 && <BreadcrumbSeparator />}
-              </BreadcrumbItem>
+              </Fragment>
             ))}
           </BreadcrumbList>
         </Breadcrumb>
