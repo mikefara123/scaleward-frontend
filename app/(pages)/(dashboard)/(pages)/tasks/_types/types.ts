@@ -27,8 +27,6 @@ export type Task = {
   sub_tasks: (Omit<Task, "assignees"> & { assignees: (number | string)[] })[];
   assignees: User[];
   complexity: TaskComplexity;
-  estimation_lower_bound: number;
-  estimation_upper_bound: number;
   finished_note: string;
   parent: number | null;
   attachments: TaskAttachment[];
@@ -69,8 +67,6 @@ export type CreateTaskInput = {
   task_status: Status;
   task_type: Type;
   complexity: TaskComplexity;
-  estimation_lower_bound?: number;
-  estimation_upper_bound?: number;
   finished_note?: string;
   assignees?: (number | string)[];
   parent?: string | number | null;
@@ -86,8 +82,6 @@ export type UpdateTaskInput = {
   task_status?: Status;
   task_type?: Type;
   complexity?: TaskComplexity;
-  estimation_lower_bound?: number;
-  estimation_upper_bound?: number;
   finished_note?: string;
   assignees?: (number | string)[];
 };

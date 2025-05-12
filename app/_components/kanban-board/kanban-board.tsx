@@ -12,23 +12,35 @@ import KanbanDragOverlay from "./kanban-drag-overlay";
 import CustomDndContext from "./custom-dnd-context";
 import { KanbanBoardProps, KanbanBoardData } from "./kanban-board.type";
 import { statuses } from "@/app/_constants/task-and-request";
+import { Status } from "@types";
+
+const defaultOrder: Status[] = [
+  "inReview",
+  "toDo",
+  "pending",
+  "inProgress",
+  "completed",
+  "cancelled",
+];
+
+const generateKanbanBoardData = (data: KanbanBoardData[], order: Status[]) => {
+  return order.reduce((acc, status) => {
+    acc[status] = data.filter((item) => item.status === status) ?? [];
+    return acc;
+  }, {} as Record<Status, KanbanBoardData[]>);
+};
+
 function KanbanBoard<TEditComponentProps>({
   data,
   hasDndPermission = true,
   onStatusChange,
   renderEditComponent,
   onItemClick,
+  order = defaultOrder,
 }: KanbanBoardProps<TEditComponentProps>) {
   const [items, setItems] = useState<
     Record<KanbanBoardData["status"], KanbanBoardData[]>
-  >({
-    toDo: data?.filter((item) => item.status === "toDo") ?? [],
-    inReview: data?.filter((item) => item.status === "inReview") ?? [],
-    pending: data?.filter((item) => item.status === "pending") ?? [],
-    inProgress: data?.filter((item) => item.status === "inProgress") ?? [],
-    completed: data?.filter((item) => item.status === "completed") ?? [],
-    cancelled: data?.filter((item) => item.status === "cancelled") ?? [],
-  });
+  >(generateKanbanBoardData(data, order));
   const containers = Object.keys(items) as KanbanBoardData["status"][];
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
   const [clonedItems, setClonedItems] = useState<Record<
@@ -40,14 +52,7 @@ function KanbanBoard<TEditComponentProps>({
   const recentlyMovedToNewContainer = useRef(false);
 
   useEffect(() => {
-    setItems({
-      toDo: data?.filter((item) => item.status === "toDo") ?? [],
-      inReview: data?.filter((item) => item.status === "inReview") ?? [],
-      pending: data?.filter((item) => item.status === "pending") ?? [],
-      inProgress: data?.filter((item) => item.status === "inProgress") ?? [],
-      completed: data?.filter((item) => item.status === "completed") ?? [],
-      cancelled: data?.filter((item) => item.status === "cancelled") ?? [],
-    });
+    setItems(generateKanbanBoardData(data, order));
   }, [data]);
 
   return (
