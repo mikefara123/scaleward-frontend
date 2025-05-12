@@ -100,6 +100,14 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
       ) : (
         <KanbanBoard
           data={tasks}
+          order={[
+            "toDo",
+            "inReview",
+            "pending",
+            "inProgress",
+            "completed",
+            "cancelled",
+          ]}
           onStatusChange={async (data, options) => {
             updateTask({ uuid: data.uuid, task_status: data.status }, options);
           }}
