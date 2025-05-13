@@ -51,7 +51,7 @@ export function TaskSubTasks({ taskUuid }: { taskUuid: string }) {
         </div>
         {hasPermission(["add_sub_task"]) && (
           <CreateTaskDialog
-            requestId={task.request}
+            requestUuid={task.request ?? undefined}
             parentId={task.id}
             trigger={
               <Button size="sm" className="h-8 gap-1">

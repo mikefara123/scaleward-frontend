@@ -20,8 +20,8 @@ export type Task = {
   priority: Priority;
   description: string;
   repository: number | null;
-  project: number;
-  request: number;
+  project: string | null;
+  request: string | null;
   task_type: Type;
   task_status: Status;
   sub_tasks: (Omit<Task, "assignees"> & { assignees: (number | string)[] })[];
@@ -70,7 +70,7 @@ export type CreateTaskInput = {
   finished_note?: string;
   assignees?: (number | string)[];
   parent?: string | number | null;
-  request?: string | number | null;
+  request?: string | null;
 };
 
 export type UpdateTaskInput = {
