@@ -101,7 +101,6 @@ export function CreateTaskDialog({
       <CreateTaskDialogContent
         requestUuid={requestUuid}
         parentId={parentId}
-        requestId={requestId}
         onTaskCreated={onTaskCreated}
         setOpen={setOpen}
       />
@@ -112,7 +111,6 @@ export function CreateTaskDialog({
 function CreateTaskDialogContent({
   requestUuid,
   parentId = null,
-  requestId = null,
   onTaskCreated,
   setOpen,
 }: CreateTaskDialogProps & { setOpen: (open: boolean) => void }) {
