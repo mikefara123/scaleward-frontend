@@ -1,4 +1,5 @@
 import {
+  RequestAttachments,
   RequestDetailHeader,
   RequestStatusTimeline,
   RequestTasksKanban,
@@ -15,6 +16,7 @@ export default async function RequestsPage({
     <div className="container py-6 space-y-6 flex-1 flex flex-col">
       <RequestDetailHeader requestUuid={uuid} />
       <RequestStatusTimeline requestUuid={uuid} />
+      <RequestAttachments requestUuid={uuid} />
       <RequestTasksKanban requestUuid={uuid} />
     </div>
   );
