@@ -49,18 +49,17 @@ export function TaskSubTasks({ taskUuid }: { taskUuid: string }) {
               : "No sub-tasks"}
           </CardDescription>
         </div>
-        {hasPermission(["add_sub_task"]) && (
-          <CreateTaskDialog
-            requestUuid={task.request ?? undefined}
-            parentId={task.id}
-            trigger={
-              <Button size="sm" className="h-8 gap-1">
-                <PlusIcon className="h-3.5 w-3.5" />
-                <span>Add Sub-Task</span>
-              </Button>
-            }
-          />
-        )}
+
+        <CreateTaskDialog
+          requestUuid={task.request ?? undefined}
+          parentId={task.id}
+          trigger={
+            <Button size="sm" className="h-8 gap-1">
+              <PlusIcon className="h-3.5 w-3.5" />
+              <span>Add Sub-Task</span>
+            </Button>
+          }
+        />
       </CardHeader>
       <CardContent>
         {subTasks.length > 0 ? (

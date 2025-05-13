@@ -7,7 +7,7 @@ import { Response } from "@types";
 import { CreateTaskInput, Task } from "@tasks/_types";
 import { useProjectStore } from "@store/useProjectStore";
 import { toast } from "sonner";
-
+import { AxiosError } from "axios";
 const formatTaskData = (data: Omit<CreateTaskInput, "project__uuid">) => {
   return Object.entries(data).reduce((acc, [key, value]) => {
     // Skip undefined values
@@ -62,8 +62,8 @@ export const useCreateTask = () => {
         queryKey: [queryKeys.tasks.detail],
       });
     },
-    onError: (error) => {
-      toast.error("Failed to create task");
+    onError: (error: AxiosError<any>) => {
+      toast.error(error.response?.data?.detail || "Failed to create task");
       console.error("Error creating task:", error);
     },
   });

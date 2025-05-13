@@ -37,7 +37,7 @@ export type CreateRequestInput = {
   title: string;
   description?: string;
   priority?: Priority;
-  attachments?: string[];
+  attachments?: File[];
 };
 
 // Request filters
