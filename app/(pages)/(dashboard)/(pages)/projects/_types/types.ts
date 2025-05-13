@@ -1,5 +1,5 @@
 import { PermissionKeys } from "@lib/permissions";
-import { User } from "@types";
+import { User, UserType } from "@types";
 
 export type ProjectStatus =
   | "active"
@@ -25,7 +25,20 @@ export type AssignedUserRole = {
   user: User;
   user_role: {
     id: number;
-    name: string;
+    name: UserType;
     permissions: PermissionKeys[];
   };
+};
+
+export type AssignedUserForm = {
+  user: string;
+  user_role: string;
+  project?: string;
+}
+
+export type CreateProjectFormData = {
+  name: string;
+  software_introduction: string;
+  goals?: string;
+  status?: ProjectStatus;
 };

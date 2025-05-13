@@ -21,8 +21,8 @@ export function RequestStatistics() {
 
   const sortedRequestStats = requestStats.sort((a, b) => {
     const order = [
-      "toDo",
       "inReview",
+      "toDo",
       "inProgress",
       "pending",
       "cancelled",

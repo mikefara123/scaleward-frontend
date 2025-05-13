@@ -3,6 +3,12 @@ const queryKeys = {
     list: "projects",
     assignedUserRole: "assigned-user-role",
     assignedUsers: "assigned-users",
+    roles: "project-roles",
+  },
+  accounts: {
+    users: {
+      staff: "staff",
+    },
   },
   requests: {
     list: "requests",
@@ -13,6 +19,10 @@ const queryKeys = {
     list: "tasks",
     detail: "tasks/detail",
     statistics: "tasks/statistics",
+  },
+  tickets: {
+    list: "tickets",
+    detail: "tickets/detail",
   },
   profile: "profile",
   packages: "packages",
