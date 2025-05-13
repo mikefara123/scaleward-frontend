@@ -30,6 +30,7 @@ import {
 } from "@components/ui";
 import { useIsMobile } from "@hooks/use-mobile";
 import { statuses, priorities, types } from "@constants/task-and-request";
+import { usePermissions } from "@lib/permissions";
 
 // Define the validation schema with Zod
 const updateRequestFormSchema = z.object({
@@ -76,6 +77,8 @@ export function UpdateRequestDialog({
 }: UpdateRequestDialogProps) {
   const [open, setOpen] = useState(false);
   const { activeProject } = useProjectStore();
+  const { isProjectManager } = usePermissions();
+
   const { mutate: updateRequest, isPending } = useUpdateRequest();
   const isMobile = useIsMobile();
 
@@ -133,6 +136,10 @@ export function UpdateRequestDialog({
       },
     });
   };
+
+  if (!isProjectManager) {
+    return null;
+  }
 
   return (
     <div onClick={(event) => event.stopPropagation()}>
