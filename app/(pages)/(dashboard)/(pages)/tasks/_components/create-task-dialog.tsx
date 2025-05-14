@@ -69,13 +69,11 @@ type CreateTaskDialogProps = {
   onTaskCreated?: () => void;
   requestUuid?: string;
   parentId?: string | number | null;
-  requestId?: string | number | null;
 };
 
 export function CreateTaskDialog({
   requestUuid,
   parentId = null,
-  requestId = null,
   trigger,
   onTaskCreated,
 }: CreateTaskDialogProps) {
@@ -103,7 +101,6 @@ export function CreateTaskDialog({
       <CreateTaskDialogContent
         requestUuid={requestUuid}
         parentId={parentId}
-        requestId={requestId}
         onTaskCreated={onTaskCreated}
         setOpen={setOpen}
       />
@@ -114,7 +111,6 @@ export function CreateTaskDialog({
 function CreateTaskDialogContent({
   requestUuid,
   parentId = null,
-  requestId = null,
   onTaskCreated,
   setOpen,
 }: CreateTaskDialogProps & { setOpen: (open: boolean) => void }) {
@@ -161,7 +157,7 @@ function CreateTaskDialogContent({
         ...data,
         request_uuid: requestUuid,
         assignees,
-        request: requestId,
+        request: requestUuid,
         parent: parentId,
       },
       {

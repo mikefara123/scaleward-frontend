@@ -2,7 +2,7 @@
 
 import { ChevronsUpDown } from "lucide-react";
 
-import { cn } from "@/app/_lib/utils";
+import { cn } from "@lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,8 +15,12 @@ import { CreateProjectModal } from "@projects/_components";
 import { useGetProjects } from "@projects/_hooks";
 import { useProjectStore } from "@store/useProjectStore";
 import { useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import { routes } from "@constants/routes";
 
 export function ProjectSwitch() {
+  const { push } = useRouter();
+  const pathname = usePathname();
   const { activeProject, setActiveProject } = useProjectStore();
 
   const { data } = useGetProjects();
@@ -58,7 +62,10 @@ export function ProjectSwitch() {
         {projects?.map((project) => (
           <DropdownMenuItem
             key={project.uuid}
-            onClick={() => setActiveProject(project)}
+            onClick={() => {
+              setActiveProject(project);
+              if (pathname !== routes.dashboard) push(routes.dashboard);
+            }}
             className={cn(
               "gap-2 p-2 cursor-pointer",
               activeProject?.uuid === project.uuid &&

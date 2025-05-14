@@ -29,6 +29,7 @@ export const createTask = async ({
     {
       params: {
         project__uuid: project__uuid,
+        request_uuid: request_uuid,
       },
     }
   );

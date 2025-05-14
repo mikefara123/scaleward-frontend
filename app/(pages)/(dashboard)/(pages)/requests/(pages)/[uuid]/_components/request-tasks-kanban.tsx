@@ -87,10 +87,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
           setFilters={setFilters}
         />
 
-        <CreateTaskDialog
-          requestUuid={requestUuid}
-          requestId={request?.result.id}
-        />
+        <CreateTaskDialog requestUuid={requestUuid} />
       </div>
 
       {tasks.length <= 0 ? (
