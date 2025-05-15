@@ -87,6 +87,7 @@ export type Notification = {
   message: string;
   timestamp: string;
   count: number;
+  room_id: string;
   metadata: {
     entity: "project" | "task";
     entityTitle: string;
