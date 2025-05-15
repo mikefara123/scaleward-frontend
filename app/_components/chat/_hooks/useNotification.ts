@@ -73,7 +73,7 @@ export const useNotifications = (): HookResponse => {
     const mergedNotifications = filterUnreadNotifications.reduce(
       (acc, notification) => {
         const existingNotification = acc.find(
-          (n) => n.metadata.from_room_id === notification.metadata.from_room_id
+          (n) => n.room_id === notification.room_id
         );
         if (existingNotification) {
           existingNotification.count += 1;
@@ -146,7 +146,7 @@ export const useNotifications = (): HookResponse => {
 
         const notificationsToUpdate = data.messages.filter(
           (notification: Notification) =>
-            notification.metadata.from_room_id === currentPath &&
+            notification.room_id === currentPath &&
             notification.status === "unRead"
         );
 
@@ -166,7 +166,7 @@ export const useNotifications = (): HookResponse => {
         setNotifications([]);
         setNotificationCount(0);
       } else if (data.type === TYPES.CHAT_MESSAGE) {
-        if (currentPath === data.metadata.from_room_id && !isTabActive) {
+        if (currentPath === data.room_id && !isTabActive) {
           sendJsonMessage({
             type: TYPES.MARK_AS_READ,
             message_id: data.id,
@@ -186,14 +186,14 @@ export const useNotifications = (): HookResponse => {
   const onNotificationClick = (notification: Notification, redirect = true) => {
     const notificationObject = {
       type: TYPES.MARK_GROUP_AS_READ,
-      from_room_id: notification.metadata.from_room_id,
+      room_id: notification.room_id,
     };
     sendJsonMessage(notificationObject);
     if (redirect) {
       if (notification.metadata.entity === "project") {
-        router.push(`/projects/${notification.metadata.from_room_id}`);
+        router.push(`/projects/${notification.room_id}`);
       } else if (notification.metadata.entity === "task") {
-        router.push(`/tasks/${notification.metadata.from_room_id}`);
+        router.push(`/tasks/${notification.room_id}`);
       }
     }
   };
