@@ -33,7 +33,7 @@ const INITIAL_COMPONENTS: Partial<Components> = {
       return (
         <span
           className={cn(
-            "bg-primary-foreground rounded-sm px-1 font-mono text-sm",
+            "bg-gray-600 text-primary-foreground rounded-sm p-1 px-1 font-mono text-sm",
             className
           )}
           {...props}
@@ -47,7 +47,11 @@ const INITIAL_COMPONENTS: Partial<Components> = {
 
     return (
       <CodeBlock className={className}>
-        <CodeBlockCode code={children as string} language={language} />
+        <CodeBlockCode
+          code={children as string}
+          language={language}
+          theme="github-dark"
+        />
       </CodeBlock>
     );
   },

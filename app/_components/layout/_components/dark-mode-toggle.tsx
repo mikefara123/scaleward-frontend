@@ -1,10 +1,13 @@
 "use client";
 
-import { useTheme } from "next-themes";
-
-import { TooltipTrigger } from "@radix-ui/react-tooltip";
+import {
+  Button,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@components/ui";
 import { Monitor, Moon, Sun } from "lucide-react";
-import { Button, Tooltip, TooltipContent } from "../../ui";
+import { useTheme } from "next-themes";
 
 export function DarkModeToggle() {
   const { setTheme, theme } = useTheme();
@@ -38,7 +41,6 @@ export function DarkModeToggle() {
               variant={mode.isActive ? "outline" : "ghost"}
               size="icon"
               onClick={mode.onClick}
-              // className={cn("size-6")}
             >
               <mode.icon />
             </Button>

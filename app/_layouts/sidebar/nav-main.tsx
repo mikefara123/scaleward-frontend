@@ -34,12 +34,18 @@ type NavMainItem = {
   }[];
 };
 
-export function NavMain({ items }: { items: NavMainItem[] }) {
+export function NavMain({
+  items,
+  title = "Menu",
+}: {
+  items: NavMainItem[];
+  title?: string;
+}) {
   const hasSubItems = items?.filter((item) => !!item?.items?.length);
   const noSubItems = items?.filter((item) => !item?.items?.length);
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Menu</SidebarGroupLabel>
+      <SidebarGroupLabel>{title}</SidebarGroupLabel>
       <SidebarMenu>
         {hasSubItems.map((item) => (
           <Collapsible

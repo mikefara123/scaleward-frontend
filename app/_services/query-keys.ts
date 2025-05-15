@@ -17,6 +17,9 @@ const queryKeys = {
   profile: "profile",
   packages: "packages",
   checkoutSuccess: "checkout-success",
+  onboarding: {
+    status: "onboarding/status",
+  },
 };
 
 export default queryKeys;

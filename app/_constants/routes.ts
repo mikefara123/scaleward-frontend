@@ -20,5 +20,8 @@ export const routes = {
   profile: "/profile",
   notifications: "/notifications",
   tickets: "/tickets",
-  onboarding: "/onboarding",
+  onboarding: {
+    ai: "/onboarding",
+    sourceCode: "/onboarding/source-code",
+  },
 };

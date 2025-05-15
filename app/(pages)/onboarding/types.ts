@@ -1,0 +1,48 @@
+import { Project } from "@projects/_types";
+
+export type Message = {
+  message: string;
+  metadata: any;
+  timestamp: string;
+  type: "chat_message";
+  user_info: {
+    email: string;
+    full_name: string;
+    id: string;
+  };
+};
+
+export type MetaDataOptions = {
+  information: string;
+  is_collected: boolean;
+  key: string;
+  title: string;
+};
+export type OnboardingMetaData = {
+  project_status: {
+    collected_data: {
+      meta_data: {
+        collected_data: {
+          optional: MetaDataOptions[];
+          required: MetaDataOptions[];
+        };
+      };
+      text: string;
+    };
+  };
+  has_required_data: boolean;
+  project_created: boolean;
+  project: Project;
+};
+
+export type OnboardingStatus = {
+  completion_percentage: number;
+  is_onboarding_completed: boolean;
+  next_recommended_action: string;
+  onboarding_steps: {
+    has_project: boolean;
+    is_payment_method_added: boolean;
+    is_profile_completed: boolean;
+    is_source_code_added: boolean;
+  };
+};

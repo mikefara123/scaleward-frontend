@@ -1,14 +1,14 @@
 import accounts from "./accounts";
 import billings from "./billings";
 import common from "./common";
+import onboarding from "./onboarding";
 import packages from "./packages";
 import projects from "./projects";
-import stripe from "./stripe";
-import tasks from "./tasks";
-import requests from "./requests";
 import requestStatusHistory from "./request-status-history";
+import requests from "./requests";
+import stripe from "./stripe";
 import taskStatusHistory from "./task-status-history";
-
+import tasks from "./tasks";
 const endpoints = {
   accounts,
   projects,
@@ -20,6 +20,7 @@ const endpoints = {
   requests,
   requestStatusHistory,
   taskStatusHistory,
+  onboarding,
 };
 
 export default endpoints;

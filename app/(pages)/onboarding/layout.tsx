@@ -1,8 +1,9 @@
 import { ThemeProvider } from "@components/theme-provider";
 import { SidebarInset, SidebarProvider } from "@components/ui";
 import { Header } from "@layouts/header";
+import { OnboardingStoreInitializer } from "@store/OnboardingStoreInitializer";
 import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
-import { OnboardingSidebar } from "./components";
+import { OnboardingSidebar } from "./_components";
 
 export default function DashboardLayout({
   children,
@@ -19,12 +20,11 @@ export default function DashboardLayout({
       >
         <SidebarProvider className="flex flex-col" defaultOpen={false}>
           <ProjectStoreInitializer />
-          <Header />
+          <OnboardingStoreInitializer />
+          <Header hideProjectSwitch hideChatSidebarTrigger hideSidebarTrigger />
           <div className="flex flex-1">
             <SidebarInset>
-              <div className="flex flex-1 flex-col gap-4 p-4 pt-0 overflow-auto">
-                {children}
-              </div>
+              <div className="flex flex-1">{children}</div>
             </SidebarInset>
             <OnboardingSidebar />
           </div>

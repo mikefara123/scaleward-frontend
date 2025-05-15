@@ -1,8 +1,8 @@
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
-import { Response } from "@types";
 import { useQuery } from "@tanstack/react-query";
+import { Response } from "@types";
 import { Project } from "../_types";
 
 export const getProjects = async () => {
@@ -17,5 +17,6 @@ export const useGetProjects = () => {
   return useQuery({
     queryKey: [queryKeys.projects.list],
     queryFn: getProjects,
+    retry: false,
   });
 };

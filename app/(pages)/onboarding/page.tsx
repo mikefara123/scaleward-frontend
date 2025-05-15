@@ -1,3 +1,9 @@
+import { OnboardingChatContainer } from "./_components";
+
 export default function OnboardingPage() {
-  return <div>Onboarding</div>;
+  return (
+    <div className="flex h-[calc(100vh-var(--header-height))] w-full flex-col overflow-hidden">
+      <OnboardingChatContainer />
+    </div>
+  );
 }
