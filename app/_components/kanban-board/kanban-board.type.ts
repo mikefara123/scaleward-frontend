@@ -12,8 +12,9 @@ export interface KanbanBoardData {
 }
 
 export type KanbanBoardProps<TEditComponentProps> = Readonly<{
-  data: KanbanBoardData[] | undefined;
+  data: KanbanBoardData[];
   hasDndPermission?: boolean;
+  order?: Status[];
   renderEditComponent?: (props: TEditComponentProps) => React.ReactNode;
   onItemClick?: (uuid: string) => void;
   onStatusChange?: (

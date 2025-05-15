@@ -40,7 +40,6 @@ const ChatSidebarTrigger = () => {
 
   useEffect(() => {
     if (isNotAcceptableRoute) {
-      console.log("isNotAcceptableRoute", isNotAcceptableRoute);
       setRightSidebarOpen(false);
     } else {
       if (isOpen) {

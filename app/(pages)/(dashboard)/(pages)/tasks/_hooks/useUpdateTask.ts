@@ -7,6 +7,7 @@ import { useProjectStore } from "@store/useProjectStore";
 import { Response } from "@types";
 import { Task, UpdateTaskInput } from "@tasks/_types";
 import { toast } from "sonner";
+import { AxiosError } from "axios";
 
 const formatTaskData = (
   data: Omit<UpdateTaskInput, "uuid" | "project__uuid">
@@ -62,8 +63,8 @@ export const useUpdateTask = () => {
         queryKey: [queryKeys.tasks.statistics],
       });
     },
-    onError: (error) => {
-      toast.error("Failed to update task");
+    onError: (error: AxiosError<any>) => {
+      toast.error(error.response?.data?.detail || "Failed to update task");
       console.error(error);
     },
   });

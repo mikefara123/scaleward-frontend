@@ -1,7 +1,7 @@
 stages:
   - deployment
 
-build:
+build-dev:
   stage: deployment
   tags:
     - newdevserver
@@ -13,3 +13,16 @@ build:
     - 'docker compose up ezpz-fe-new -d --build --force-recreate --remove-orphans'
   only:
     - develop
+
+build-prod:
+  stage: deployment
+  tags:
+    - ezpz-production
+  script:
+    - 'cd ~/app/ezpz-fe/'
+    - 'git pull origin main'
+    - '[ -f "$PROD_ENV_FILE" ] && cat "$PROD_ENV_FILE" > ./.env'
+    - 'cd ..'
+    - 'docker compose up ezpz-fe -d --build --force-recreate --remove-orphans'
+  only:
+    - main

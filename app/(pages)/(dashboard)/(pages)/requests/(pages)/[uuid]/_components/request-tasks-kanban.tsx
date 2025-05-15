@@ -23,7 +23,7 @@ import { useGetRequest } from "../_hooks";
 
 export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   const { activeProject } = useProjectStore();
-  const { isClient } = usePermissions();
+  const { hasPermission } = usePermissions();
   const { push } = useRouter();
   const [filters, setFilters] = useState<TaskFilters>({
     limit: 500,
@@ -87,10 +87,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
           setFilters={setFilters}
         />
 
-        <CreateTaskDialog
-          requestUuid={requestUuid}
-          requestId={request?.result.id}
-        />
+        <CreateTaskDialog requestUuid={requestUuid} />
       </div>
 
       {tasks.length <= 0 ? (
@@ -100,21 +97,31 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
       ) : (
         <KanbanBoard
           data={tasks}
+          order={[
+            "toDo",
+            "inReview",
+            "pending",
+            "inProgress",
+            "completed",
+            "cancelled",
+          ]}
           onStatusChange={async (data, options) => {
             updateTask({ uuid: data.uuid, task_status: data.status }, options);
           }}
           renderEditComponent={({
             data,
             ...rest
-          }: UpdateTaskDialogProps & { data: { status: Status } }) => (
-            <UpdateTaskDialog
-              key={data.uuid}
-              data={{ ...data, task_status: data.status }}
-              {...rest}
-            />
-          )}
+          }: UpdateTaskDialogProps & { data: { status: Status } }) =>
+            hasPermission(["change_task"]) && (
+              <UpdateTaskDialog
+                key={data.uuid}
+                data={{ ...data, task_status: data.status }}
+                {...rest}
+              />
+            )
+          }
           onItemClick={(uuid) => push(`/tasks/${uuid}`)}
-          hasDndPermission={!isClient}
+          hasDndPermission={hasPermission(["change_task"])}
         />
       )}
     </>

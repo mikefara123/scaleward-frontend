@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PlusIcon } from "lucide-react";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
@@ -53,6 +53,7 @@ export function CreateRequestDialog({
   const [open, setOpen] = useState(false);
   const { mutate: createRequest, isPending } = useCreateRequest();
   const { isClient } = usePermissions();
+  const [attachments, setAttachments] = useState<File[]>([]);
 
   const { activeProject } = useProjectStore();
 
@@ -72,14 +73,16 @@ export function CreateRequestDialog({
     },
   });
 
-  // Reset the
-  useEffect(() => {
-    if (!open) reset();
-  }, [open, reset]);
-
   // Custom handler for priority select since it's not a standard input
   const handlePriorityChange = (value: string) => {
     setValue("priority", value as Request["priority"]);
+  };
+
+  const handleAttachmentsChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const files = Array.from(event.target.files || []);
+    setAttachments(files);
   };
 
   const onSubmit = (data: RequestFormValues) => {
@@ -95,13 +98,14 @@ export function CreateRequestDialog({
         ...data,
         project: activeProject.id,
         project__uuid: activeProject.uuid,
+        attachments: attachments.length > 0 ? attachments : undefined,
       },
       {
         onSuccess: () => {
           // Reset form and close dialog
           reset();
           setOpen(false);
-          toast.success("Request created successfully");
+          setAttachments([]);
 
           // Notify parent component
           if (onRequestCreated) {
@@ -115,7 +119,16 @@ export function CreateRequestDialog({
   if (!isClient) return null;
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(open) => {
+        if (!open) {
+          reset();
+          setAttachments([]);
+        }
+        setOpen(open);
+      }}
+    >
       <DialogTrigger asChild>
         <Button variant="default" size="sm" className="h-8">
           <PlusIcon className="mr-2 h-4 w-4" />
@@ -203,6 +216,19 @@ export function CreateRequestDialog({
                     {errors.priority.message}
                   </p>
                 )}
+              </div>
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="attachments" className="text-right">
+                Attachments
+              </Label>
+              <div className="col-span-3">
+                <Input
+                  type="file"
+                  id="attachments"
+                  multiple
+                  onChange={handleAttachmentsChange}
+                />
               </div>
             </div>
           </div>

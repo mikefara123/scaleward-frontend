@@ -4,9 +4,9 @@ import { Skeleton } from "@components/ui";
 import { StatusBadge } from "@components/status-badge";
 import { PriorityBadge } from "@components/priority-badge";
 import { TypeBadge } from "@components/type-badge";
-import { usePermissions } from "@lib/permissions";
 import { UpdateTaskDialog } from "@tasks/_components";
 import { useGetTask } from "../_hooks";
+import { usePermissions } from "@lib/permissions";
 
 export function TaskDetailHeader({ taskUuid }: { taskUuid: string }) {
   const { data, isLoading } = useGetTask(taskUuid);

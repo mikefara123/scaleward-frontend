@@ -11,7 +11,7 @@ const projects = {
     list: `${prefix}/assigned-user/`,
     assignedUserRole: (uuid: string) => `${prefix}/assigned-user-role/${uuid}/`,
     assignUser: `${prefix}/assignee-user/`,
-    delete: (id: number) => `${prefix}/assigned-user/delete/${id}/`,
+    delete: (id: number) => `${prefix}/assignee-user/delete/${id}`,
   },
   roleGroup: `${prefix}/project-role-group/`,
 };
