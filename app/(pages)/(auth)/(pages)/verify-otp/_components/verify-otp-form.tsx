@@ -74,7 +74,7 @@ export function VerifyOtpForm() {
               <div className="flex items-center justify-center">
                 <Logo />
               </div>
-              <span className="sr-only">EZPZ Inc.</span>
+              <span className="sr-only">Scaleward Inc.</span>
             </div>
             <h1 className="text-xl font-bold">Verify your OTP</h1>
           </div>

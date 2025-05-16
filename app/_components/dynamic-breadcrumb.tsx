@@ -9,6 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@components/ui";
 import { getBreadcrumbs } from "@lib/get-breadcrumbs";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment } from "react";
 
@@ -32,8 +33,10 @@ export function DynamicBreadcrumb() {
                   {breadcrumb.isCurrentPage ? (
                     <BreadcrumbPage>{breadcrumb.label}</BreadcrumbPage>
                   ) : (
-                    <BreadcrumbLink href={breadcrumb.href || "#"}>
-                      {breadcrumb.label}
+                    <BreadcrumbLink asChild>
+                      <Link href={breadcrumb.href || "#"}>
+                        {breadcrumb.label}
+                      </Link>
                     </BreadcrumbLink>
                   )}
                 </BreadcrumbItem>

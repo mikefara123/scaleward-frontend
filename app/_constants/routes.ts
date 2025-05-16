@@ -13,6 +13,8 @@ export const routes = {
   projects: "/projects",
   tasks: (uuid: string | null | undefined) =>
     uuid === undefined || uuid === null ? "/tasks" : `/tasks/${uuid}`,
+  requests: (uuid: string | null | undefined) =>
+    uuid === undefined || uuid === null ? "/requests" : `/requests/${uuid}`,
   pricing: "/pricing",
   businessAssistance: "/business-assistance",
   billing: "/billing",

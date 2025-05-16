@@ -95,9 +95,9 @@ export function SendOtpForm() {
               <div className="flex items-center justify-center">
                 <Logo />
               </div>
-              <span className="sr-only">EZPZ Inc.</span>
+              <span className="sr-only">Scaleward Inc.</span>
             </div>
-            <h1 className="text-xl font-bold">Welcome to EZPZ.</h1>
+            <h1 className="text-xl font-bold">Welcome to Scaleward</h1>
           </div>
           <div className="flex flex-col gap-6">
             <div className="grid gap-3">

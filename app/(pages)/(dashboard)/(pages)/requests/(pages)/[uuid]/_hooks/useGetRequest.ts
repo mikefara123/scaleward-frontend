@@ -34,6 +34,6 @@ export const useGetRequest = ({
   return useQuery({
     queryKey: [queryKeys.requests.detail, uuid],
     queryFn: () => getRequest({ uuid, project__uuid }),
-    enabled: !!uuid,
+    enabled: !!uuid && !!project__uuid,
   });
 };
