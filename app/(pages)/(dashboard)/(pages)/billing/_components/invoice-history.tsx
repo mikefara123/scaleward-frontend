@@ -48,7 +48,7 @@ export function InvoiceHistory() {
       </CardHeader>
       <CardContent>
         {invoices.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-4">
+          <p className="text-sm text-muted-foreground py-4 text-center">
             No invoices available
           </p>
         ) : (
@@ -105,16 +105,18 @@ export function InvoiceHistory() {
           </Table>
         )}
       </CardContent>
-      <CardFooter className="flex justify-center">
-        <Button
-          variant="ghost"
-          onClick={() =>
-            window.open(paymentInfo?.stripe_customer_portal_url, "_blank")
-          }
-        >
-          View All Invoices
-        </Button>
-      </CardFooter>
+      {paymentInfo?.stripe_customer_portal_url && (
+        <CardFooter className="flex justify-center">
+          <Button
+            variant="ghost"
+            onClick={() =>
+              window.open(paymentInfo?.stripe_customer_portal_url, "_blank")
+            }
+          >
+            View All Invoices
+          </Button>
+        </CardFooter>
+      )}
     </Card>
   );
 }

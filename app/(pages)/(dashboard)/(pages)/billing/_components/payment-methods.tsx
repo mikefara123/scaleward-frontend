@@ -62,7 +62,7 @@ export function PaymentMethods() {
       </CardHeader>
       <CardContent>
         {paymentMethods.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-4">
+          <p className="text-sm text-muted-foreground py-4 text-center">
             No payment methods saved
           </p>
         ) : (

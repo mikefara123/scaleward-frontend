@@ -10,12 +10,14 @@ import {
   CardTitle,
   Skeleton,
 } from "@components/ui";
-import { useGetPaymentInfo } from "../_hooks";
+import { useGetPaymentInfo, useCancelSubscription } from "../_hooks";
 import { CircleAlert } from "lucide-react";
 import { format } from "date-fns";
 
 export function CurrentPlan() {
   const { data: paymentInfo, isLoading } = useGetPaymentInfo();
+  const { mutate: cancelSubscription, isPending: isCancelling } =
+    useCancelSubscription();
   const currentSubscription = paymentInfo?.current_subscription;
 
   if (isLoading) {
@@ -83,6 +85,14 @@ export function CurrentPlan() {
     return "secondary";
   };
 
+  const handleCancelSubscription = () => {
+    if (!currentSubscription) return;
+
+    cancelSubscription({
+      subscription_id: currentSubscription.subscription_id,
+    });
+  };
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -139,12 +149,13 @@ export function CurrentPlan() {
         </div>
       </CardContent>
       <CardFooter>
-        {currentSubscription.cancel_at_period_end ? (
+        {!currentSubscription.cancel_at_period_end ? (
           <Button
             variant="destructive"
-            disabled={currentSubscription.cancel_at_period_end}
+            disabled={isCancelling}
+            onClick={handleCancelSubscription}
           >
-            Cancel Subscription
+            {isCancelling ? "Cancelling..." : "Cancel Subscription"}
           </Button>
         ) : (
           <p className="text-sm text-muted-foreground">

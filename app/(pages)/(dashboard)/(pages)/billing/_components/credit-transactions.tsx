@@ -46,7 +46,7 @@ export function CreditTransactions() {
       </CardHeader>
       <CardContent>
         {transactions.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-4">
+          <p className="text-sm text-muted-foreground py-4 text-center">
             No credit transactions available
           </p>
         ) : (

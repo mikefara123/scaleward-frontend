@@ -28,7 +28,7 @@ export function Header() {
         <Logo className="absolute left-1/2 -translate-x-1/2" />
         <div className="flex items-center gap-2">
           <NavUser />
-          <ChatSidebarTrigger />
+          {/* <ChatSidebarTrigger /> */}
         </div>
       </div>
     </header>
