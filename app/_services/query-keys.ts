@@ -27,6 +27,10 @@ const queryKeys = {
   profile: "profile",
   packages: "packages",
   checkoutSuccess: "checkout-success",
+  billings: {
+    paymentInfo: "payment-info",
+    currentPlan: "current-plan",
+  },
 };
 
 export default queryKeys;

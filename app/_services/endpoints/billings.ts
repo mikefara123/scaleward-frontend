@@ -1,6 +1,10 @@
+const prefix = "/payments";
+
 const billings = {
-  invoices: "/payments/invoices",
-  subscriptions: "/payments/subscriptions",
+  invoices: `${prefix}/invoices`,
+  subscriptions: `${prefix}/subscriptions`,
+  paymentInfo: `${prefix}/payment-info`,
+  currentPlan: `${prefix}/subscription/current`,
 };
 
 export default billings;
