@@ -47,7 +47,7 @@ export function CurrentPlan() {
         <CardHeader>
           <CardTitle>No Active Subscription</CardTitle>
           <CardDescription>
-            You don't have an active subscription at the moment.
+            You don&apos;t have an active subscription at the moment.
           </CardDescription>
         </CardHeader>
         <CardContent>
