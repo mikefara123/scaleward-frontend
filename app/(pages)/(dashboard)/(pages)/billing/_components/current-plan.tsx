@@ -13,8 +13,11 @@ import {
 import { useGetPaymentInfo, useCancelSubscription } from "../_hooks";
 import { CircleAlert } from "lucide-react";
 import { format } from "date-fns";
+import { routes } from "@constants/routes";
+import { useRouter } from "next/navigation";
 
 export function CurrentPlan() {
+  const router = useRouter();
   const { data: paymentInfo, isLoading } = useGetPaymentInfo();
   const { mutate: cancelSubscription, isPending: isCancelling } =
     useCancelSubscription();
@@ -53,7 +56,9 @@ export function CurrentPlan() {
           </p>
         </CardContent>
         <CardFooter>
-          <Button>View Packages</Button>
+          <Button onClick={() => router.push(routes.pricing)}>
+            View Packages
+          </Button>
         </CardFooter>
       </Card>
     );
