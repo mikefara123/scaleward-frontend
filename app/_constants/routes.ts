@@ -23,5 +23,6 @@ export const routes = {
   onboarding: {
     ai: "/onboarding",
     sourceCode: "/onboarding/source-code",
+    paymentMethod: "/onboarding/payment-method",
   },
 };

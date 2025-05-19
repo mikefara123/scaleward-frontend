@@ -13,10 +13,11 @@ export const getProjects = async () => {
   return response.data;
 };
 
-export const useGetProjects = () => {
+export const useGetProjects = (enabled: boolean = true) => {
   return useQuery({
     queryKey: [queryKeys.projects.list],
     queryFn: getProjects,
     retry: false,
+    enabled,
   });
 };
