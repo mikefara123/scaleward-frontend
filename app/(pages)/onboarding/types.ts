@@ -39,6 +39,8 @@ export type OnboardingStatus = {
   completion_percentage: number;
   is_onboarding_completed: boolean;
   next_recommended_action: string;
+  project_id: number;
+  project_name: string;
   onboarding_steps: {
     has_project: boolean;
     is_payment_method_added: boolean;

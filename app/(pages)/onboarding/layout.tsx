@@ -1,17 +1,24 @@
+"use client";
 import { ThemeProvider } from "@components/theme-provider";
 import { SidebarInset, SidebarProvider } from "@components/ui";
+import { routes } from "@constants/routes";
 import { Header } from "@layouts/header";
 import { OnboardingStoreInitializer } from "@store/OnboardingStoreInitializer";
 import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
-import { OnboardingSidebar } from "./_components";
+import { usePathname } from "next/navigation";
+import { OnboardingSidebar, OnboardingStatusBar } from "./_components";
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+
+  const isOnboarding = pathname === routes.onboarding.ai;
+  //
   return (
-    <div className="[--header-height:calc(theme(spacing.16))]">
+    <div className="[--header-height:calc(theme(spacing.16))] [--onboarding-statusbar-height:100px]">
       <ThemeProvider
         attribute="class"
         defaultTheme="system"
@@ -24,9 +31,10 @@ export default function DashboardLayout({
           <Header hideProjectSwitch hideChatSidebarTrigger hideSidebarTrigger />
           <div className="flex flex-1">
             <SidebarInset>
+              <OnboardingStatusBar />
               <div className="flex flex-1">{children}</div>
             </SidebarInset>
-            <OnboardingSidebar />
+            {isOnboarding && <OnboardingSidebar />}
           </div>
         </SidebarProvider>
       </ThemeProvider>
