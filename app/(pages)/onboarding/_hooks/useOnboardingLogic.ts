@@ -14,14 +14,18 @@ export const useOnboardingLogic = () => {
   const [isThinking, setIsThinking] = useState(false);
   const [isHistoryEnd, setIsHistoryEnd] = useState(false);
   const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const [wsUrl, setWsUrl] = useState<string | null>(null);
+
   const pageSize = 50;
 
   const token = CookieStore.get("token");
 
-  const userUuid = profileData?.result?.uuid;
-
-  const BASE_URL = process.env.NEXT_PUBLIC_API_ONBOARDING_BASEURL;
-  const wsUrl = `${BASE_URL}/${userUuid}/?bearer=${token}`;
+  useEffect(() => {
+    if (profileData?.result?.uuid && token) {
+      const BASE_URL = process.env.NEXT_PUBLIC_API_ONBOARDING_BASEURL;
+      setWsUrl(`${BASE_URL}/${profileData?.result?.uuid}/?bearer=${token}`);
+    }
+  }, [profileData, token]);
 
   const {
     sendMessage: sendWsMessage,

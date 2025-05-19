@@ -3,7 +3,7 @@
 import { routes } from "@constants/routes";
 import { CookieStore } from "@lib/cookie-store";
 import { useGetOnboardingStatus } from "@onboarding/_hooks/useGetOnboardingStatus";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useOnboardingStore } from "./useOnboardingStore";
 /**
@@ -14,14 +14,51 @@ export function OnboardingStoreInitializer() {
   const router = useRouter();
   const { data: onboardingStatus } = useGetOnboardingStatus();
   const initialized = useRef(false);
+  const pathname = usePathname();
+  const onboardingRoutes = [
+    routes.onboarding.ai,
+    routes.onboarding.sourceCode,
+    routes.onboarding.paymentMethod,
+  ];
 
   useEffect(() => {
     if (!onboardingStatus?.result) return;
 
-    if (!onboardingStatus.result.is_onboarding_completed) {
-      router.push(routes.onboarding.ai);
+    const { is_onboarding_completed, onboarding_steps } =
+      onboardingStatus.result;
+
+    // If user is on onboarding route but onboarding is complete, redirect to dashboard
+    if (onboardingRoutes.includes(pathname) && is_onboarding_completed) {
+      router.push(routes.dashboard);
+      return;
     }
-  }, [onboardingStatus]);
+
+    // If onboarding is not complete, handle redirects based on current step
+    if (!is_onboarding_completed) {
+      const { has_project, is_payment_method_added, is_source_code_added } =
+        onboarding_steps;
+
+      if (!has_project) {
+        router.push(routes.onboarding.ai);
+        return;
+      }
+
+      if (has_project && !is_source_code_added) {
+        router.push(routes.onboarding.sourceCode);
+        return;
+      }
+
+      if (has_project && is_source_code_added && !is_payment_method_added) {
+        router.push(routes.onboarding.paymentMethod);
+        return;
+      }
+
+      if (has_project && is_source_code_added && is_payment_method_added) {
+        router.push(routes.dashboard);
+        return;
+      }
+    }
+  }, [onboardingStatus, router, pathname, onboardingRoutes]);
 
   if (typeof window !== "undefined" && !initialized.current) {
     initialized.current = true;

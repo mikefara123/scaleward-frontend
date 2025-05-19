@@ -29,6 +29,8 @@ const queryKeys = {
   checkoutSuccess: "checkout-success",
   onboarding: {
     status: "onboarding/status",
+    paymentMethodsSetup: "onboarding/payment-methods/setup",
+    sourceCodeConnections: "onboarding/source-code-connections",
   },
 };
 
