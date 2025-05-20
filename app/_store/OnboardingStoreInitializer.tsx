@@ -39,8 +39,8 @@ export function OnboardingStoreInitializer() {
         onboarding_steps;
 
       if (!has_project || !is_source_code_added || !is_payment_method_added) {
-        router.push(routes.onboarding.ai);
-        return;
+        // router.push(routes.onboarding.ai);
+        // return;
       }
 
       // if (has_project && !is_source_code_added) {

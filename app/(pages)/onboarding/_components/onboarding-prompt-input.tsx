@@ -38,7 +38,7 @@ export function OnboardingPromptInput({ sendMessage, isReady }: Props) {
         onValueChange={handleValueChange}
         isLoading={isLoading}
         onSubmit={handleSubmit}
-        className="w-full max-w-(--breakpoint-md)"
+        className="w-full"
       >
         <PromptInputTextarea
           placeholder="Ask About the Project..."

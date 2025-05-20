@@ -7,7 +7,7 @@ import { UploadZipOption } from "./upload-zip-option";
 
 export const SourceCodeContainer = () => {
   return (
-    <div className="container mx-auto max-w-5xl overflow-hidden">
+    <div className="overflow-hidden">
       <ScrollArea className="h-[calc(100vh-var(--header-height)-var(--onboarding-statusbar-height))] w-full py-8 px-4">
         <>
           <div className="mb-8">

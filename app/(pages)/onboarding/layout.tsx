@@ -38,7 +38,9 @@ export default function DashboardLayout({
           <div className="flex flex-1">
             <SidebarInset>
               <OnboardingStatusBar />
-              <div className="flex flex-1">{children}</div>
+              <div className="flex flex-1 container mx-auto max-w-5xl overflow-hidden">
+                {children}
+              </div>
             </SidebarInset>
             {isOnboarding && <OnboardingSidebar />}
           </div>
