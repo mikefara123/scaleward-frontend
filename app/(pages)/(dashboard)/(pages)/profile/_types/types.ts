@@ -22,7 +22,6 @@ export type Profile = {
   user_type: UserType[];
   user_stack: string;
   email: string;
-  onboarding: any;
 };
 
 export type UpdateProfileData = Partial<

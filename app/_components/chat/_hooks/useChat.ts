@@ -37,8 +37,8 @@ export const useChat = ({
 
   const token = CookieStore.get("token");
 
-  const BASE_URL = process.env.NEXT_PUBLIC_API_CHAT_BASEURL;
-  const wsUrl = `${BASE_URL}/${roomId}/?bearer=${token}`;
+  const BASE_URL = process.env.NEXT_PUBLIC_SOCKET_BASEURL;
+  const wsUrl = `${BASE_URL}/chat/${roomId}/?bearer=${token}`;
 
   const {
     sendMessage: sendWsMessage,

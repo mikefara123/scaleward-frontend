@@ -23,8 +23,10 @@ export const useOnboardingLogic = () => {
 
   useEffect(() => {
     if (profileData?.result?.uuid && token) {
-      const BASE_URL = process.env.NEXT_PUBLIC_API_ONBOARDING_BASEURL;
-      setWsUrl(`${BASE_URL}/${profileData?.result?.uuid}/?bearer=${token}`);
+      const BASE_URL = process.env.NEXT_PUBLIC_SOCKET_BASEURL;
+      setWsUrl(
+        `${BASE_URL}/onboarding/${profileData?.result?.uuid}/?bearer=${token}`
+      );
     }
   }, [profileData, token]);
 
