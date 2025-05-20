@@ -155,7 +155,9 @@ export function ManualCollaboratorOption() {
               <p>Instructions:</p>
               <ol className="list-decimal pl-5 space-y-1">
                 <li>Go to your GitHub repository</li>
-                <li>Click on "Settings" {`>`} "Collaborators"</li>
+                <li>
+                  Click on &quot;Settings&quot; {`>`} &quot;Collaborators&quot;
+                </li>
                 <li>Add dev@scaleward.io as a collaborator</li>
                 <li>Submit the repository URLs above</li>
               </ol>
