@@ -21,10 +21,10 @@ export function OnboardingPromptInput({ sendMessage, isReady }: Props) {
   const handleSubmit = () => {
     setIsLoading(true);
     sendMessage(input);
+    setInput("");
     setTimeout(() => {
       setIsLoading(false);
-      setInput("");
-    }, 2000);
+    }, 1000);
   };
 
   const handleValueChange = (value: string) => {

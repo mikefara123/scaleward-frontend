@@ -1,3 +1,4 @@
+import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import { CookieStore } from "@lib/cookie-store";
 import { isEmpty } from "@lib/helpers";
 import { useGetProfile } from "@profile/_hooks";
@@ -18,7 +19,7 @@ export const useOnboardingLogic = () => {
 
   const pageSize = 50;
 
-  const token = CookieStore.get("token");
+  const token = CookieStore.get(COOKIE_TOKEN_NAME);
 
   useEffect(() => {
     if (profileData?.result?.uuid && token) {

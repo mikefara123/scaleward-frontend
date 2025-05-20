@@ -27,13 +27,10 @@ export const PaymentMethodContainer = () => {
 
   if (isLoading) {
     return (
-      <Card className="max-w-md mx-auto w-full mt-8">
+      <Card className="max-w-md mx-auto w-full mt-8 px-4">
         <CardContent className="pt-6">
           <div className="space-y-4">
             <Skeleton className="h-6 w-full" />
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-2/3 mx-auto" />
           </div>
         </CardContent>

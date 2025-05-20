@@ -6,6 +6,7 @@ import { Header } from "@layouts/header";
 import { OnboardingStoreInitializer } from "@store/OnboardingStoreInitializer";
 import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { OnboardingSidebar, OnboardingStatusBar } from "./_components";
 
 export default function DashboardLayout({
@@ -16,7 +17,12 @@ export default function DashboardLayout({
   const pathname = usePathname();
 
   const isOnboarding = pathname === routes.onboarding.ai;
-  //
+
+  // add overflow-hidden to body
+  useEffect(() => {
+    document.body.classList.add("overflow-hidden");
+  }, []);
+
   return (
     <div className="[--header-height:calc(theme(spacing.16))] [--onboarding-statusbar-height:100px]">
       <ThemeProvider
