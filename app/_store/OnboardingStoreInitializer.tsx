@@ -38,10 +38,10 @@ export function OnboardingStoreInitializer() {
       const { has_project, is_payment_method_added, is_source_code_added } =
         onboarding_steps;
 
-      // if (!has_project) {
-      //   router.push(routes.onboarding.ai);
-      //   return;
-      // }
+      if (!has_project || !is_source_code_added || !is_payment_method_added) {
+        router.push(routes.onboarding.ai);
+        return;
+      }
 
       // if (has_project && !is_source_code_added) {
       //   router.push(routes.onboarding.sourceCode);
