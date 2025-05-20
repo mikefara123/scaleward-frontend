@@ -1,6 +1,7 @@
+import queryKeys from "@/app/_services/query-keys";
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Response } from "@types";
 import { AxiosError } from "axios";
 import { toast } from "sonner";
@@ -39,6 +40,7 @@ const uploadSourceCodeZip = async ({ file, project_id }: Props) => {
 };
 
 export function useUploadSourceCodeZip() {
+  const queryClient = useQueryClient();
   return useMutation<
     Response<UploadZipResponse>,
     AxiosError<ErrorResponse>,
@@ -47,6 +49,9 @@ export function useUploadSourceCodeZip() {
     mutationFn: uploadSourceCodeZip,
     onSuccess: (data) => {
       toast.success(data.result.message);
+      queryClient.refetchQueries({
+        queryKey: [queryKeys.onboarding.status],
+      });
     },
     onError: (error: AxiosError<ErrorResponse>) => {
       console.error("Upload error:", error);

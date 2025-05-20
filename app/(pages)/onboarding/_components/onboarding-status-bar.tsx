@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Progress,
   Tooltip,
@@ -8,6 +10,7 @@ import {
 import { routes } from "@constants/routes";
 import { CheckCircle2, Circle } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useGetOnboardingStatus } from "../_hooks/useGetOnboardingStatus";
 import { NextStepButton } from "./next-step-button";
 
@@ -20,6 +23,7 @@ type Step = {
 
 export function OnboardingStatusBar() {
   const { data, isLoading } = useGetOnboardingStatus();
+  const pathname = usePathname();
 
   if (isLoading || !data) {
     return (
@@ -50,11 +54,22 @@ export function OnboardingStatusBar() {
     },
   ];
 
-  // Find current step (first incomplete) and next step
-  const currentStepIndex = steps.findIndex((step) => !step.completed);
-  const currentStep =
-    currentStepIndex !== -1 ? steps[currentStepIndex] : steps[steps.length - 1];
-  const nextStepIndex = currentStepIndex !== -1 ? currentStepIndex + 1 : -1;
+  // Find current step based on route
+  const currentStepIndex = steps.findIndex((step) => step.link === pathname);
+
+  // If current route doesn't match any step, fall back to first incomplete step
+  const fallbackCurrentStepIndex = steps.findIndex((step) => !step.completed);
+
+  // Determine current step index
+  const activeStepIndex =
+    currentStepIndex !== -1
+      ? currentStepIndex
+      : fallbackCurrentStepIndex !== -1
+      ? fallbackCurrentStepIndex
+      : steps.length - 1;
+
+  const currentStep = steps[activeStepIndex];
+  const nextStepIndex = activeStepIndex + 1;
   const nextStep = nextStepIndex < steps.length ? steps[nextStepIndex] : null;
 
   // Check if current step is completed
@@ -80,7 +95,9 @@ export function OnboardingStatusBar() {
                   <Link
                     href={step.link}
                     className={`flex items-center gap-2 ${
-                      step.completed ? "text-primary" : "text-muted-foreground"
+                      step.completed || index === activeStepIndex
+                        ? "text-primary"
+                        : "text-muted-foreground"
                     }`}
                   >
                     {step.completed ? (
@@ -90,7 +107,9 @@ export function OnboardingStatusBar() {
                     )}
                     <span
                       className={`text-xs hidden sm:inline ${
-                        step.completed ? "font-medium" : ""
+                        step.completed || index === activeStepIndex
+                          ? "font-medium"
+                          : ""
                       }`}
                     >
                       {step.title}
@@ -99,7 +118,11 @@ export function OnboardingStatusBar() {
                 </TooltipTrigger>
                 <TooltipContent className="sm:hidden">
                   <p>{step.title}</p>
-                  <p className="text-xs opacity-80">{getStepStatus(step)}</p>
+                  <p className="text-xs opacity-80">
+                    {index === activeStepIndex
+                      ? "Current Step"
+                      : getStepStatus(step)}
+                  </p>
                 </TooltipContent>
               </Tooltip>
             ))}
@@ -122,5 +145,5 @@ const getStepStatus = (step: Step) => {
   if (step.completed) {
     return "Completed";
   }
-  return "In Progress";
+  return "Incomplete";
 };

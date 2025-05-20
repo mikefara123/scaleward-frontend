@@ -22,6 +22,7 @@ export type OnboardingMetaData = {
   project_status: {
     collected_data: {
       meta_data: {
+        conversation_enough: boolean;
         collected_data: {
           optional: MetaDataOptions[];
           required: MetaDataOptions[];
@@ -37,7 +38,7 @@ export type OnboardingMetaData = {
 
 export type OnboardingStatus = {
   completion_percentage: number;
-  is_onboarding_completed: boolean;
+  is_onboarding_complete: boolean;
   next_recommended_action: string;
   project_id: number;
   project_name: string;

@@ -1,13 +1,15 @@
+import queryKeys from "@/app/_services/query-keys";
 import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import { CookieStore } from "@lib/cookie-store";
 import { isEmpty } from "@lib/helpers";
 import { useGetProfile } from "@profile/_hooks";
 import { useSetOnboardingMetaData } from "@store/useOnboardingStore";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import useWebSocket from "react-use-websocket";
 import { Message } from "../types";
-
 export const useOnboardingLogic = () => {
+  const queryClient = useQueryClient();
   const { data: profileData } = useGetProfile();
   const setOnboardingMetaData = useSetOnboardingMetaData();
 
@@ -68,7 +70,9 @@ export const useOnboardingLogic = () => {
 
   const storeOnboardingMetaData = (metadata: any) => {
     if (!isEmpty(metadata)) {
-      // Use the Zustand store instead of directly accessing cookies
+      queryClient.refetchQueries({
+        queryKey: [queryKeys.onboarding.status],
+      });
       setOnboardingMetaData(metadata);
     }
   };

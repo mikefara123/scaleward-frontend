@@ -24,23 +24,28 @@ export function OnboardingStoreInitializer() {
   useEffect(() => {
     if (!onboardingStatus?.result) return;
 
-    const { is_onboarding_completed, onboarding_steps } =
+    const { is_onboarding_complete, onboarding_steps } =
       onboardingStatus.result;
 
+    console.log(
+      "is_onboarding_complete",
+      is_onboarding_complete,
+      onboardingStatus
+    );
     // If user is on onboarding route but onboarding is complete, redirect to dashboard
-    if (onboardingRoutes.includes(pathname) && is_onboarding_completed) {
+    if (onboardingRoutes.includes(pathname) && is_onboarding_complete) {
       router.push(routes.dashboard);
       return;
     }
 
     // If onboarding is not complete, handle redirects based on current step
-    if (!is_onboarding_completed) {
+    if (!is_onboarding_complete) {
       const { has_project, is_payment_method_added, is_source_code_added } =
         onboarding_steps;
 
-      if (!has_project || !is_source_code_added || !is_payment_method_added) {
-        // router.push(routes.onboarding.ai);
-        // return;
+      if (!onboardingRoutes.includes(pathname)) {
+        router.push(routes.onboarding.ai);
+        return;
       }
 
       // if (has_project && !is_source_code_added) {
