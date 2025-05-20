@@ -9,6 +9,7 @@ import { routes } from "@constants/routes";
 import { CheckCircle2, Circle } from "lucide-react";
 import Link from "next/link";
 import { useGetOnboardingStatus } from "../_hooks/useGetOnboardingStatus";
+import { NextStepButton } from "./next-step-button";
 
 type Step = {
   id: number;
@@ -22,7 +23,7 @@ export function OnboardingStatusBar() {
 
   if (isLoading || !data) {
     return (
-      <div className="w-full h-12 bg-muted animate-pulse rounded-md"></div>
+      <div className="w-full  h-[var(--onboarding-statusbar-height)] bg-muted animate-pulse"></div>
     );
   }
 
@@ -49,9 +50,19 @@ export function OnboardingStatusBar() {
     },
   ];
 
+  // Find current step (first incomplete) and next step
+  const currentStepIndex = steps.findIndex((step) => !step.completed);
+  const currentStep =
+    currentStepIndex !== -1 ? steps[currentStepIndex] : steps[steps.length - 1];
+  const nextStepIndex = currentStepIndex !== -1 ? currentStepIndex + 1 : -1;
+  const nextStep = nextStepIndex < steps.length ? steps[nextStepIndex] : null;
+
+  // Check if current step is completed
+  const isCurrentStepCompleted = currentStep.completed;
+
   return (
     <div className="w-full h-[var(--onboarding-statusbar-height)] px-4 sm:px-6 border-b">
-      <div className="flex flex-col gap-2 justify-center h-full">
+      <div className="flex flex-col gap-2 justify-center h-full relative pb-6">
         <div className="flex justify-between items-center">
           <h3 className="text-sm font-medium">Onboarding Progress</h3>
           <span className="text-sm text-muted-foreground">
@@ -94,6 +105,14 @@ export function OnboardingStatusBar() {
             ))}
           </TooltipProvider>
         </div>
+
+        {nextStep && (
+          <NextStepButton
+            isCurrentStepCompleted={isCurrentStepCompleted}
+            nextStepLink={nextStep.link}
+            nextStepTitle={nextStep.title}
+          />
+        )}
       </div>
     </div>
   );
