@@ -1,4 +1,10 @@
+import { Metadata } from "next";
 import { OnboardingChatContainer } from "./_components";
+
+export const metadata: Metadata = {
+  title: "Onboarding | EZPZ",
+  description: "Get started with EZPZ by completing your onboarding process",
+};
 
 export default function OnboardingPage() {
   return (

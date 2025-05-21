@@ -27,11 +27,6 @@ export function OnboardingStoreInitializer() {
     const { is_onboarding_complete, onboarding_steps } =
       onboardingStatus.result;
 
-    console.log(
-      "is_onboarding_complete",
-      is_onboarding_complete,
-      onboardingStatus
-    );
     // If user is on onboarding route but onboarding is complete, redirect to dashboard
     if (onboardingRoutes.includes(pathname) && is_onboarding_complete) {
       router.push(routes.dashboard);
