@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { Button, Input, Label } from "@components/ui";
 import { routes } from "@constants/routes";
+import { phoneNumberSchema } from "@lib/validation";
 import { useGetProfile } from "@profile/_hooks";
 import { Profile } from "@profile/_types";
 import { useRouter } from "next/navigation";
@@ -16,7 +17,7 @@ import { useUpdateInformation } from "../_hooks";
 const updateInformationSchema = z.object({
   first_name: z.string().min(1, { message: "First name is required" }),
   last_name: z.string().min(1, { message: "Last name is required" }),
-  phone_number: z.string().min(1, { message: "Phone number is required" }),
+  phone_number: phoneNumberSchema,
 });
 
 type UpdateInformationFormData = z.infer<typeof updateInformationSchema>;
