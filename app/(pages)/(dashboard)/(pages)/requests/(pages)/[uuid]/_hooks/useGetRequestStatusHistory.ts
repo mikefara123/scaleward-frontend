@@ -36,6 +36,6 @@ export const useGetRequestStatusHistory = ({
   return useQuery({
     queryKey: [queryKeys.requests.detail, requestUuid, "status-history"],
     queryFn: () => getRequestStatusHistory({ requestUuid, projectUuid }),
-    enabled: !!requestUuid,
+    enabled: !!requestUuid && !!projectUuid,
   });
 };
