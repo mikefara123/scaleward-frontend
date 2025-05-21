@@ -1,3 +1,4 @@
+import { NoCreditAlert } from "@billing/_components";
 import { DynamicBreadcrumb } from "@components/dynamic-breadcrumb";
 import { ThemeProvider } from "@components/theme-provider";
 import { SidebarInset, SidebarProvider } from "@components/ui";
@@ -5,6 +6,7 @@ import { Header } from "@layouts/header";
 import { SidebarLeft, SidebarRight } from "@layouts/sidebar";
 import { OnboardingStoreInitializer } from "@store/OnboardingStoreInitializer";
 import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
+
 export default function DashboardLayout({
   children,
 }: {
@@ -21,6 +23,7 @@ export default function DashboardLayout({
         <SidebarProvider className="flex flex-col" defaultOpen={false}>
           <ProjectStoreInitializer />
           <OnboardingStoreInitializer />
+          <NoCreditAlert />
           <Header />
           <div className="flex flex-1">
             <SidebarLeft />

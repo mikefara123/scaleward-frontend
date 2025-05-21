@@ -32,6 +32,10 @@ const queryKeys = {
     paymentMethodsSetup: "onboarding/payment-methods/setup",
     sourceCodeConnections: "onboarding/source-code-connections",
   },
+  billings: {
+    paymentInfo: "payment-info",
+    currentPlan: "current-plan",
+  },
 };
 
 export default queryKeys;
