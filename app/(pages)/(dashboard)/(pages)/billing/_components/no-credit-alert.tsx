@@ -1,18 +1,31 @@
 "use client";
 
-import { useEffect } from "react";
-import { toast } from "sonner";
 import { Button } from "@components/ui";
-import { useRouter } from "next/navigation";
-import { useGetPaymentInfo } from "../_hooks";
 import { routes } from "@constants/routes";
 import { usePermissions } from "@lib/permissions";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { toast } from "sonner";
+import { useGetPaymentInfo } from "../_hooks";
 
 export function NoCreditAlert() {
   const router = useRouter();
   const { data: paymentInfo } = useGetPaymentInfo();
   const { isClient } = usePermissions();
   const creditBalance = paymentInfo?.credit_balance || 0;
+
+  const pathname = usePathname();
+  const onboardingRoutes = [
+    routes.onboarding.ai,
+    routes.onboarding.sourceCode,
+    routes.onboarding.paymentMethod,
+  ];
+
+  useEffect(() => {
+    if (onboardingRoutes.includes(pathname)) {
+      return;
+    }
+  }, [pathname]);
 
   useEffect(() => {
     // Check if credits are zero or below
