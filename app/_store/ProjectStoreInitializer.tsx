@@ -1,12 +1,16 @@
 "use client";
 
-import { useGetProjects } from "@projects/_hooks";
 import { CookieStore } from "@lib/cookie-store";
+import { useGetProjects } from "@projects/_hooks";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { routes } from "../_constants/routes";
 import { useProjectStore } from "./useProjectStore";
 
 export function ProjectStoreInitializer() {
-  const { data, isSuccess } = useGetProjects();
+  const pathname = usePathname();
+  const isOnboarding = pathname.includes(routes.onboarding.ai);
+  const { data, isSuccess } = useGetProjects(!isOnboarding);
   const { activeProject, setActiveProject } = useProjectStore();
 
   useEffect(() => {

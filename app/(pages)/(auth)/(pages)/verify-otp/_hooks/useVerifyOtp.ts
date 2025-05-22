@@ -3,6 +3,7 @@
 import { routes } from "@constants/routes";
 import { CookieStore } from "@lib/cookie-store";
 import axios from "@services/axios";
+import { useClearOnboardingMetaData } from "@store/useOnboardingStore";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
@@ -20,6 +21,8 @@ export const verifyOtp = async (data: Props) => {
 
 export const useVerifyOtp = () => {
   const router = useRouter();
+  const clearOnboardingMetaData = useClearOnboardingMetaData();
+
   // const isNewUser = CookieStore.get("isNewUser");
   return useMutation({
     mutationFn: verifyOtp,
@@ -33,6 +36,7 @@ export const useVerifyOtp = () => {
       CookieStore.remove("otp_duration_as_seconds");
       CookieStore.remove("isNewUser");
       searchParams.delete("otp");
+      clearOnboardingMetaData();
       router.replace(`${redirect}?${searchParams.toString()}`);
       // }
     },

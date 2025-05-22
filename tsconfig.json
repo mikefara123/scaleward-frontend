@@ -55,6 +55,9 @@
       "@tasks/*": ["./app/(pages)/(dashboard)/(pages)/tasks/*"],
       "@tickets/*": ["./app/(pages)/(dashboard)/(pages)/tickets/*"],
 
+      // Onboarding Pages
+      "@onboarding/*": ["./app/(pages)/onboarding/*"],
+
       // Landing Pages
       "@landing/*": ["./app/(pages)/(landing)/*"],
       "@packages/*": ["./app/(pages)/(landing)/(pages)/packages/*"]

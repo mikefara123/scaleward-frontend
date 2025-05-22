@@ -44,8 +44,10 @@ export const useNotifications = (): HookResponse => {
 
   useEffect(() => {
     if (userProfileData?.result?.uuid && token) {
-      const BASE_URL = process.env.NEXT_PUBLIC_API_CHAT_BASEURL;
-      setWsUrl(`${BASE_URL}/${userProfileData?.result?.uuid}/?bearer=${token}`);
+      const BASE_URL = process.env.NEXT_PUBLIC_SOCKET_BASEURL;
+      setWsUrl(
+        `${BASE_URL}/chat/${userProfileData?.result?.uuid}/?bearer=${token}`
+      );
     }
   }, [userProfileData, token]);
 

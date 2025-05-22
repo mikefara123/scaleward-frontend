@@ -22,4 +22,9 @@ export const routes = {
   profile: "/profile",
   notifications: "/notifications",
   tickets: "/tickets",
+  onboarding: {
+    ai: "/onboarding",
+    sourceCode: "/onboarding/source-code",
+    paymentMethod: "/onboarding/payment-method",
+  },
 };

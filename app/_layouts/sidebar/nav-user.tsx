@@ -27,11 +27,13 @@ import {
 } from "@components/ui";
 import { routes } from "@constants/routes";
 import { useGetProfile } from "@profile/_hooks";
+import { useClearOnboardingMetaData } from "@store/useOnboardingStore";
 import { useClearProject } from "@store/useProjectStore";
 import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
+
 const links = [
   {
     label: "Profile",
@@ -64,6 +66,7 @@ export function NavUser() {
   const queryClient = useQueryClient();
   const { data: profileData } = useGetProfile();
   const clearProject = useClearProject();
+  const clearOnboardingMetaData = useClearOnboardingMetaData();
 
   const handleLogout = () => {
     axios
@@ -74,6 +77,7 @@ export function NavUser() {
         queryClient.clear();
         clearProject();
         router.push(routes.auth.login);
+        clearOnboardingMetaData();
       });
   };
 

@@ -27,6 +27,11 @@ const queryKeys = {
   profile: "profile",
   packages: "packages",
   checkoutSuccess: "checkout-success",
+  onboarding: {
+    status: "onboarding/status",
+    paymentMethodsSetup: "onboarding/payment-methods/setup",
+    sourceCodeConnections: "onboarding/source-code-connections",
+  },
   billings: {
     paymentInfo: "payment-info",
     currentPlan: "current-plan",
