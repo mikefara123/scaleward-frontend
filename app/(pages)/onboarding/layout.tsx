@@ -36,9 +36,11 @@ export default function DashboardLayout({
           <OnboardingStoreInitializer />
           <Header hideProjectSwitch hideChatSidebarTrigger hideSidebarTrigger />
           <div className="flex flex-1">
-            <SidebarInset>
-              <OnboardingStatusBar />
-              <div className="flex flex-1 container mx-auto max-w-5xl overflow-hidden">
+            <SidebarInset className="p-4">
+              <div className="container mx-auto max-w-5xl">
+                <OnboardingStatusBar />
+              </div>
+              <div className="flex flex-1 container mx-auto max-w-5xl">
                 {children}
               </div>
             </SidebarInset>

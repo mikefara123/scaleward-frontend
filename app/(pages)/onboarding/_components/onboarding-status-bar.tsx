@@ -76,7 +76,7 @@ export function OnboardingStatusBar() {
   const isCurrentStepCompleted = currentStep.completed;
 
   return (
-    <div className="w-full h-[var(--onboarding-statusbar-height)] px-4 sm:px-6 border-b">
+    <div className="w-full h-[var(--onboarding-statusbar-height)] px-4 sm:px-6 border rounded-lg">
       <div className="flex flex-col gap-2 justify-center h-full relative pb-6">
         <div className="flex justify-between items-center">
           <h3 className="text-sm font-medium">Onboarding Progress</h3>

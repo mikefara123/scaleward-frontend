@@ -48,7 +48,7 @@ export function useUploadSourceCodeZip() {
   >({
     mutationFn: uploadSourceCodeZip,
     onSuccess: (data) => {
-      toast.success(data.result.message);
+      toast.success(data.message);
       queryClient.refetchQueries({
         queryKey: [queryKeys.onboarding.status],
       });

@@ -25,7 +25,7 @@ export function useAddCollaborator() {
   return useMutation({
     mutationFn: addCollaborator,
     onSuccess: (data) => {
-      toast.success(data.result.message);
+      toast.success(data.message);
       queryClient.refetchQueries({
         queryKey: [queryKeys.onboarding.status],
       });

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function OnboardingPage() {
   return (
-    <div className="flex h-[calc(100vh-var(--header-height))] w-full flex-col overflow-hidden">
+    <div className="flex w-full flex-col overflow-hidden">
       <SourceCodeContainer />
     </div>
   );
