@@ -18,7 +18,6 @@ export const PaymentMethodContainer = () => {
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const { data, isLoading, isError, error } = useSetupPaymentMethods();
 
-  console.log(clientSecret);
   useEffect(() => {
     if (data?.setup_intent?.client_secret) {
       setClientSecret(data.setup_intent.client_secret);

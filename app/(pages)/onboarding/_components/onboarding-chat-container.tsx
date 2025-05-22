@@ -29,7 +29,7 @@ export function OnboardingChatContainer() {
 
   return (
     <>
-      <ChatContainer className="flex-1 space-y-4 p-4" ref={chatContainerRef}>
+      <ChatContainer className="flex-1 space-y-4 py-4" ref={chatContainerRef}>
         {messages.map((message) => {
           const isAssistant = message.user_info.id === "ai";
 

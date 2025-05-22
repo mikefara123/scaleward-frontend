@@ -23,10 +23,6 @@ const uploadSourceCodeZip = async ({ file, project_id }: Props) => {
   formData.append("file", file);
   formData.append("project_id", project_id.toString());
 
-  // Log for debugging
-  console.log("Uploading file:", file.name, "size:", file.size);
-  console.log("Project ID:", project_id);
-
   const response = await axios.post<Response<UploadZipResponse>>(
     endpoints.onboarding.sourceCode.uploadZip,
     formData,
