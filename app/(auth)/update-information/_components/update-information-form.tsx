@@ -61,7 +61,11 @@ export function UpdateInformationForm() {
     const response = await updateInformation(
       dataToUpdate as UpdateInformationFormData
     );
-    if (response?.status === 200) {
+    if (
+      response?.status === 200 ||
+      response?.status === 201 ||
+      response?.status === 202
+    ) {
       // add otp to url if it exists
       toast.success("Information updated successfully");
       router.push(routes.dashboard);
