@@ -82,18 +82,24 @@ export function NavUser() {
   };
 
   const user = profileData?.result;
+  const avatarFallback =
+    user?.first_name && user?.last_name
+      ? `${user?.first_name?.charAt(0)}${user?.last_name?.charAt(0)}`
+      : "PR";
   return (
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <div className="flex items-center">
-              <Button className="h-8 w-8" variant="ghost" size="icon">
-                <Avatar className="h-8 w-8 rounded-lg">
+              <Button className="size-8" variant="ghost" size="icon">
+                <Avatar className="size-8 rounded-lg">
                   {user?.avatar && (
                     <AvatarImage src={user?.avatar} alt={user?.first_name} />
                   )}
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarFallback className="rounded-lg">
+                    {avatarFallback}
+                  </AvatarFallback>
                 </Avatar>
               </Button>
             </div>
