@@ -1,0 +1,33 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Package Management
+
+## pnpm Usage
+
+- Use pnpm exclusively for package management
+- Never use npm or yarn for installing dependencies
+- Run scripts with `pnpm run` or `pnpm` directly
+- Use `pnpm add` for installing packages
+- Use `pnpm remove` for uninstalling packages
+- Use `pnpm up` for upgrading packages
+
+## Package Management Best Practices
+
+- Keep package.json organized and clean
+- Use exact versions for dependencies when needed with `pnpm add <package> --save-exact`
+- Organize scripts in package.json logically
+- Use pnpm workspaces for monorepo projects
+- Leverage pnpm's speed and disk space efficiency
+- Use .npmrc for configuring pnpm behavior when needed
+
+## Dependency Management
+
+- Regularly audit dependencies with `pnpm audit`
+- Review and update dependencies with `pnpm outdated`
+- Use pnpm's lockfile (pnpm-lock.yaml) for consistent installations
+- Commit the lockfile to version control
+- Consider using overrides in package.json for dependency conflicts
+- Use `pnpm dlx` instead of `npx` for executing packages without installation

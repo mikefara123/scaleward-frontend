@@ -39,7 +39,7 @@ alwaysApply: true
 - Create a `types.ts` file for each page to centralize all type definitions
 - Implement the main page component in `page.tsx`
 - Keep component-specific logic within their respective files
-- Organize React Query hooks in a hooks folder (e.g., `useGetProjects.ts`)
+- Organize React Query hooks in a hooks folder (e.g., `use-get-projects.ts`)
 
 ## State Management & Data Fetching
 
