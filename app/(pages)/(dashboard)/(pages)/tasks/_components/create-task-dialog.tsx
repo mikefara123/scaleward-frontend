@@ -1,13 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { Plus } from "lucide-react";
-import { toast } from "sonner";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { useProjectStore } from "@store/useProjectStore";
 import {
+  Avatar,
+  AvatarFallback,
   Button,
   Dialog,
   DialogContent,
@@ -24,14 +19,19 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
-  Avatar,
-  AvatarFallback,
 } from "@components/ui";
-import { statuses, priorities, types } from "@constants/task-and-request";
+import { priorities, statuses, types } from "@constants/task-and-request";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { usePermissions } from "@lib/permissions";
+import { useGetProjectAssignedUsers } from "@projects/_hooks";
+import { useProjectStore } from "@store/useProjectStore";
 import { AssignUserPopover } from "@tasks/_components";
 import { useCreateTask } from "@tasks/_hooks/";
-import { useGetProjectAssignedUsers } from "@projects/_hooks";
-import { usePermissions } from "@lib/permissions";
+import { Plus } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 // Define the validation schema with Zod
 const createTaskFormSchema = z.object({
@@ -78,11 +78,12 @@ export function CreateTaskDialog({
   onTaskCreated,
 }: CreateTaskDialogProps) {
   const [open, setOpen] = useState(false);
-  const { hasPermission } = usePermissions();
+  const { hasPermission, PERMISSIONS, isClient } = usePermissions();
 
   if (
-    (!parentId && !hasPermission(["add_task"])) ||
-    (parentId && !hasPermission(["add_sub_task"]))
+    (!parentId && !hasPermission([PERMISSIONS.ADD_TASK])) ||
+    (parentId && !hasPermission([PERMISSIONS.ADD_SUB_TASK])) ||
+    !isClient
   ) {
     return null;
   }
