@@ -23,18 +23,13 @@ export const useVerifyOtp = () => {
   const router = useRouter();
   const clearOnboardingMetaData = useClearOnboardingMetaData();
 
-  // const isNewUser = CookieStore.get("isNewUser");
   return useMutation({
     mutationFn: verifyOtp,
     onSuccess: () => {
-      // if (isNewUser) {
-      // router.replace(`${routes.landing.packages}?email=${email}`);
-      // } else {
       const searchParams = new URLSearchParams(window.location.search);
       const redirect = searchParams.get("redirect") || routes.dashboard;
       searchParams.delete("email");
       CookieStore.remove("otp_duration_as_seconds");
-      CookieStore.remove("isNewUser");
       searchParams.delete("otp");
       clearOnboardingMetaData();
       router.replace(`${redirect}?${searchParams.toString()}`);

@@ -46,8 +46,6 @@ export function VerifyOtpForm() {
   };
 
   const handleChangeEmail = () => {
-    CookieStore.remove("isNewUser");
-    CookieStore.remove("isProfileComplete");
     CookieStore.remove("otp_duration_as_seconds");
     router.push(`${routes.auth.login}`);
   };

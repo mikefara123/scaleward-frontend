@@ -9,7 +9,6 @@ export const routes = {
     checkout: "/packages/checkout",
   },
   dashboard: "/",
-  updateInformation: "/update-information",
   projects: "/projects",
   tasks: (uuid: string | null | undefined) =>
     uuid === undefined || uuid === null ? "/tasks" : `/tasks/${uuid}`,

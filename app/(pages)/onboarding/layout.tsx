@@ -7,7 +7,11 @@ import { OnboardingStoreInitializer } from "@store/OnboardingStoreInitializer";
 import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { OnboardingSidebar, OnboardingStatusBar } from "./_components";
+import {
+  OnboardingSidebar,
+  OnboardingStatusBar,
+  OnboardingUpdateInformationDialog,
+} from "./_components";
 
 export default function DashboardLayout({
   children,
@@ -34,6 +38,7 @@ export default function DashboardLayout({
         <SidebarProvider className="flex flex-col" defaultOpen={false}>
           <ProjectStoreInitializer />
           <OnboardingStoreInitializer />
+          <OnboardingUpdateInformationDialog />
           <Header hideProjectSwitch hideChatSidebarTrigger hideSidebarTrigger />
           <div className="flex flex-1">
             <SidebarInset className="p-4">
