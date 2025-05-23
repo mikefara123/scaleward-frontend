@@ -1,3 +1,4 @@
+import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import useTabActive from "@hooks/use-tab-active";
 import { CookieStore } from "@lib/cookie-store";
 import { useGetProfile } from "@profile/_hooks";
@@ -40,7 +41,7 @@ export const useNotifications = (): HookResponse => {
 
   const pageSize = 500;
 
-  const token = CookieStore.get("token");
+  const token = CookieStore.get(COOKIE_TOKEN_NAME);
 
   useEffect(() => {
     if (userProfileData?.result?.uuid && token) {
