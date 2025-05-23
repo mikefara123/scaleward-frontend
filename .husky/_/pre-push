@@ -1,7 +1,2 @@
-#!/bin/sh
-
-echo "Running pre-push checks..."
-
-# building the project
-echo "⏳ Building the project..."
-pnpm build
+#!/usr/bin/env sh
+. "$(dirname "$0")/h"
