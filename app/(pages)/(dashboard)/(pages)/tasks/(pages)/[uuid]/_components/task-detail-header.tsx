@@ -1,16 +1,16 @@
 "use client";
 
-import { Skeleton } from "@components/ui";
-import { StatusBadge } from "@components/status-badge";
 import { PriorityBadge } from "@components/priority-badge";
+import { StatusBadge } from "@components/status-badge";
 import { TypeBadge } from "@components/type-badge";
+import { Skeleton } from "@components/ui";
+import { usePermissions } from "@lib/permissions";
 import { UpdateTaskDialog } from "@tasks/_components";
 import { useGetTask } from "../_hooks";
-import { usePermissions } from "@lib/permissions";
 
 export function TaskDetailHeader({ taskUuid }: { taskUuid: string }) {
   const { data, isLoading } = useGetTask(taskUuid);
-  const { hasPermission } = usePermissions();
+  const { hasPermission, PERMISSIONS } = usePermissions();
 
   const task = data?.result;
 
@@ -33,7 +33,9 @@ export function TaskDetailHeader({ taskUuid }: { taskUuid: string }) {
         </div>
         <p className="text-sm text-muted-foreground">{task.description}</p>
       </div>
-      {hasPermission(["change_task"]) && <UpdateTaskDialog data={task} />}
+      {hasPermission([PERMISSIONS.CHANGE_TASK]) && (
+        <UpdateTaskDialog data={task} />
+      )}
     </div>
   );
 }

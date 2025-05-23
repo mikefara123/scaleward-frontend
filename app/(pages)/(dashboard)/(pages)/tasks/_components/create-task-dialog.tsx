@@ -83,7 +83,7 @@ export function CreateTaskDialog({
   if (
     (!parentId && !hasPermission([PERMISSIONS.ADD_TASK])) ||
     (parentId && !hasPermission([PERMISSIONS.ADD_SUB_TASK])) ||
-    !isClient
+    isClient
   ) {
     return null;
   }
