@@ -69,12 +69,14 @@ export function SendOtpForm() {
     const response = await sendOtp(data);
     if (response?.status === 200) {
       // add otp to url if it exists
-      router.push(
-        `${routes.auth.verifyOtp}?email=${data.email}&otp=${response.otp}`
-      );
       if (response.otp) {
-        toast.success("OTP is Provided in DEV MODE");
+        router.push(
+          `${routes.auth.verifyOtp}?email=${data.email}&otp=${response.otp}`
+        );
+      } else {
+        router.push(`${routes.auth.verifyOtp}?email=${data.email}`);
       }
+
       CookieStore.set(
         "otp_duration_as_seconds",
         response.otp_duration_as_seconds.toString()
