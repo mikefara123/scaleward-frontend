@@ -1,3 +1,4 @@
+import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import { CookieStore } from "@lib/cookie-store";
 import { useGetProfile } from "@profile/_hooks";
 import { useEffect, useRef, useState } from "react";
@@ -35,7 +36,7 @@ export const useChat = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-  const token = CookieStore.get("token");
+  const token = CookieStore.get(COOKIE_TOKEN_NAME);
 
   const BASE_URL = process.env.NEXT_PUBLIC_SOCKET_BASEURL;
   const wsUrl = `${BASE_URL}/chat/${roomId}/?bearer=${token}`;
