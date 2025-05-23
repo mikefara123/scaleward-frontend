@@ -51,29 +51,8 @@ export async function POST(request: NextRequest) {
 
     // Extract token from response
     const token = response.data.result.access;
-    const isVerified = response.data.result.is_verified;
+
     // Create response with the data
-
-    if (!token) {
-      const apiResponse = NextResponse.json(
-        {
-          isNewUser: response.data.result.is_created,
-          success: true,
-          message: response.data.message,
-          status: response.data.status,
-        },
-        { status: 200 }
-      );
-      apiResponse.cookies.set({
-        name: "isNewUser",
-        value: response.data.result.is_created.toString(),
-        path: "/",
-        maxAge: 60 * 60 * 24 * 365, // 1 year
-        sameSite: "strict",
-      });
-      return apiResponse;
-    }
-
     const apiResponse = NextResponse.json(
       {
         success: true,
@@ -81,17 +60,6 @@ export async function POST(request: NextRequest) {
       },
       { status: 200 }
     );
-    if (token) {
-      if (!isVerified) {
-        apiResponse.cookies.set({
-          name: "isProfileComplete",
-          value: "false",
-          path: "/",
-          maxAge: 60 * 60 * 24 * 365, // 1 year
-          sameSite: "strict",
-        });
-      }
-    }
 
     // Set cookie on the response
     apiResponse.cookies.set({

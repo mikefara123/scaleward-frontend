@@ -24,12 +24,7 @@ const useGoogleCallback = () => {
     onSuccess: (response) => {
       CookieStore.set(COOKIE_TOKEN_NAME, response.result.token.access);
       clearOnboardingMetaData();
-      if (!response.result?.is_verified) {
-        CookieStore.set("isProfileComplete", "false");
-        router.push(routes.updateInformation);
-      } else {
-        router.push(routes.dashboard);
-      }
+      router.push(routes.dashboard);
     },
     onError: (error: any) => {
       return {
