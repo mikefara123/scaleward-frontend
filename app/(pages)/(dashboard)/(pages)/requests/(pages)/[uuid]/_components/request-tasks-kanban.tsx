@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Skeleton } from "@components/ui";
 import {
   filterableColumn,
   FilterSet,
   searchableColumn,
 } from "@components/filter-set";
 import { KanbanBoard } from "@components/kanban-board";
+import { Skeleton } from "@components/ui";
 import { usePermissions } from "@lib/permissions";
 import { useProjectStore } from "@store/useProjectStore";
 import {
@@ -19,11 +17,13 @@ import {
 import { useGetTasks, useUpdateTask } from "@tasks/_hooks";
 import { TaskFilters } from "@tasks/_types";
 import { Status } from "@types";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useGetRequest } from "../_hooks";
 
 export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   const { activeProject } = useProjectStore();
-  const { hasPermission } = usePermissions();
+  const { hasPermission, PERMISSIONS } = usePermissions();
   const { push } = useRouter();
   const [filters, setFilters] = useState<TaskFilters>({
     limit: 500,
@@ -112,7 +112,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
             data,
             ...rest
           }: UpdateTaskDialogProps & { data: { status: Status } }) =>
-            hasPermission(["change_task"]) && (
+            hasPermission([PERMISSIONS.CHANGE_TASK]) && (
               <UpdateTaskDialog
                 key={data.uuid}
                 data={{ ...data, task_status: data.status }}
@@ -121,7 +121,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
             )
           }
           onItemClick={(uuid) => push(`/tasks/${uuid}`)}
-          hasDndPermission={hasPermission(["change_task"])}
+          hasDndPermission={hasPermission([PERMISSIONS.CHANGE_TASK])}
         />
       )}
     </>

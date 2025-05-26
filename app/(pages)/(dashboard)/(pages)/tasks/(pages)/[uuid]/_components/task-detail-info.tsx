@@ -1,8 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { UsersIcon, InfoIcon, NotebookPen } from "lucide-react";
-import { format } from "date-fns";
 import {
   Avatar,
   AvatarFallback,
@@ -19,12 +16,15 @@ import {
 import { usePermissions } from "@lib/permissions/usePermissions";
 import { AssignUserPopover } from "@tasks/_components";
 import { useUpdateTask } from "@tasks/_hooks";
+import { format } from "date-fns";
+import { InfoIcon, NotebookPen, UsersIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useGetTask } from "../_hooks";
 
 export function TaskDetailInfo({ taskUuid }: { taskUuid: string }) {
   const [assignees, setAssignees] = useState<(number | string)[]>([]);
 
-  const { hasPermission } = usePermissions();
+  const { hasPermission, PERMISSIONS } = usePermissions();
   const { data, isLoading } = useGetTask(taskUuid);
   const { mutate: updateTask, isPending: isUpdatingTask } = useUpdateTask();
 
@@ -123,7 +123,7 @@ export function TaskDetailInfo({ taskUuid }: { taskUuid: string }) {
                 <UsersIcon className="h-4 w-4 text-muted-foreground" />
                 Team
               </h3>
-              {hasPermission(["add_assignee_to_task"]) && (
+              {hasPermission([PERMISSIONS.ADD_ASSIGNEE_TO_TASK]) && (
                 <AssignUserPopover
                   assignees={assignees}
                   setAssignees={setAssignees}

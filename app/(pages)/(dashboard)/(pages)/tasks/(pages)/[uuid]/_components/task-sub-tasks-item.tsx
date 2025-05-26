@@ -1,19 +1,18 @@
-import { useState } from "react";
-import { EditIcon, UserPlus } from "lucide-react";
-import { toast } from "sonner";
-import { Avatar, AvatarFallback, Button } from "@components/ui";
-import { StatusBadge } from "@components/status-badge";
 import { PriorityBadge } from "@components/priority-badge";
+import { StatusBadge } from "@components/status-badge";
 import { TypeBadge } from "@components/type-badge";
+import { Avatar, AvatarFallback, Button } from "@components/ui";
 import { usePermissions } from "@lib/permissions/usePermissions";
+import { useGetProjectAssignedUsers } from "@projects/_hooks";
 import { AssignUserPopover, UpdateTaskDialog } from "@tasks/_components";
 import { useUpdateTask } from "@tasks/_hooks";
 import { Task } from "@tasks/_types";
-import { useGetProjectAssignedUsers } from "@projects/_hooks";
+import { EditIcon, UserPlus } from "lucide-react";
+import { useState } from "react";
 
 export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
   const { data: projectAssignedUsers } = useGetProjectAssignedUsers();
-  const { hasPermission } = usePermissions();
+  const { hasPermission, PERMISSIONS } = usePermissions();
   const { mutate: updateTask, isPending: isUpdatingTask } = useUpdateTask();
 
   const [assignees, setAssignees] = useState<(number | string)[]>([]);
@@ -67,7 +66,7 @@ export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
                     </AvatarFallback>
                   </Avatar>
                 ))}
-                {hasPermission(["add_assignee_to_sub_task"]) && (
+                {hasPermission([PERMISSIONS.ADD_ASSIGNEE_TO_SUB_TASK]) && (
                   <AssignUserPopover
                     assignees={assignees}
                     setAssignees={setAssignees}
@@ -86,7 +85,7 @@ export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
                 )}
               </div>
             ) : (
-              hasPermission(["add_assignee_to_sub_task"]) && (
+              hasPermission([PERMISSIONS.ADD_ASSIGNEE_TO_SUB_TASK]) && (
                 <AssignUserPopover
                   assignees={assignees}
                   setAssignees={setAssignees}
@@ -97,7 +96,7 @@ export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
             )}
           </div>
 
-          {hasPermission(["change_sub_task"]) && (
+          {hasPermission([PERMISSIONS.CHANGE_SUB_TASK]) && (
             <UpdateTaskDialog
               data={subTask}
               trigger={
