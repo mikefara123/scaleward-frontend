@@ -10,7 +10,7 @@ import {
   CardTitle,
   Skeleton,
 } from "@components/ui";
-import { useGetPaymentInfo, useCancelSubscription } from "../_hooks";
+import { useGetPaymentInfo } from "../_hooks";
 import { CircleAlert } from "lucide-react";
 import { format } from "date-fns";
 import { routes } from "@constants/routes";
@@ -19,8 +19,6 @@ import { useRouter } from "next/navigation";
 export function CurrentPlan() {
   const router = useRouter();
   const { data: paymentInfo, isLoading } = useGetPaymentInfo();
-  const { mutate: cancelSubscription, isPending: isCancelling } =
-    useCancelSubscription();
   const currentSubscription = paymentInfo?.current_subscription;
 
   if (isLoading) {
@@ -90,14 +88,6 @@ export function CurrentPlan() {
     return "secondary";
   };
 
-  const handleCancelSubscription = () => {
-    if (!currentSubscription) return;
-
-    cancelSubscription({
-      subscription_id: currentSubscription.subscription_id,
-    });
-  };
-
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -153,21 +143,13 @@ export function CurrentPlan() {
           </div>
         </div>
       </CardContent>
-      <CardFooter>
-        {!currentSubscription.cancel_at_period_end ? (
-          <Button
-            variant="destructive"
-            disabled={isCancelling}
-            onClick={handleCancelSubscription}
-          >
-            {isCancelling ? "Cancelling..." : "Cancel Subscription"}
-          </Button>
-        ) : (
+      {currentSubscription.cancel_at_period_end && (
+        <CardFooter>
           <p className="text-sm text-muted-foreground">
             Subscription is already scheduled for cancellation
           </p>
-        )}
-      </CardFooter>
+        </CardFooter>
+      )}
     </Card>
   );
 }

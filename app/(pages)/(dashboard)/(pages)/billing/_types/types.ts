@@ -101,4 +101,6 @@ export type PaymentInfo = {
   recent_invoices: Invoice[];
   recent_credit_transactions: CreditTransaction[];
   stripe_customer_portal_url: string;
+  stripe_invoices_portal_url: string;
+  stripe_payment_methods_portal_url: string;
 };
