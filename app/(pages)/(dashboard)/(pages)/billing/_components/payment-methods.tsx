@@ -1,16 +1,13 @@
 "use client";
 import {
-  Button,
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
   Skeleton,
 } from "@components/ui";
 import { useGetPaymentInfo } from "../_hooks";
-import { Trash2 } from "lucide-react";
 import { cn } from "@lib/utils";
 
 const cardBrands = {
@@ -97,7 +94,9 @@ export function PaymentMethods() {
                     )}
                   </div>
                   <div>
-                    <p className="text-sm font-medium">{method.card.last4}</p>
+                    <p className="text-sm font-medium">
+                      **** **** **** {method.card.last4}
+                    </p>
                     <p className="text-xs text-muted-foreground">
                       Expires{" "}
                       {method.card.exp_month.toString().padStart(2, "0")}/
@@ -105,19 +104,11 @@ export function PaymentMethods() {
                     </p>
                   </div>
                 </div>
-                <Button variant="ghost" size="icon">
-                  <Trash2 />
-                </Button>
               </div>
             ))}
           </div>
         )}
       </CardContent>
-      <CardFooter>
-        <Button variant="outline" className="w-full">
-          Manage Payment Methods
-        </Button>
-      </CardFooter>
     </Card>
   );
 }

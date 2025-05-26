@@ -4,7 +4,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
   Skeleton,
@@ -105,18 +104,6 @@ export function InvoiceHistory() {
           </Table>
         )}
       </CardContent>
-      {paymentInfo?.stripe_customer_portal_url && (
-        <CardFooter className="flex justify-center">
-          <Button
-            variant="ghost"
-            onClick={() =>
-              window.open(paymentInfo?.stripe_customer_portal_url, "_blank")
-            }
-          >
-            View All Invoices
-          </Button>
-        </CardFooter>
-      )}
     </Card>
   );
 }
