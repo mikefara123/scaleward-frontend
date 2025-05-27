@@ -1,3 +1,4 @@
+import { Request } from "@requests/_types";
 import { Task } from "@tasks/_types";
 
 type UserInfo = {
@@ -74,7 +75,7 @@ export type PaginatedMessages = {
 export type ChatTaskProps = {
   title: string;
   uuid: string;
-  task_status: string;
+  status: string;
   [key: string]: any;
 };
 
@@ -104,6 +105,8 @@ export type ChatRoomsProps = {
   onNotificationClick: (notification: Notification, redirect?: boolean) => void;
 };
 
-export type Room = Task & {
+export type Room = Request & {
   notificationCount: number;
 };
+
+export type RoomTask = Task | Request;

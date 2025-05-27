@@ -1,6 +1,6 @@
 import { Button } from "@components/ui";
 import { Paperclip, SendHorizonal } from "lucide-react";
-import { ChatTaskProps } from "../types";
+import { RoomTask } from "../types";
 import ChatTaskPopover from "./chat-task-popover";
 
 type Props = {
@@ -11,9 +11,9 @@ type Props = {
   setInputMessage: (value: string) => void;
   sendMessage: () => void;
   isSendButtonDisabled: boolean;
-  selectedTasks: ChatTaskProps[];
-  tasks: ChatTaskProps[];
-  onSelectTask: (task: ChatTaskProps) => void;
+  selectedTasks: RoomTask[];
+  tasks: RoomTask[];
+  onSelectTask: (task: RoomTask) => void;
 };
 
 const ChatActions = ({

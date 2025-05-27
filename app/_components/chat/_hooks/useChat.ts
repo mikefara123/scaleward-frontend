@@ -3,14 +3,14 @@ import { CookieStore } from "@lib/cookie-store";
 import { useGetProfile } from "@profile/_hooks";
 import { useEffect, useRef, useState } from "react";
 import useWebSocket from "react-use-websocket";
-import { ChatTaskProps, Message } from "../types";
+import { Message, RoomTask } from "../types";
 
 type Props = {
   roomId: string;
   entity: string;
   clearSelectedTasks: () => void;
   entityTitle?: string;
-  selectedTasks: ChatTaskProps[];
+  selectedTasks: RoomTask[];
 };
 export const useChat = ({
   roomId,

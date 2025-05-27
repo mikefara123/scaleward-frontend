@@ -9,12 +9,12 @@ import {
   Typography,
 } from "@components/ui";
 import { ListTodo } from "lucide-react";
-import { ChatTaskProps } from "../types";
+import { RoomTask } from "../types";
 
 type Props = {
-  tasks: ChatTaskProps[];
-  onSelectTask: (task: ChatTaskProps) => void;
-  selectedTasks: ChatTaskProps[];
+  tasks: RoomTask[];
+  onSelectTask: (task: RoomTask) => void;
+  selectedTasks: RoomTask[];
 };
 
 const ChatTaskPopover = ({ tasks, onSelectTask, selectedTasks }: Props) => {

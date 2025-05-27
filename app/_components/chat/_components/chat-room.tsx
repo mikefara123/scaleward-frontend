@@ -12,8 +12,8 @@ import {
   TabsTrigger,
 } from "@components/ui";
 import React, { useEffect, useRef, useState } from "react";
+import { useChatRequests } from "../_hooks/use-chat-requests";
 import { useChat } from "../_hooks/useChat";
-import { useChatTasks } from "../_hooks/useChatTasks";
 import ChatActions from "./chat-actions";
 import ChatFilePreview from "./chat-file-preview";
 import ChatMedia from "./chat-media";
@@ -21,13 +21,13 @@ import ChatMessages from "./chat-messages";
 import ChatReply from "./chat-reply";
 type Props = {
   roomId: string;
-  entity: "project" | "task";
+  entity: "project" | "request";
   entityTitle?: string;
 };
 
 const ChatRoom = ({ roomId, entity, entityTitle }: Props) => {
-  const { chatTasks, onSelectTask, selectedTasks, clearSelectedTasks } =
-    useChatTasks(roomId, entity);
+  const { chatTasks, onSelect, selectedTasks, clearSelectedTasks } =
+    useChatRequests(roomId, entity);
 
   // Flag to track if we can start loading more messages
   const [canLoadMore, setCanLoadMore] = useState(false);
@@ -230,7 +230,7 @@ const ChatRoom = ({ roomId, entity, entityTitle }: Props) => {
                   <ChatActions
                     onAttachmentClick={onAttachmentClick}
                     tasks={chatTasks || []}
-                    onSelectTask={onSelectTask}
+                    onSelectTask={onSelect}
                     selectedTasks={selectedTasks}
                     fileInputRef={
                       fileInputRef as React.RefObject<HTMLInputElement>
