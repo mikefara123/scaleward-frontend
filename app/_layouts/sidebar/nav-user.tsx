@@ -97,7 +97,7 @@ export function NavUser() {
                   {user?.avatar && (
                     <AvatarImage src={user?.avatar} alt={user?.first_name} />
                   )}
-                  <AvatarFallback className="rounded-lg">
+                  <AvatarFallback className="rounded-lg bg-transparent">
                     {avatarFallback}
                   </AvatarFallback>
                 </Avatar>
@@ -116,7 +116,7 @@ export function NavUser() {
                   {user?.avatar && (
                     <AvatarImage src={user?.avatar} alt={user?.first_name} />
                   )}
-                  <AvatarFallback className="rounded-lg">
+                  <AvatarFallback className="rounded-md bg-transparent">
                     {avatarFallback}
                   </AvatarFallback>
                 </Avatar>
