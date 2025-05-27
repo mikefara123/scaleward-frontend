@@ -1,3 +1,8 @@
+import {
+  QueryKey,
+  UseQueryOptions as UseQueryOptionsType,
+} from "@tanstack/react-query";
+
 export type Response<T> = {
   result: T;
   message: string;
@@ -10,3 +15,8 @@ export type PaginatedResponse<T> = {
   next: string;
   previous: string;
 };
+
+export type UseQueryOptions<T> = Omit<
+  UseQueryOptionsType<T, Error, T, QueryKey>,
+  "queryFn" | "queryKey"
+>;
