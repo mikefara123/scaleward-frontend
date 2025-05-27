@@ -1,8 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
-import { PaginatedResponse, Response } from "@types";
+import { useQuery } from "@tanstack/react-query";
+import { PaginatedResponse, Response, UseQueryOptions } from "@types";
 import { Request, RequestFilters } from "../_types";
 
 const convertFiltersToQueryParams = (filters?: RequestFilters) => {
@@ -31,10 +31,14 @@ export const getRequests = async (filters?: RequestFilters) => {
   return response.data;
 };
 
-export const useGetRequests = (filters?: RequestFilters) => {
+export const useGetRequests = (
+  filters?: RequestFilters,
+  options?: UseQueryOptions<Response<PaginatedResponse<Request>>>
+) => {
   return useQuery({
     queryKey: [queryKeys.requests.list, filters],
     queryFn: () => getRequests(filters),
     enabled: !!filters?.project__uuid,
+    ...options,
   });
 };

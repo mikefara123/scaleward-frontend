@@ -10,10 +10,10 @@ import {
 } from "@components/ui";
 import { useRightSidebar } from "@hooks/use-right-sidebar";
 import { shortenText } from "@lib/helpers";
+import { useGetRequests } from "@requests/_hooks";
+import { Request } from "@requests/_types";
 import { useProjectStore } from "@store/useProjectStore";
 import { PriorityBadge, StatusBadge } from "@tasks/_constants/constants";
-import { useGetTasks } from "@tasks/_hooks";
-import { Task } from "@tasks/_types";
 import { ArrowLeft, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,14 +23,14 @@ import ChatRoom from "./_components/chat-room";
 import { ChatRoomsProps, Notification, Room } from "./types";
 
 type SelectedRoom = {
-  entity: "project" | "task";
+  entity: "project" | "request";
   title: string;
   uuid: string;
 };
 const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
   const [currentRoom, setCurrentRoom] = useState<SelectedRoom | null>(null);
   const [isClient, setIsClient] = useState(false);
-  const [tasks, setTasks] = useState<Room[]>([]);
+  const [requests, setRequests] = useState<Room[]>([]);
   const pathname = usePathname();
 
   const { setRightSidebarOpen } = useRightSidebar();
@@ -40,49 +40,48 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
 
   const { activeProject } = useProjectStore();
   const projectUUID = activeProject?.uuid;
-  const { data: tasksData, isPending: isTasksLoading } = useGetTasks({
+  const { data: requestsData, isPending: isRequestsLoading } = useGetRequests({
     project__uuid: projectUUID || "",
     limit: 50,
-    is_parent: true,
     offset: 0,
   });
 
-  const mergeTasksWithNotifications = (
-    tasks: Task[],
+  const mergeRequestsWithNotifications = (
+    requests: Request[],
     notifications: Notification[]
   ) => {
-    return tasks.map((task) => {
+    return requests.map((request) => {
       const notification = notifications?.find(
-        (notification) => notification.metadata.from_room_id === task.uuid
+        (notification) => notification.room_id === request.uuid
       );
       return {
-        ...task,
+        ...request,
         notificationCount: notification?.count || 0,
       };
     });
   };
 
   useEffect(() => {
-    if (tasksData?.result) {
-      const tasks = mergeTasksWithNotifications(
-        tasksData.result.results,
+    if (requestsData?.result) {
+      const requests = mergeRequestsWithNotifications(
+        requestsData.result.results,
         notifications
       );
-      setTasks(tasks);
+      setRequests(requests);
     }
-  }, [tasksData, notifications]);
+  }, [requestsData, notifications]);
 
   useEffect(() => {
-    if (pathname?.includes("tasks")) {
-      const currentTaskId = pathname.split("/")[2];
-      const currentTask = tasksData?.result?.results?.find(
-        (task: Task) => task.uuid === currentTaskId
+    if (pathname?.includes("requests")) {
+      const currentRequestId = pathname.split("/")[2];
+      const currentRequest = requestsData?.result?.results?.find(
+        (request) => request.uuid === currentRequestId
       );
-      if (currentTask) {
+      if (currentRequest) {
         setCurrentRoom({
-          uuid: currentTask.uuid,
-          title: currentTask.title,
-          entity: "task",
+          uuid: currentRequest.uuid,
+          title: currentRequest.title,
+          entity: "request",
         });
       } else {
         if (activeProject?.uuid) {
@@ -100,18 +99,18 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
         entity: "project",
       });
     }
-  }, [activeProject, pathname, tasksData]);
+  }, [activeProject, pathname, requestsData]);
 
   const onRoomClick = (
     uuid: string,
     title: string,
-    entity: "project" | "task",
+    entity: SelectedRoom["entity"],
     notificationCount: number
   ) => {
     setCurrentRoom({ uuid, title, entity });
     if (notificationCount > 0) {
       const notification = notifications?.find(
-        (notification) => notification.metadata.from_room_id === uuid
+        (notification) => notification.room_id === uuid
       );
       if (notification) onNotificationClick(notification, false);
     }
@@ -120,10 +119,10 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
   const entityURL =
     currentRoom?.entity === "project"
       ? `/projects/${currentRoom?.uuid}`
-      : `/tasks/${currentRoom?.uuid}`;
+      : `/requests/${currentRoom?.uuid}`;
 
   const generalProjectNotificationCount = notifications?.find(
-    (notification) => notification.metadata.from_room_id === projectUUID
+    (notification) => notification.room_id === projectUUID
   )?.count;
 
   if (!isClient) return <></>;
@@ -207,38 +206,38 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
                 className="p-2"
                 data-testid="tasks-rooms"
               >
-                Tasks Rooms ({tasks?.length})
+                Requests Rooms ({requests?.length})
               </Typography>
-              {isTasksLoading && (
+              {isRequestsLoading && (
                 <div className="flex justify-center items-center h-full">
                   <Loader variant="dots" />
                 </div>
               )}
               <SidebarGroup>
                 <SidebarGroupContent>
-                  {tasks?.map((task) => (
+                  {requests?.map((request) => (
                     <div
-                      key={task.uuid}
+                      key={request.uuid}
                       className="flex items-start gap-2 whitespace-nowrap border-b p-4 text-sm leading-tight last:border-b-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer"
                       onClick={() =>
                         onRoomClick(
-                          task.uuid,
-                          task.title,
-                          "task",
-                          task.notificationCount
+                          request.uuid,
+                          request.title,
+                          "request",
+                          request.notificationCount
                         )
                       }
                     >
                       <div className="flex w-full items-center gap-2">
                         <Typography variant="label_l_medium">
-                          {task.title}
+                          {request.title}
                         </Typography>
-                        <StatusBadge status={task.task_status} />
-                        <PriorityBadge priority={task.priority} />
+                        <StatusBadge status={request.status} />
+                        <PriorityBadge priority={request.priority} />
                       </div>
-                      {task.notificationCount > 0 && (
+                      {request.notificationCount > 0 && (
                         <Badge variant="outline">
-                          {task.notificationCount}
+                          {request.notificationCount}
                         </Badge>
                       )}
                     </div>

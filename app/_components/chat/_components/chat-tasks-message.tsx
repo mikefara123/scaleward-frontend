@@ -15,10 +15,19 @@ const ChatTaskMessage = ({ message, isSameUser }: Props) => {
   if (!tasks?.length) return <></>;
 
   const taskUrl = (task: ChatTaskProps) => {
-    if (entity === "project") {
-      return `/tasks/${task.uuid}`;
+    let url = "";
+    switch (entity) {
+      case "project":
+        url = `/requests/${task.uuid}`;
+        break;
+      case "request":
+        url = `/tasks/${task.uuid}`;
+        break;
+      default:
+        url = `#`;
+        break;
     }
-    return `#`;
+    return url;
   };
   return (
     <div

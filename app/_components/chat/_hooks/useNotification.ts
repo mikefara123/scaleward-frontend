@@ -111,6 +111,7 @@ export const useNotifications = (): HookResponse => {
         : 1
     );
 
+    console.log(sortedData);
     setAllNotifications(sortedData);
   };
 
@@ -161,7 +162,7 @@ export const useNotifications = (): HookResponse => {
         });
         const otherUsersNotifications = data?.messages?.filter(
           (notification: Notification) =>
-            notification?.metadata?.user_uuid !== userProfileData?.result?.uuid
+            notification?.user_info?.uuid !== userProfileData?.result?.uuid
         );
         handleSetNotifications(otherUsersNotifications);
         handleSetAllNotifications(otherUsersNotifications);
@@ -193,9 +194,9 @@ export const useNotifications = (): HookResponse => {
     };
     sendJsonMessage(notificationObject);
     if (redirect) {
-      if (notification.metadata.entity === "project") {
+      if (notification.entity === "project") {
         router.push(`/projects/${notification.room_id}`);
-      } else if (notification.metadata.entity === "task") {
+      } else if (notification.entity === "task") {
         router.push(`/tasks/${notification.room_id}`);
       }
     }
