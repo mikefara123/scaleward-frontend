@@ -53,7 +53,7 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
   ) => {
     return tasks.map((task) => {
       const notification = notifications?.find(
-        (notification) => notification.metadata.from_room_id === task.uuid
+        (notification) => notification.room_id === task.uuid
       );
       return {
         ...task,
@@ -111,7 +111,7 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
     setCurrentRoom({ uuid, title, entity });
     if (notificationCount > 0) {
       const notification = notifications?.find(
-        (notification) => notification.metadata.from_room_id === uuid
+        (notification) => notification.room_id === uuid
       );
       if (notification) onNotificationClick(notification, false);
     }
@@ -123,7 +123,7 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
       : `/tasks/${currentRoom?.uuid}`;
 
   const generalProjectNotificationCount = notifications?.find(
-    (notification) => notification.metadata.from_room_id === projectUUID
+    (notification) => notification.room_id === projectUUID
   )?.count;
 
   if (!isClient) return <></>;

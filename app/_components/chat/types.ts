@@ -87,14 +87,16 @@ export type Notification = {
   message: string;
   timestamp: string;
   count: number;
+  entity: string;
   room_id: string;
-  metadata: {
-    entity: "project" | "task";
-    entityTitle: string;
-    from_room_id: string;
-    user_uuid: string;
-  };
   status: "unRead" | "read";
+  user_info: {
+    avatar_url: string;
+    email: string;
+    full_name: string;
+    id: number;
+    uuid: string;
+  };
 };
 
 export type ChatRoomsProps = {
