@@ -1,13 +1,8 @@
 "use client";
 
+import { Assignees, PriorityBadge, StatusBadge, TypeBadge } from "@constants/task-and-request";
 import { Request } from "@requests/_types";
 import { ColumnDef } from "@tanstack/react-table";
-import {
-  Assignees,
-  PriorityBadge,
-  StatusBadge,
-  TypeBadge,
-} from "@tasks/_constants";
 import { Task } from "@tasks/_types";
 import { format } from "date-fns";
 import { DataTableColumnHeader } from "./data-table-column-header";

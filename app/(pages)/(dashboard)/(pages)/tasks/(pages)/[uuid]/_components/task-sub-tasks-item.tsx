@@ -1,8 +1,12 @@
 import { Avatar, AvatarFallback, Button } from "@components/ui";
+import {
+  PriorityBadge,
+  StatusBadge,
+  TypeBadge,
+} from "@constants/task-and-request";
 import { usePermissions } from "@lib/permissions/usePermissions";
 import { useGetProjectAssignedUsers } from "@projects/_hooks";
 import { AssignUserPopover, UpdateTaskDialog } from "@tasks/_components";
-import { PriorityBadge, StatusBadge, TypeBadge } from "@tasks/_constants";
 import { useUpdateTask } from "@tasks/_hooks";
 import { Task } from "@tasks/_types";
 import { EditIcon, UserPlus } from "lucide-react";

@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@components/ui";
-import { PriorityBadge } from "@tasks/_constants";
+import { PriorityBadge } from "@constants/task-and-request";
 import { Edit } from "lucide-react";
 import { KanbanBoardData } from "./kanban-board.type";
 import KanbannItemAssignees from "./kanban-item-assignees";

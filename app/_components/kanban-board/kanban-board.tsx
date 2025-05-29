@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { statuses } from "@/app/_constants/task-and-request";
 import { UniqueIdentifier } from "@dnd-kit/core";
 import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import DroppableContainer from "./droppable-container";
-import SortableItem from "./sortable-item";
-import KanbanDragOverlay from "./kanban-drag-overlay";
-import CustomDndContext from "./custom-dnd-context";
-import { KanbanBoardProps, KanbanBoardData } from "./kanban-board.type";
-import { statuses } from "@/app/_constants/task-and-request";
 import { Status } from "@types";
+import { useEffect, useRef, useState } from "react";
+import CustomDndContext from "./custom-dnd-context";
+import DroppableContainer from "./droppable-container";
+import { KanbanBoardData, KanbanBoardProps } from "./kanban-board.type";
+import KanbanDragOverlay from "./kanban-drag-overlay";
+import SortableItem from "./sortable-item";
 
 const defaultOrder: Status[] = [
   "inReview",
@@ -42,6 +42,7 @@ function KanbanBoard<TEditComponentProps>({
     Record<KanbanBoardData["status"], KanbanBoardData[]>
   >(generateKanbanBoardData(data, order));
   const containers = Object.keys(items) as KanbanBoardData["status"][];
+  console.log(items, containers);
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
   const [clonedItems, setClonedItems] = useState<Record<
     KanbanBoardData["status"],
@@ -69,7 +70,7 @@ function KanbanBoard<TEditComponentProps>({
       onStatusChange={onStatusChange}
     >
       <>
-        <div className="relative flex-1 flex gap-4 overflow-x-auto px-4 pb-6">
+        <div className="relative flex-1 flex gap-4 overflow-x-auto">
           <SortableContext items={[...containers]}>
             {containers.map((containerId) => (
               <DroppableContainer

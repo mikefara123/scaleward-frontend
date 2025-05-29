@@ -1,9 +1,13 @@
 "use client";
 
 import { Skeleton } from "@components/ui";
+import {
+  PriorityBadge,
+  StatusBadge,
+  TypeBadge,
+} from "@constants/task-and-request";
 import { usePermissions } from "@lib/permissions";
 import { UpdateTaskDialog } from "@tasks/_components";
-import { PriorityBadge, StatusBadge, TypeBadge } from "@tasks/_constants";
 import { useGetTask } from "../_hooks";
 
 export function TaskDetailHeader({ taskUuid }: { taskUuid: string }) {

@@ -1,9 +1,13 @@
 "use client";
 
 import { Skeleton } from "@components/ui";
+import {
+  PriorityBadge,
+  StatusBadge,
+  TypeBadge,
+} from "@constants/task-and-request";
 import { UpdateRequestDialog } from "@requests/_components";
 import { useProjectStore } from "@store/useProjectStore";
-import { PriorityBadge, StatusBadge, TypeBadge } from "@tasks/_constants";
 import { useGetRequest } from "../_hooks";
 
 export function RequestDetailHeader({ requestUuid }: { requestUuid: string }) {

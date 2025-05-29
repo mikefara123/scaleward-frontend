@@ -8,12 +8,12 @@ import {
   SidebarHeader,
   Typography,
 } from "@components/ui";
+import { PriorityBadge, StatusBadge } from "@constants/task-and-request";
 import { useRightSidebar } from "@hooks/use-right-sidebar";
 import { shortenText } from "@lib/helpers";
 import { useGetRequests } from "@requests/_hooks";
 import { Request } from "@requests/_types";
 import { useProjectStore } from "@store/useProjectStore";
-import { PriorityBadge, StatusBadge } from "@tasks/_constants/constants";
 import { ArrowLeft, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
