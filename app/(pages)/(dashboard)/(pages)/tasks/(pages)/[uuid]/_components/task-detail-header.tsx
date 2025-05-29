@@ -1,11 +1,9 @@
 "use client";
 
-import { PriorityBadge } from "@components/priority-badge";
-import { StatusBadge } from "@components/status-badge";
-import { TypeBadge } from "@components/type-badge";
 import { Skeleton } from "@components/ui";
 import { usePermissions } from "@lib/permissions";
 import { UpdateTaskDialog } from "@tasks/_components";
+import { PriorityBadge, StatusBadge, TypeBadge } from "@tasks/_constants";
 import { useGetTask } from "../_hooks";
 
 export function TaskDetailHeader({ taskUuid }: { taskUuid: string }) {
@@ -25,7 +23,7 @@ export function TaskDetailHeader({ taskUuid }: { taskUuid: string }) {
           <h1 className="text-2xl font-bold truncate capitalize">
             {task.title}
           </h1>
-          <div className="flex items-center gap-2 self-start flex-wrap">
+          <div className="flex items-center gap-2">
             {task.task_status && <StatusBadge status={task.task_status} />}
             {task.priority && <PriorityBadge priority={task.priority} />}
             {task.task_type && <TypeBadge type={task.task_type} />}

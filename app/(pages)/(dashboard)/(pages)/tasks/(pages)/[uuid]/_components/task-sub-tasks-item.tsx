@@ -1,10 +1,8 @@
-import { PriorityBadge } from "@components/priority-badge";
-import { StatusBadge } from "@components/status-badge";
-import { TypeBadge } from "@components/type-badge";
 import { Avatar, AvatarFallback, Button } from "@components/ui";
 import { usePermissions } from "@lib/permissions/usePermissions";
 import { useGetProjectAssignedUsers } from "@projects/_hooks";
 import { AssignUserPopover, UpdateTaskDialog } from "@tasks/_components";
+import { PriorityBadge, StatusBadge, TypeBadge } from "@tasks/_constants";
 import { useUpdateTask } from "@tasks/_hooks";
 import { Task } from "@tasks/_types";
 import { EditIcon, UserPlus } from "lucide-react";
@@ -33,7 +31,7 @@ export function SubTaskItem({ subTask }: { subTask: Task["sub_tasks"][0] }) {
               {subTask.title}
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex items-center gap-2">
               {subTask.task_status && (
                 <StatusBadge status={subTask.task_status} />
               )}

@@ -1,82 +1,16 @@
 "use client";
 
-import { Avatar, AvatarFallback } from "@components/ui";
 import { Request } from "@requests/_types";
 import { ColumnDef } from "@tanstack/react-table";
+import {
+  Assignees,
+  PriorityBadge,
+  StatusBadge,
+  TypeBadge,
+} from "@tasks/_constants";
 import { Task } from "@tasks/_types";
-import { User } from "@types";
 import { format } from "date-fns";
 import { DataTableColumnHeader } from "./data-table-column-header";
-
-// Priority badge component
-const PriorityBadge = ({ priority }: { priority: Task["priority"] }) => {
-  const baseClasses = "px-2 py-1 rounded-full text-xs font-medium";
-  const priorityClasses = {
-    low: `${baseClasses} bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100`,
-    medium: `${baseClasses} bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100`,
-    high: `${baseClasses} bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100`,
-    critical: `${baseClasses} bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100`,
-  };
-
-  return (
-    <span className={priorityClasses[priority] || baseClasses}>{priority}</span>
-  );
-};
-
-// Type badge component
-const TypeBadge = ({ type }: { type: Task["task_type"] }) => {
-  const baseClasses = "px-2 py-1 rounded-full text-xs font-medium";
-  const typeClasses = {
-    feature: `${baseClasses} bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-100`,
-    issue: `${baseClasses} bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100`,
-    optimization: `${baseClasses} bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100`,
-    setup: `${baseClasses} bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100`,
-    bug: `${baseClasses} bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100`,
-    other: `${baseClasses} bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100`,
-  };
-
-  return <span className={typeClasses[type] || baseClasses}>{type}</span>;
-};
-
-// Status badge component
-const StatusBadge = ({ status }: { status: Task["task_status"] }) => {
-  const baseClasses = "px-2 py-1 rounded-full text-xs font-medium";
-  const statusClasses = {
-    toDo: `${baseClasses} bg-gray-100 text-gray-800 dark:bg-secondary dark:text-gray-900`,
-    inProgress: `${baseClasses} bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100`,
-    completed: `${baseClasses} bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100`,
-    inReview: `${baseClasses} bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100`,
-    clientPending: `${baseClasses} bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-100`,
-    pending: `${baseClasses} bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100`,
-    cancelled: `${baseClasses} bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100`,
-  };
-
-  return <span className={statusClasses[status] || baseClasses}>{status}</span>;
-};
-
-// Assignees component
-const Assignees = ({ assignees }: { assignees: User[] }) => {
-  return (
-    <div className="flex -space-x-2">
-      {assignees.slice(0, 3).map((assignee, index) => (
-        <Avatar key={index} className="border-2 border-white">
-          {/* Use optional chaining for profile_image since it's not in the User type */}
-          {assignee.first_name && (
-            <AvatarFallback>
-              {assignee.first_name[0]}
-              {assignee.last_name?.[0]}
-            </AvatarFallback>
-          )}
-        </Avatar>
-      ))}
-      {assignees.length > 3 && (
-        <Avatar className="border-2 border-white bg-gray-100">
-          <AvatarFallback>+{assignees.length - 3}</AvatarFallback>
-        </Avatar>
-      )}
-    </div>
-  );
-};
 
 // Format date
 const formatDate = (dateString: string) => {

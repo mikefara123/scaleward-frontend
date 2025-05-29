@@ -1,11 +1,9 @@
 "use client";
 
 import { Skeleton } from "@components/ui";
-import { useProjectStore } from "@store/useProjectStore";
 import { UpdateRequestDialog } from "@requests/_components";
-import { StatusBadge } from "@components/status-badge";
-import { PriorityBadge } from "@components/priority-badge";
-import { TypeBadge } from "@components/type-badge";
+import { useProjectStore } from "@store/useProjectStore";
+import { PriorityBadge, StatusBadge, TypeBadge } from "@tasks/_constants";
 import { useGetRequest } from "../_hooks";
 
 export function RequestDetailHeader({ requestUuid }: { requestUuid: string }) {
@@ -33,7 +31,7 @@ export function RequestDetailHeader({ requestUuid }: { requestUuid: string }) {
           <h1 className="text-2xl font-bold truncate capitalize">
             {request?.title}
           </h1>
-          <div className="flex items-center gap-2 self-start flex-wrap">
+          <div className="flex items-center gap-2">
             {request?.status && <StatusBadge status={request.status} />}
             {request?.priority && <PriorityBadge priority={request.priority} />}
             {request?.request_type && <TypeBadge type={request.request_type} />}
