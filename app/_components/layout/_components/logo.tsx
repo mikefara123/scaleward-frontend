@@ -14,8 +14,7 @@ const Logo = (props: SVGProps<SVGSVGElement>) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width={140}
-      height={60}
+      height={50}
       viewBox="0 0 800 400"
       fill={
         isMounted ? (resolvedTheme === "dark" ? "white" : "#1f1e43") : "#1f1e43"
