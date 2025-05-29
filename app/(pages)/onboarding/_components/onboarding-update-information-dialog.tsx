@@ -63,6 +63,7 @@ const OnboardingUpdateInformation = () => {
     {
       name: "phone_number",
       label: "Phone Number",
+      placeholder: "+11234567890",
     },
   ];
   return (
@@ -85,7 +86,9 @@ const OnboardingUpdateInformation = () => {
                   <FormLabel>{item.label}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder={`Enter your ${item.label}`}
+                      placeholder={
+                        item?.placeholder || `Enter your ${item.label}`
+                      }
                       {...field}
                     />
                   </FormControl>
