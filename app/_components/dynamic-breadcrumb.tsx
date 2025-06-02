@@ -16,14 +16,13 @@ import { Fragment } from "react";
 export function DynamicBreadcrumb() {
   const pathname = usePathname();
   const breadcrumbs = getBreadcrumbs(pathname);
-
   // Don't render breadcrumbs if there's only one item (just the current page)
   if (breadcrumbs.length <= 1) {
     return null;
   }
 
   return (
-    <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+    <header className="hidden h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 @md:flex">
       <div className="flex items-center gap-2 px-4">
         <Breadcrumb>
           <BreadcrumbList>

@@ -42,7 +42,6 @@ function KanbanBoard<TEditComponentProps>({
     Record<KanbanBoardData["status"], KanbanBoardData[]>
   >(generateKanbanBoardData(data, order));
   const containers = Object.keys(items) as KanbanBoardData["status"][];
-  console.log(items, containers);
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
   const [clonedItems, setClonedItems] = useState<Record<
     KanbanBoardData["status"],

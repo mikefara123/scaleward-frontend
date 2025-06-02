@@ -29,9 +29,9 @@ export function RequestDetailHeader({ requestUuid }: { requestUuid: string }) {
   }
 
   return (
-    <div className="flex justify-between gap-2">
+    <div className="flex justify-between gap-2 flex-col @sm:justify-start @sm:flex-row">
       <div className="flex flex-col gap-2">
-        <div className="flex flex-col gap-4 sm:flex-row">
+        <div className="flex flex-col gap-4 @sm:flex-row">
           <h1 className="text-2xl font-bold truncate capitalize">
             {request?.title}
           </h1>
