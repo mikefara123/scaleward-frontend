@@ -12,11 +12,11 @@ import {
   CardTitle,
   Skeleton,
 } from "@components/ui";
-import { Edit, MapPin, Mail, User, Briefcase, FileText } from "lucide-react";
 import { useIsMobile } from "@hooks/use-mobile";
-import { ProfileEditDialog } from "./profile-edit-dialog";
-import { useGetProfile } from "../_hooks";
+import { Edit, FileText, Mail, MapPin } from "lucide-react";
 import { profileUserTypes } from "../_constants";
+import { useGetProfile } from "../_hooks";
+import { ProfileEditDialog } from "./profile-edit-dialog";
 
 export function ProfileDetail() {
   const { data: profileData, isLoading } = useGetProfile();
@@ -99,17 +99,6 @@ export function ProfileDetail() {
 
               <h2 className="text-xl font-semibold capitalize">{fullName}</h2>
               <p className="text-muted-foreground">{profile.email}</p>
-
-              <div className="flex flex-wrap gap-2 mt-3">
-                {userTypes.map((type, i) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary text-secondary-foreground"
-                  >
-                    {type}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
 
@@ -119,26 +108,10 @@ export function ProfileDetail() {
               <div className="space-y-6">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-muted-foreground">
-                    <User className="h-4 w-4" />
-                    <h3 className="font-medium">Username</h3>
-                  </div>
-                  <p className="pl-6">{username}</p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-muted-foreground">
                     <Mail className="h-4 w-4" />
                     <h3 className="font-medium">Email</h3>
                   </div>
                   <p className="pl-6">{profile.email}</p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Briefcase className="h-4 w-4" />
-                    <h3 className="font-medium">Tech Stack</h3>
-                  </div>
-                  <p className="pl-6">{techStack}</p>
                 </div>
               </div>
 

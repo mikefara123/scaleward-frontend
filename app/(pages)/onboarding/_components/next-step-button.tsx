@@ -40,7 +40,7 @@ export function NextStepButton({
       transition={{ duration: 0.3 }}
       className="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 z-10"
     >
-      <Button asChild className="gap-2 shadow-md">
+      <Button asChild className="gap-2 shadow-md" variant="secondary">
         <Link href={nextStepLink}>
           <span>Continue to</span>
           <motion.span animate={textAnimation} className="font-medium">

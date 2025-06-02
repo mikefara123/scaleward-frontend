@@ -148,7 +148,7 @@ export default function Home() {
   }
 
   return (
-    <div className="container flex flex-col gap-6 mx-auto py-6 flex-1">
+    <div className="container flex flex-col gap-6 mx-auto pt-6 h-full flex-1">
       <RequestStatistics />
       <Tabs
         defaultValue="table"

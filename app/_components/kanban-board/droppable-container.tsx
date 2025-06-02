@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@components/ui";
+import { statusIcons } from "@constants/task-and-request";
 import { useSortable } from "@dnd-kit/sortable";
 import { KanbanBoardData } from "./kanban-board.type";
 
@@ -26,10 +27,13 @@ function DroppableContainer({
   return (
     <Card
       ref={setNodeRef}
-      className="min-w-75 pb-0 overflow-hidden shadow-none rounded-none bg-transparent border-none m-0"
+      className="min-w-75 p-2 overflow-hidden shadow-none rounded-md border-none m-0"
     >
-      <CardHeader className="p-0">
-        <CardTitle>{label}</CardTitle>
+      <CardHeader className="p-0 pl-1">
+        <CardTitle className="flex items-center gap-2 mt-2">
+          {statusIcons[id]}
+          {label}
+        </CardTitle>
       </CardHeader>
 
       <CardContent className="flex-1 px-0">

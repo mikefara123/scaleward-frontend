@@ -58,6 +58,9 @@
       // Onboarding Pages
       "@onboarding/*": ["./app/(pages)/onboarding/*"],
 
+      // Layout
+      "@layout": ["./app/_layouts"],
+
       // Landing Pages
       "@landing/*": ["./app/(pages)/(landing)/*"],
       "@packages/*": ["./app/(pages)/(landing)/(pages)/packages/*"]

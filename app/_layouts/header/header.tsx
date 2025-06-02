@@ -7,6 +7,7 @@ import Logo from "@components/layout/_components/logo";
 import { Button, useSidebar } from "@components/ui";
 import { NavUser } from "@layouts/sidebar/nav-user";
 import { ProjectSwitch } from "@layouts/sidebar/project-switch";
+import Link from "next/link";
 type Props = {
   hideProjectSwitch?: boolean;
   hideChatSidebarTrigger?: boolean;
@@ -39,7 +40,11 @@ export function Header({
           )}
           {!hideProjectSwitch && <ProjectSwitch />}
         </div>
-        {!hideLogo && <Logo className="absolute left-1/2 -translate-x-1/2" />}
+        {!hideLogo && (
+          <Link href="/" className="absolute left-1/2 -translate-x-1/2">
+            <Logo />
+          </Link>
+        )}
         <div className="flex items-center gap-2">
           {!hideNavUser && <NavUser />}
           {!hideChatSidebarTrigger && <ChatSidebarTrigger />}

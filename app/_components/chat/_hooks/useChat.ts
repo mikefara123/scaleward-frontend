@@ -62,6 +62,17 @@ export const useChat = ({
     shouldReconnect: (closeEvent) => true, // Auto-reconnect on disconnection
   });
 
+  useEffect(() => {
+    // reset all states when roomId changes
+    setMessages([]);
+    setMediaMessages([]);
+    setInputMessage("");
+    setReplyTo(null);
+    setFile(null);
+    setLoading(false);
+    setIsReadingHistory(false);
+  }, [roomId]);
+
   const handleSetMessages = (data: Message[], isHistoryMessage = false) => {
     setMessages((prevMessages) => {
       data.forEach((message: Message) => {

@@ -1,59 +1,31 @@
 "use client";
 
-import { Bot, Settings2, SquareTerminal } from "lucide-react";
+import { Bot } from "lucide-react";
 import * as React from "react";
 
-import { NavMain } from "@layouts/sidebar/nav-main";
-import { NavRecentlyUpdated } from "@layouts/sidebar/nav-recently-updates";
 import { Sidebar, SidebarContent, SidebarRail } from "@components/ui/sidebar";
+import { NavMain } from "@layouts/sidebar/nav-main";
 
 // This is sample data.
 const data = {
   navMain: [
+    // {
+    //   title: "Project",
+    //   url: "#",
+    //   icon: SquareTerminal,
+    //   isActive: true,
+    //   items: [
+    //     {
+    //       title: "Tasks",
+    //       url: "#",
+    //     },
+    //   ],
+    // },
     {
-      title: "Project",
-      url: "#",
-      icon: SquareTerminal,
-      isActive: true,
-      items: [
-        {
-          title: "Tasks",
-          url: "#",
-        },
-        {
-          title: "Board",
-          url: "#",
-        },
-        {
-          title: "Backlog",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Ask AI",
+      title: "Ask AI (Coming Soon)",
+      disabled: true,
       url: "#",
       icon: Bot,
-    },
-
-    {
-      title: "Settings",
-      url: "#",
-      icon: Settings2,
-      items: [
-        {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-      ],
     },
   ],
 };
@@ -69,8 +41,8 @@ export function SidebarLeft({
       {...props}
     >
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavRecentlyUpdated />
+        <NavMain items={data.navMain} title="" />
+        {/* <NavRecentlyUpdated /> */}
       </SidebarContent>
       <SidebarRail />
     </Sidebar>

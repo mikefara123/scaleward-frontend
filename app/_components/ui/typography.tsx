@@ -31,20 +31,19 @@ const variantMapping = {
   label_s_medium_upper: "h6",
 };
 
-const typographyVariants = cva(`m-0 font-inter`, {
+const typographyVariants = cva(`m-0 font-sans`, {
   variants: {
     variant: {
       title_neutral:
-        "text-5xl lg:text-[5rem] leading[58px] lg:leading-none font-medium font-abcNormal",
+        "text-5xl lg:text-[5rem] leading[58px] lg:leading-none font-medium",
       title_normal:
-        "text-5xl lg:text-[5rem] leading[58px] lg:leading-none font-normal font-abcNormal",
+        "text-5xl lg:text-[5rem] leading[58px] lg:leading-none font-normal",
       title_01:
-        "text-[2rem] lg:text-[2.875rem] font-medium leading-[1.625] lg:leading-[52px] font-abcNormal",
-      title_02:
-        "text-[28px] lg:text-3xl font-medium leading-[34px] font-abcNormal",
-      title_03: "text-2xl font-medium leading-[28px] font-abcNormal",
-      title_04: "text-xl font-light leading-[1.2] font-abcNormal",
-      title_05: "text-lg font-light leading-[22px] font-abcNormal",
+        "text-[2rem] lg:text-[2.875rem] font-medium leading-[1.625] lg:leading-[52px]",
+      title_02: "text-[28px] lg:text-3xl font-medium leading-[34px]",
+      title_03: "text-2xl font-medium leading-[28px]",
+      title_04: "text-xl font-light leading-[1.2]",
+      title_05: "text-lg font-light leading-[22px]",
 
       body_s_regular: "text-sm font-normal leading-[18px]",
       body_s_bold: "text-sm font-semibold leading-[18px]",

@@ -27,9 +27,9 @@ export default function DashboardLayout({
           <Header />
           <div className="flex flex-1">
             <SidebarLeft />
-            <SidebarInset>
+            <SidebarInset className="@container">
               <DynamicBreadcrumb />
-              <div className="flex flex-1 flex-col gap-4 p-4 pt-0 overflow-auto">
+              <div className="flex flex-col gap-4 p-4 pt-0 overflow-auto h-full w-full">
                 {children}
               </div>
             </SidebarInset>

@@ -22,10 +22,12 @@ type NavMainItem = {
   url: string;
   icon?: LucideIcon;
   isActive?: boolean;
+  disabled?: boolean;
   items?: {
     title: string;
     url: string;
     icon?: LucideIcon;
+    disabled?: boolean;
     isActive?: boolean;
     items?: {
       title: string;
@@ -45,7 +47,7 @@ export function NavMain({
   const noSubItems = items?.filter((item) => !item?.items?.length);
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>{title}</SidebarGroupLabel>
+      {title && <SidebarGroupLabel>{title}</SidebarGroupLabel>}
       <SidebarMenu>
         {hasSubItems.map((item) => (
           <Collapsible
@@ -56,7 +58,10 @@ export function NavMain({
           >
             <SidebarMenuItem>
               <CollapsibleTrigger asChild>
-                <SidebarMenuButton tooltip={item.title}>
+                <SidebarMenuButton
+                  tooltip={item.title}
+                  disabled={item.disabled}
+                >
                   {item.icon && <item.icon />}
                   <span>{item.title}</span>
                   <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
@@ -87,6 +92,7 @@ export function NavMain({
               <SidebarMenuButton
                 tooltip={item.title}
                 className="cursor-pointer"
+                disabled={item.disabled}
               >
                 {item.icon && <item.icon />}
                 <span>{item.title}</span>

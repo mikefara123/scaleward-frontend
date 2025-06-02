@@ -6,10 +6,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@components/ui";
+import { PriorityBadge } from "@constants/task-and-request";
 import { Edit } from "lucide-react";
-import KanbannItemAssignees from "./kanban-item-assignees";
 import { KanbanBoardData } from "./kanban-board.type";
-import { PriorityBadge } from "@components/priority-badge";
+import KanbannItemAssignees from "./kanban-item-assignees";
+
 function KanbanItem<TEditComponentProps>({
   data,
   isDragging,

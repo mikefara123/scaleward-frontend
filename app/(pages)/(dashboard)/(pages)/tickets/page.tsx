@@ -1,5 +1,6 @@
 "use client";
-import { TicketsList, TicketDetail } from "@tickets/_components";
+import { PagesLayout } from "@layout";
+import { TicketDetail, TicketsList } from "@tickets/_components";
 import { useState } from "react";
 
 export default function TicketsPage() {
@@ -10,7 +11,7 @@ export default function TicketsPage() {
   };
 
   return (
-    <div className="flex-1 flex flex-col w-full mx-auto py-6 space-y-8">
+    <PagesLayout className="gap-4">
       <div className="flex-1 grid grid-cols-12 gap-4">
         <div className="col-span-12 lg:col-span-5 xl:col-span-4 max-h-[590px]">
           <TicketsList
@@ -24,6 +25,6 @@ export default function TicketsPage() {
           </div>
         )}
       </div>
-    </div>
+    </PagesLayout>
   );
 }

@@ -48,11 +48,13 @@ const links = [
   {
     label: "Notifications",
     icon: Bell,
+    disabled: true,
     href: routes.notifications,
   },
   {
     label: "Pricing",
     icon: DollarSign,
+    disabled: true,
     href: routes.pricing,
   },
   {
@@ -97,7 +99,7 @@ export function NavUser() {
                   {user?.avatar && (
                     <AvatarImage src={user?.avatar} alt={user?.first_name} />
                   )}
-                  <AvatarFallback className="rounded-lg">
+                  <AvatarFallback className="rounded-lg bg-transparent">
                     {avatarFallback}
                   </AvatarFallback>
                 </Avatar>
@@ -116,7 +118,7 @@ export function NavUser() {
                   {user?.avatar && (
                     <AvatarImage src={user?.avatar} alt={user?.first_name} />
                   )}
-                  <AvatarFallback className="rounded-lg">
+                  <AvatarFallback className="rounded-md bg-transparent">
                     {avatarFallback}
                   </AvatarFallback>
                 </Avatar>
@@ -132,7 +134,10 @@ export function NavUser() {
             <DropdownMenuGroup>
               {links.map((link) => (
                 <NextLink href={link.href} key={link.label}>
-                  <DropdownMenuItem className="cursor-pointer">
+                  <DropdownMenuItem
+                    className="cursor-pointer"
+                    disabled={link.disabled}
+                  >
                     <link.icon className="hover:text-accent" />
                     {link.label}
                   </DropdownMenuItem>
