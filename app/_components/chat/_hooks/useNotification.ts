@@ -111,7 +111,6 @@ export const useNotifications = (): HookResponse => {
         : 1
     );
 
-    console.log(sortedData);
     setAllNotifications(sortedData);
   };
 
