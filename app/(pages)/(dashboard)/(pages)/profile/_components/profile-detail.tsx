@@ -13,11 +13,30 @@ import {
   Skeleton,
 } from "@components/ui";
 import { useIsMobile } from "@hooks/use-mobile";
-import { Edit, FileText, Mail, MapPin } from "lucide-react";
-import { profileUserTypes } from "../_constants";
+import { Edit, FileText, Mail, MapPin, Phone } from "lucide-react";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { useGetProfile } from "../_hooks";
 import { ProfileEditDialog } from "./profile-edit-dialog";
 
+const FieldItem = ({
+  label,
+  value,
+  icon,
+}: {
+  label: string;
+  value: string;
+  icon: React.ReactNode;
+}) => {
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center gap-2 text-muted-foreground">
+        {icon}
+        <h3 className="font-medium">{label}</h3>
+      </div>
+      <p className="pl-6 text-sm">{value}</p>
+    </div>
+  );
+};
 export function ProfileDetail() {
   const { data: profileData, isLoading } = useGetProfile();
   const profile = profileData?.result;
@@ -42,15 +61,7 @@ export function ProfileDetail() {
         }${profile.state} ${profile.postal_code}`
       : "Not specified";
 
-  const username = profile.username.trim() || "Not specified";
   const bio = profile.bio.trim() || "Not specified";
-  const techStack = profile.user_stack.trim() || "Not specified";
-  const userTypes = profile.is_superuser
-    ? ["Administrator"]
-    : profile.user_type?.map((type) => profileUserTypes[type]) || [
-        "Not specified",
-      ];
-
   const initials = `${profile.first_name.charAt(0)}${profile.last_name.charAt(
     0
   )}`.toUpperCase();
@@ -67,12 +78,10 @@ export function ProfileDetail() {
           </CardDescription>
         </div>
         <ProfileEditDialog
-          profile={profile}
-          isLoading={isLoading}
           trigger={
             isMobile && (
-              <Button variant="ghost" size="sm" className="gap-2">
-                <Edit className="fill-muted-foreground stroke-white" />
+              <Button variant="ghost" size="sm">
+                <Edit />
               </Button>
             )
           }
@@ -106,31 +115,29 @@ export function ProfileDetail() {
           <div className="md:w-2/3 mt-6 md:mt-0">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-6">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Mail className="h-4 w-4" />
-                    <h3 className="font-medium">Email</h3>
-                  </div>
-                  <p className="pl-6">{profile.email}</p>
-                </div>
+                <FieldItem
+                  label="Email"
+                  value={profile.email}
+                  icon={<Mail className="h-4 w-4" />}
+                />
+                <FieldItem
+                  label="Phone"
+                  value={formatPhoneNumberIntl(profile.phone_number)}
+                  icon={<Phone className="h-4 w-4" />}
+                />
               </div>
 
               <div className="space-y-6">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <MapPin className="h-4 w-4" />
-                    <h3 className="font-medium">Address</h3>
-                  </div>
-                  <p className="pl-6 whitespace-pre-line">{fullAddress}</p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <FileText className="h-4 w-4" />
-                    <h3 className="font-medium">Bio</h3>
-                  </div>
-                  <p className="pl-6 text-sm">{bio}</p>
-                </div>
+                <FieldItem
+                  label="Address"
+                  value={fullAddress}
+                  icon={<MapPin className="h-4 w-4" />}
+                />
+                <FieldItem
+                  label="Bio"
+                  value={bio}
+                  icon={<FileText className="h-4 w-4" />}
+                />
               </div>
             </div>
           </div>
