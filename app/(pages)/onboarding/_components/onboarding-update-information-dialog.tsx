@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneInput } from "@components/phone-number-input";
 import {
   Button,
   Dialog,
@@ -16,11 +17,11 @@ import {
   Input,
 } from "@components/ui";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { phoneNumberSchema } from "@lib/validation";
 import { useUpdateProfile } from "@profile/_hooks";
 import queryKeys from "@services/query-keys";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
+import { isValidPhoneNumber } from "react-phone-number-input";
 import { toast } from "sonner";
 import { z } from "zod";
 import { useGetOnboardingStatus } from "../_hooks";
@@ -28,7 +29,9 @@ import { useGetOnboardingStatus } from "../_hooks";
 const schema = z.object({
   first_name: z.string().min(1, { message: "First name is required" }),
   last_name: z.string().min(1, { message: "Last name is required" }),
-  phone_number: phoneNumberSchema,
+  phone_number: z
+    .string()
+    .refine(isValidPhoneNumber, { message: "Invalid phone number" }),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -63,7 +66,6 @@ const OnboardingUpdateInformation = () => {
     {
       name: "phone_number",
       label: "Phone Number",
-      placeholder: "+11234567890",
     },
   ];
   return (
@@ -85,12 +87,17 @@ const OnboardingUpdateInformation = () => {
                 <FormItem className="flex-1">
                   <FormLabel>{item.label}</FormLabel>
                   <FormControl>
-                    <Input
-                      placeholder={
-                        item?.placeholder || `Enter your ${item.label}`
-                      }
-                      {...field}
-                    />
+                    {item.name === "phone_number" ? (
+                      <PhoneInput
+                        placeholder={`Enter your ${item.label}`}
+                        {...field}
+                      />
+                    ) : (
+                      <Input
+                        placeholder={`Enter your ${item.label}`}
+                        {...field}
+                      />
+                    )}
                   </FormControl>
                   <FormMessage />
                 </FormItem>
