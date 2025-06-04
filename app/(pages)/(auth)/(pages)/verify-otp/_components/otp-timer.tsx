@@ -1,6 +1,6 @@
-import { useSendOtp } from "@login/_hooks";
 import { Button } from "@components/ui";
 import { CookieStore } from "@lib/cookie-store";
+import { useSendOtp } from "@login/_hooks";
 import { useEffect, useState } from "react";
 
 const OtpTimer = ({ email }: { email: string }) => {
@@ -57,6 +57,7 @@ const OtpTimer = ({ email }: { email: string }) => {
       variant="link"
       disabled={remainingTime > 0 || isPending}
       onClick={handleSendOtp}
+      type="button"
       className="p-0 h-auto cursor-pointer"
     >
       {remainingTime > 0

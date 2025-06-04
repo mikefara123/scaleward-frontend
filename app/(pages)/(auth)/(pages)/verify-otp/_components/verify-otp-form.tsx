@@ -4,7 +4,18 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import Logo from "@components/layout/_components/logo";
-import { Button, Input, Label } from "@components/ui";
+import {
+  Button,
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@components/ui";
 import { routes } from "@constants/routes";
 import { CookieStore } from "@lib/cookie-store";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -12,7 +23,7 @@ import { useVerifyOtp } from "../_hooks";
 import OtpTimer from "./otp-timer";
 
 const schema = z.object({
-  otp: z.string().min(1, { message: "OTP is required" }),
+  otp: z.string().length(6, { message: "OTP must be 6 characters" }),
 });
 
 type VerifyOtpFormData = z.infer<typeof schema>;
@@ -24,11 +35,7 @@ export function VerifyOtpForm() {
   const otp = searchParams.get("otp");
   const router = useRouter();
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<VerifyOtpFormData>({
+  const form = useForm<VerifyOtpFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       otp: otp || "",
@@ -65,8 +72,11 @@ export function VerifyOtpForm() {
 
   return (
     <div className="flex flex-col gap-6">
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="flex flex-col gap-6">
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex flex-col gap-6"
+        >
           <div className="flex flex-col items-center gap-3">
             <div className="flex flex-col items-center gap-2 font-medium">
               <div className="flex items-center justify-center">
@@ -77,28 +87,31 @@ export function VerifyOtpForm() {
             <h1 className="text-xl font-bold">Verify your OTP</h1>
           </div>
           <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 justify-between">
-                <Label
-                  htmlFor="email"
-                  className={errors.otp ? "text-destructive" : ""}
-                >
-                  OTP
-                </Label>
-                <OtpTimer email={email!} />
-              </div>
-              <Input
-                id="otp"
-                type="text"
-                placeholder="Enter OTP"
-                className={errors.otp ? "border-destructive" : ""}
-                disabled={isPending}
-                {...register("otp")}
-              />
-              {errors.otp && (
-                <p className="text-sm text-destructive">{errors.otp.message}</p>
+            <FormField
+              control={form.control}
+              name="otp"
+              render={({ field }) => (
+                <FormItem>
+                  <div className="flex items-center gap-2 justify-between">
+                    <FormLabel>OTP</FormLabel>
+                    <OtpTimer email={email!} />
+                  </div>
+                  <FormControl>
+                    <InputOTP maxLength={6} {...field}>
+                      <InputOTPGroup>
+                        <InputOTPSlot index={0} />
+                        <InputOTPSlot index={1} />
+                        <InputOTPSlot index={2} />
+                        <InputOTPSlot index={3} />
+                        <InputOTPSlot index={4} />
+                        <InputOTPSlot index={5} />
+                      </InputOTPGroup>
+                    </InputOTP>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
               )}
-            </div>
+            />
             <div className="flex gap-2 items-center">
               <Button
                 variant="outline"
@@ -113,8 +126,8 @@ export function VerifyOtpForm() {
               </Button>
             </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </Form>
     </div>
   );
 }

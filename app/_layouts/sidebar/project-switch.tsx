@@ -2,21 +2,21 @@
 
 import { ChevronsUpDown } from "lucide-react";
 
-import { cn } from "@lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
+  ScrollArea,
 } from "@components/ui";
+import { routes } from "@constants/routes";
+import { cn } from "@lib/utils";
 import { CreateProjectModal } from "@projects/_components";
 import { useGetProjects } from "@projects/_hooks";
 import { useProjectStore } from "@store/useProjectStore";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import { routes } from "@constants/routes";
 
 export function ProjectSwitch() {
   const { push } = useRouter();
@@ -59,23 +59,24 @@ export function ProjectSwitch() {
             Projects
           </DropdownMenuLabel>
         )}
-        {projects?.map((project) => (
-          <DropdownMenuItem
-            key={project.uuid}
-            onClick={() => {
-              setActiveProject(project);
-              if (pathname !== routes.dashboard) push(routes.dashboard);
-            }}
-            className={cn(
-              "gap-2 p-2 cursor-pointer",
-              activeProject?.uuid === project.uuid &&
-                "bg-primary text-accent-foreground"
-            )}
-          >
-            {project.name}
-          </DropdownMenuItem>
-        ))}
-        {projects && projects?.length > 0 && <DropdownMenuSeparator />}
+        <ScrollArea className="h-48">
+          {projects?.map((project) => (
+            <DropdownMenuItem
+              key={project.uuid}
+              onClick={() => {
+                setActiveProject(project);
+                if (pathname !== routes.dashboard) push(routes.dashboard);
+              }}
+              className={cn(
+                "gap-2 p-2 cursor-pointer",
+                activeProject?.uuid === project.uuid &&
+                  "bg-primary text-accent-foreground"
+              )}
+            >
+              {project.name}
+            </DropdownMenuItem>
+          ))}
+        </ScrollArea>
 
         <CreateProjectModal />
       </DropdownMenuContent>

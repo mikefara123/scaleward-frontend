@@ -10,6 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   Input,
   Label,
   Textarea,
@@ -89,6 +90,8 @@ export const CreateProjectModal = () => {
       }}
     >
       <DialogTrigger asChild>
+        <DropdownMenuSeparator />
+
         <DropdownMenuItem
           className="gap-2 p-2 cursor-pointer"
           onSelect={(e) => e.preventDefault()}
