@@ -27,6 +27,7 @@ import { isValidPhoneNumber } from "react-phone-number-input";
 import { toast } from "sonner";
 import { z } from "zod";
 import { useGetOnboardingStatus } from "../_hooks";
+import { PrivacyAndPolicyDialog } from "./privacy-and-policy-dialog";
 import { TermsAndConditionsDialog } from "./terms-and-conditions-dialog";
 
 const schema = z.object({
@@ -130,7 +131,8 @@ const OnboardingUpdateInformation = () => {
                 </FormControl>
                 <div className="space-y-1 leading-none">
                   <FormLabel className="text-sm">
-                    I accept the <TermsAndConditionsDialog />
+                    I accept the <TermsAndConditionsDialog /> and{" "}
+                    <PrivacyAndPolicyDialog />
                   </FormLabel>
                   <FormMessage />
                 </div>
