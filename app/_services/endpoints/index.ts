@@ -1,6 +1,7 @@
 import accounts from "./accounts";
 import billings from "./billings";
 import common from "./common";
+import core from "./core";
 import onboarding from "./onboarding";
 import packages from "./packages";
 import projects from "./projects";
@@ -24,6 +25,7 @@ const endpoints = {
   taskStatusHistory,
   onboarding,
   tickets,
+  core,
 };
 
 export default endpoints;

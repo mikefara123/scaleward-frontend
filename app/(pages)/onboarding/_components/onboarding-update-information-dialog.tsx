@@ -3,6 +3,7 @@
 import { PhoneInput } from "@components/phone-number-input";
 import {
   Button,
+  Checkbox,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -20,11 +21,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useUpdateProfile } from "@profile/_hooks";
 import queryKeys from "@services/query-keys";
 import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { isValidPhoneNumber } from "react-phone-number-input";
 import { toast } from "sonner";
 import { z } from "zod";
 import { useGetOnboardingStatus } from "../_hooks";
+import { TermsAndConditionsDialog } from "./terms-and-conditions-dialog";
 
 const schema = z.object({
   first_name: z.string().min(1, { message: "First name is required" }),
@@ -32,6 +35,9 @@ const schema = z.object({
   phone_number: z
     .string()
     .refine(isValidPhoneNumber, { message: "Invalid phone number" }),
+  accepted_terms_and_conditions: z.boolean().refine((val) => val === true, {
+    message: "You must accept the terms and privacy policy",
+  }),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -39,12 +45,14 @@ type FormData = z.infer<typeof schema>;
 const OnboardingUpdateInformation = () => {
   const { mutateAsync: updateProfile, isPending } = useUpdateProfile();
   const queryClient = useQueryClient();
+  const [isTermsDialogOpen, setIsTermsDialogOpen] = useState(false);
   const form = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       first_name: "",
       last_name: "",
       phone_number: "",
+      accepted_terms_and_conditions: false,
     },
   });
 
@@ -56,18 +64,19 @@ const OnboardingUpdateInformation = () => {
 
   const fields = [
     {
-      name: "first_name",
+      name: "first_name" as const,
       label: "First Name",
     },
     {
-      name: "last_name",
+      name: "last_name" as const,
       label: "Last Name",
     },
     {
-      name: "phone_number",
+      name: "phone_number" as const,
       label: "Phone Number",
     },
   ];
+
   return (
     <>
       <DialogHeader>
@@ -81,31 +90,59 @@ const OnboardingUpdateInformation = () => {
           {fields.map((item) => (
             <FormField
               control={form.control}
-              name={item.name as keyof FormData}
+              name={item.name}
               key={item.name}
-              render={({ field }) => (
-                <FormItem className="flex-1">
-                  <FormLabel>{item.label}</FormLabel>
-                  <FormControl>
-                    {item.name === "phone_number" ? (
-                      <PhoneInput
-                        placeholder={`Enter your ${item.label}`}
-                        {...field}
-                      />
-                    ) : (
-                      <Input
-                        placeholder={`Enter your ${item.label}`}
-                        {...field}
-                      />
-                    )}
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
+              render={({ field }) => {
+                const stringField = field as typeof field & { value: string };
+                return (
+                  <FormItem className="flex-1">
+                    <FormLabel>{item.label}</FormLabel>
+                    <FormControl>
+                      {item.name === "phone_number" ? (
+                        <PhoneInput
+                          placeholder={`Enter your ${item.label}`}
+                          {...stringField}
+                        />
+                      ) : (
+                        <Input
+                          placeholder={`Enter your ${item.label}`}
+                          {...stringField}
+                        />
+                      )}
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                );
+              }}
             />
           ))}
 
-          <Button type="submit" className="w-full" disabled={isPending}>
+          <FormField
+            control={form.control}
+            name="accepted_terms_and_conditions"
+            render={({ field }) => (
+              <FormItem className="flex flex-row items-center">
+                <FormControl>
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  />
+                </FormControl>
+                <div className="space-y-1 leading-none">
+                  <FormLabel className="text-sm">
+                    I accept the <TermsAndConditionsDialog />
+                  </FormLabel>
+                  <FormMessage />
+                </div>
+              </FormItem>
+            )}
+          />
+
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={isPending || !form.watch("accepted_terms_and_conditions")}
+          >
             {isPending ? "Updating..." : "Update Information"}
           </Button>
         </form>

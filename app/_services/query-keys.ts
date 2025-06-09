@@ -36,6 +36,10 @@ const queryKeys = {
     paymentInfo: "payment-info",
     currentPlan: "current-plan",
   },
+  legal: {
+    terms: "legal/terms",
+    privacy: "legal/privacy",
+  },
 };
 
 export default queryKeys;

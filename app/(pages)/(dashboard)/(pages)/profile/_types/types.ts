@@ -22,6 +22,7 @@ export type Profile = {
   user_type: UserType[];
   user_stack: string;
   email: string;
+  accepted_terms_and_conditions: boolean;
 };
 
 export type UpdateProfileData = Partial<
@@ -35,5 +36,6 @@ export type UpdateProfileData = Partial<
     | "state"
     | "postal_code"
     | "avatar"
+    | "accepted_terms_and_conditions"
   >
 >;
