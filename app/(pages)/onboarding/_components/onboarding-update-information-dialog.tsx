@@ -102,6 +102,7 @@ const OnboardingUpdateInformation = () => {
                       {item.name === "phone_number" ? (
                         <PhoneInput
                           placeholder={`Enter your ${item.label}`}
+                          defaultCountry="US"
                           {...stringField}
                         />
                       ) : (
