@@ -40,6 +40,9 @@ const queryKeys = {
     terms: "legal/terms",
     privacy: "legal/privacy",
   },
+  core: {
+    recaptchaKey: "recaptcha-key",
+  },
 };
 
 export default queryKeys;
