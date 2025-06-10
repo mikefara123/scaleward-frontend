@@ -38,6 +38,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
           countrySelectComponent={CountrySelect}
           inputComponent={InputComponent}
           smartCaret={false}
+          international={false}
           value={value || undefined}
           /**
            * Handles the onChange event.
@@ -87,19 +88,28 @@ const CountrySelect = ({
   const [searchValue, setSearchValue] = React.useState("");
   const [isOpen, setIsOpen] = React.useState(false);
 
+  const countryCallingCode = React.useMemo(() => {
+    try {
+      return RPNInput.getCountryCallingCode(selectedCountry);
+    } catch {
+      return "";
+    }
+  }, [selectedCountry]);
+
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen} modal>
       <PopoverTrigger asChild>
         <Button
           type="button"
           variant="outline"
-          className="flex gap-1 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10"
+          className="flex gap-2 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10"
           disabled={disabled}
         >
           <FlagComponent
             country={selectedCountry}
             countryName={selectedCountry}
           />
+          <span className="text-sm font-medium">+{countryCallingCode}</span>
           <ChevronsUpDown
             className={cn(
               "-mr-2 size-4 opacity-50",
