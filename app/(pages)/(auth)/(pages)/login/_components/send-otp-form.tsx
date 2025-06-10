@@ -1,8 +1,10 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { useGetCaptchaKey, useVerifyCaptchaKey } from "@components/captcha";
 import Logo from "@components/layout/_components/logo";
 import { Button, Input, Label } from "@components/ui";
 import { routes } from "@constants/routes";
@@ -22,6 +24,10 @@ const sendOtpSchema = z.object({
 type SendOtpFormData = z.infer<typeof sendOtpSchema>;
 
 export function SendOtpForm() {
+  const { executeRecaptcha } = useGoogleReCaptcha();
+  const { mutateAsync: verifyCaptchaKey } = useVerifyCaptchaKey();
+  const { data: captchaKeyData } = useGetCaptchaKey();
+
   const searchParams = useSearchParams();
   const error = searchParams.get("error");
   const errorMessage = searchParams.get("errorMessage");
@@ -66,21 +72,55 @@ export function SendOtpForm() {
 
   // Handle form submission
   const onSubmit = async (data: SendOtpFormData) => {
-    const response = await sendOtp(data);
-    if (response?.status === 200) {
-      // add otp to url if it exists
-      if (response.otp) {
-        router.push(
-          `${routes.auth.verifyOtp}?email=${data.email}&otp=${response.otp}`
-        );
-      } else {
-        router.push(`${routes.auth.verifyOtp}?email=${data.email}`);
+    try {
+      // Check if reCAPTCHA is configured
+      const isCaptchaConfigured =
+        captchaKeyData?.configured && captchaKeyData?.site_key;
+
+      if (isCaptchaConfigured) {
+        // Execute reCAPTCHA only if it's configured
+        if (!executeRecaptcha) {
+          toast.error("reCAPTCHA not ready. Please try again.");
+          return;
+        }
+
+        const captchaToken = await executeRecaptcha("send_otp");
+
+        if (!captchaToken) {
+          toast.error("Failed to verify reCAPTCHA. Please try again.");
+          return;
+        }
+
+        // Verify captcha token
+        await verifyCaptchaKey({
+          token: captchaToken,
+          action: "send_otp",
+        });
+
+        // If captcha verification succeeds (no error thrown), proceed
+        // The API call itself validates the captcha
       }
 
-      CookieStore.set(
-        "otp_duration_as_seconds",
-        response.otp_duration_as_seconds.toString()
-      );
+      // Proceed with OTP sending (with or without captcha based on configuration)
+      const response = await sendOtp(data);
+      if (response?.status === 200) {
+        // add otp to url if it exists
+        if (response.otp) {
+          router.push(
+            `${routes.auth.verifyOtp}?email=${data.email}&otp=${response.otp}`
+          );
+        } else {
+          router.push(`${routes.auth.verifyOtp}?email=${data.email}`);
+        }
+
+        CookieStore.set(
+          "otp_duration_as_seconds",
+          response.otp_duration_as_seconds.toString()
+        );
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      toast.error("An error occurred. Please try again.");
     }
   };
 
