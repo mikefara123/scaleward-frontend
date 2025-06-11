@@ -13,7 +13,6 @@ async function middlewareHandler(req: NextRequest) {
   const PUBLIC_PAGES = [
     routes.auth.login,
     routes.auth.googleCallback,
-    routes.auth.verifyOtp,
     routes.landing.packages,
     routes.landing.checkout,
   ];

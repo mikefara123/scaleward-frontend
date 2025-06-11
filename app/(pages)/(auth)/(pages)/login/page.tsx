@@ -1,5 +1,5 @@
-import { SendOtpForm } from "./_components";
+import { UnifiedLoginForm } from "./_components";
 
-export default function SendOtpPage() {
-  return <SendOtpForm />;
+export default function LoginPage() {
+  return <UnifiedLoginForm />;
 }

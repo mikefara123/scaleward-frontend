@@ -2,6 +2,7 @@
 
 import { routes } from "@constants/routes";
 import { CookieStore } from "@lib/cookie-store";
+import { usePermissions } from "@lib/permissions";
 import { useGetOnboardingStatus } from "@onboarding/_hooks/useGetOnboardingStatus";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -12,6 +13,7 @@ import { useOnboardingStore } from "./useOnboardingStore";
  */
 export function OnboardingStoreInitializer() {
   const router = useRouter();
+  const { isProjectManager } = usePermissions();
   const { data: onboardingStatus } = useGetOnboardingStatus();
   const initialized = useRef(false);
   const pathname = usePathname();
@@ -28,7 +30,10 @@ export function OnboardingStoreInitializer() {
       onboardingStatus.result;
 
     // If user is on onboarding route but onboarding is complete, redirect to dashboard
-    if (onboardingRoutes.includes(pathname) && is_onboarding_complete) {
+    if (
+      (onboardingRoutes.includes(pathname) && is_onboarding_complete) ||
+      isProjectManager
+    ) {
       router.push(routes.dashboard);
       return;
     }
@@ -58,7 +63,7 @@ export function OnboardingStoreInitializer() {
       //   return;
       // }
     }
-  }, [onboardingStatus, router, pathname, onboardingRoutes]);
+  }, [onboardingStatus, router, pathname, onboardingRoutes, isProjectManager]);
 
   if (typeof window !== "undefined" && !initialized.current) {
     initialized.current = true;
