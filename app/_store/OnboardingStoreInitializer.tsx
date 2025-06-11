@@ -31,8 +31,8 @@ export function OnboardingStoreInitializer() {
 
     // If user is on onboarding route but onboarding is complete, redirect to dashboard
     if (
-      (onboardingRoutes.includes(pathname) && is_onboarding_complete) ||
-      isProjectManager
+      onboardingRoutes.includes(pathname) &&
+      (isProjectManager || is_onboarding_complete)
     ) {
       router.push(routes.dashboard);
       return;
