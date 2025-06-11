@@ -2,8 +2,9 @@ import { Metadata } from "next";
 import { SourceCodeContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Source Code Setup | Onboarding | EZPZ",
-  description: "Configure your source code repository for EZPZ integration",
+  title: "Source Code Setup | Onboarding | Scaleward",
+  description:
+    "Configure your source code repository for Scaleward integration",
 };
 
 export default function OnboardingPage() {

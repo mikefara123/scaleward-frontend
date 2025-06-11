@@ -6,6 +6,21 @@ import { Header } from "@layouts/header";
 import { SidebarLeft, SidebarRight } from "@layouts/sidebar";
 import { OnboardingStoreInitializer } from "@store/OnboardingStoreInitializer";
 import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Dashboard | Scaleward",
+  description:
+    "Manage your projects, track requests, monitor tasks, and collaborate with your team in the Scaleward dashboard.",
+  keywords: [
+    "dashboard",
+    "project management",
+    "requests",
+    "tasks",
+    "team collaboration",
+    "scaleward",
+  ],
+};
 
 export default function DashboardLayout({
   children,

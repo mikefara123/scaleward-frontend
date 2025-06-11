@@ -1,4 +1,5 @@
 import { PagesLayout } from "@layout";
+import { Metadata } from "next";
 import {
   BillingManagement,
   CreditBalance,
@@ -7,6 +8,21 @@ import {
   InvoiceHistory,
   PaymentMethods,
 } from "./_components";
+
+export const metadata: Metadata = {
+  title: "Billing & Subscription | Scaleward",
+  description:
+    "Manage your subscription plan, view billing history, track credit balance, and update payment methods in Scaleward.",
+  keywords: [
+    "billing",
+    "subscription",
+    "payment",
+    "invoices",
+    "credits",
+    "payment methods",
+    "plan management",
+  ],
+};
 
 export default function BillingPage() {
   return (

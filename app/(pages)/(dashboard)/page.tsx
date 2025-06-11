@@ -29,6 +29,8 @@ import { Columns4, Table } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
+// Note: This is a client component, so metadata should be added to layout.tsx or moved to a server component wrapper
+
 export default function Home() {
   const { activeProject } = useProjectStore();
   const { isProjectManager } = usePermissions();

@@ -4,8 +4,9 @@ import { CaptchaWrapper } from "@components/captcha";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "EZPZ | Your Business Simplified",
-  description: "Ezpz is a platform for creating and managing your business",
+  title: "Scaleward | Your Business Simplified",
+  description:
+    "Scaleward is a platform for creating and managing your business",
 };
 
 export default function RootLayout({

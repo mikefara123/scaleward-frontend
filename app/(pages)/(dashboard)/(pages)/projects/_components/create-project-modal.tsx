@@ -90,17 +90,19 @@ export const CreateProjectModal = () => {
       }}
     >
       <DialogTrigger asChild>
-        <DropdownMenuSeparator />
+        <div>
+          <DropdownMenuSeparator />
 
-        <DropdownMenuItem
-          className="gap-2 p-2 cursor-pointer"
-          onSelect={(e) => e.preventDefault()}
-        >
-          <div className="bg-accent hover:bg-accent-foreground text-accent-foreground hover:text-accent-foreground flex size-6 items-center justify-center rounded-full border">
-            <Plus className="size-4 hover:text-accent-foreground" />
-          </div>
-          <div className="font-medium">Create Project</div>
-        </DropdownMenuItem>
+          <DropdownMenuItem
+            className="gap-2 p-2 cursor-pointer"
+            onSelect={(e) => e.preventDefault()}
+          >
+            <div className="bg-accent hover:bg-accent-foreground text-accent-foreground hover:text-accent-foreground flex size-6 items-center justify-center rounded-full border">
+              <Plus className="size-4 hover:text-accent-foreground" />
+            </div>
+            <div className="font-medium">Create Project</div>
+          </DropdownMenuItem>
+        </div>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit(onSubmit)}>

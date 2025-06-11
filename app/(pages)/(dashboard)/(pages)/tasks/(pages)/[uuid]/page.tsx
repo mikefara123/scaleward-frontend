@@ -1,9 +1,30 @@
+import { Metadata } from "next";
 import {
   TaskDetailHeader,
-  TaskStatusTimeline,
   TaskDetailInfo,
+  TaskStatusTimeline,
   TaskSubTasks,
 } from "./_components";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ uuid: string }>;
+}): Promise<Metadata> {
+  const { uuid } = await params;
+
+  return {
+    title: "Task Details | Scaleward",
+    description: `View task details, status timeline, information and subtasks for task ${uuid} in Scaleward.`,
+    keywords: [
+      "task details",
+      "task management",
+      "subtasks",
+      "task timeline",
+      "project tasks",
+    ],
+  };
+}
 
 export default async function TaskPage({
   params,

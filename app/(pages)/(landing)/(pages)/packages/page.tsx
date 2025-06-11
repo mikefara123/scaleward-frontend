@@ -3,6 +3,8 @@
 import { PackageList } from "./_components";
 import { useGetPackages } from "./_hooks";
 
+// Note: This is a client component, so metadata should be added to layout.tsx
+
 const PackagesPage = () => {
   const { data: packagesData } = useGetPackages();
 
