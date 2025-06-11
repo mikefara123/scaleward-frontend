@@ -9,7 +9,7 @@ import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Scaleward",
+  title: "Dashboard",
   description:
     "Manage your projects, track requests, monitor tasks, and collaborate with your team in the Scaleward dashboard.",
   keywords: [

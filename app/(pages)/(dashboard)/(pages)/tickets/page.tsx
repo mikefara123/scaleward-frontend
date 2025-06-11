@@ -3,7 +3,7 @@ import { TicketContainer } from "@tickets/_components";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Support Tickets | Scaleward",
+  title: "Support Tickets",
   description:
     "View and manage your support tickets, track issue resolution, and get help from the Scaleward support team.",
   keywords: [

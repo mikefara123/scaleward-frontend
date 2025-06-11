@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { ProfileDetail, UserProjects } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Profile | Scaleward",
+  title: "Profile",
   description:
     "View and manage your profile information, account settings, and project assignments in Scaleward.",
   keywords: [

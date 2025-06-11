@@ -14,7 +14,7 @@ export async function generateMetadata({
   const { uuid } = await params;
 
   return {
-    title: "Task Details | Scaleward",
+    title: "Task Details",
     description: `View task details, status timeline, information and subtasks for task ${uuid} in Scaleward.`,
     keywords: [
       "task details",

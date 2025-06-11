@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { OnboardingChatContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Onboarding | Scaleward",
+  title: "Onboarding",
   description:
     "Get started with Scaleward by completing your onboarding process",
 };

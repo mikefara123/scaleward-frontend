@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { SourceCodeContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Source Code Setup | Onboarding | Scaleward",
+  title: "Source Code Setup | Onboarding",
   description:
     "Configure your source code repository for Scaleward integration",
 };

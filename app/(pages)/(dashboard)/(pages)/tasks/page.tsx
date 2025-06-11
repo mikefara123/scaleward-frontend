@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Tasks | Scaleward",
+  title: "Tasks",
   description:
     "View and manage your assigned tasks, track progress, and collaborate with team members on project deliverables.",
   keywords: [

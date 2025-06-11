@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { PaymentMethodContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Payment Method | Onboarding | Scaleward",
+  title: "Payment Method | Onboarding",
   description: "Set up your payment method to start using Scaleward services",
 };
 

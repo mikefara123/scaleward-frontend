@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { GoogleCallback } from "./_components/google-callback";
 
 export const metadata: Metadata = {
-  title: "Authentication | Scaleward",
+  title: "Authentication",
   description: "Completing your Google authentication to access Scaleward.",
   robots: "noindex, nofollow", // Prevent indexing of callback pages
 };

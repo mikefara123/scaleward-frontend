@@ -10,7 +10,7 @@ import {
 } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Billing & Subscription | Scaleward",
+  title: "Billing & Subscription",
   description:
     "Manage your subscription plan, view billing history, track credit balance, and update payment methods in Scaleward.",
   keywords: [

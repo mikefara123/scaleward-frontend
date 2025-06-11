@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pricing & Packages | Scaleward",
+  title: "Pricing & Packages",
   description:
     "Choose the perfect Scaleward plan for your team. Simple, transparent pricing with features designed to scale with your business.",
   keywords: [
