@@ -1,13 +1,20 @@
+"use client";
+
 import { Button } from "@components/ui";
 import { CookieStore } from "@lib/cookie-store";
-import { useSendOtp } from "@login/_hooks";
 import { useEffect, useState } from "react";
+import { useSendOtp } from "../_hooks";
 
-const OtpTimer = ({ email }: { email: string }) => {
+type OtpTimerProps = {
+  email: string;
+  onResend: () => void;
+};
+
+export function OtpTimer({ email, onResend }: OtpTimerProps) {
   const [remainingTime, setRemainingTime] = useState(
     parseInt(CookieStore.get("otp_duration_as_seconds") || "0") || 0
   );
-  const { isPending, mutateAsync: sendOtp } = useSendOtp();
+  const { isPending } = useSendOtp();
 
   useEffect(() => {
     if (remainingTime <= 0) {
@@ -18,33 +25,15 @@ const OtpTimer = ({ email }: { email: string }) => {
     const interval = setInterval(() => {
       setRemainingTime((prevTime) => {
         const newTime = prevTime - 1;
-
-        // Update the cookie with the new time
         if (newTime >= 0) {
           CookieStore.set("otp_duration_as_seconds", newTime.toString());
         }
-
         return newTime;
       });
     }, 1000);
 
-    // Clean up the interval on component unmount
     return () => clearInterval(interval);
-  }, [remainingTime === 0]); // Only re-run if the timer reaches zero
-
-  const handleSendOtp = async () => {
-    if (remainingTime > 0 || isPending) return;
-
-    try {
-      await sendOtp({ email });
-      const newDuration = parseInt(
-        CookieStore.get("otp_duration_as_seconds") || "240"
-      );
-      setRemainingTime(newDuration);
-    } catch (error) {
-      console.error("Failed to send OTP:", error);
-    }
-  };
+  }, [remainingTime === 0]);
 
   const convertToMinutesAndSeconds = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
@@ -56,7 +45,7 @@ const OtpTimer = ({ email }: { email: string }) => {
     <Button
       variant="link"
       disabled={remainingTime > 0 || isPending}
-      onClick={handleSendOtp}
+      onClick={onResend}
       type="button"
       className="p-0 h-auto cursor-pointer"
     >
@@ -67,6 +56,4 @@ const OtpTimer = ({ email }: { email: string }) => {
         : "Resend OTP"}
     </Button>
   );
-};
-
-export default OtpTimer;
+}
