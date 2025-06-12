@@ -1,13 +1,4 @@
-// "use client";
-
 import { CaptchaWrapper } from "@components/captcha";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Scaleward | Your Business Simplified",
-  description:
-    "Scaleward is a platform for creating and managing your business",
-};
 
 export default function RootLayout({
   children,
