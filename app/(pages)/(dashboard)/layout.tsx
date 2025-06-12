@@ -1,4 +1,5 @@
 import { NoCreditAlert } from "@billing/_components";
+import { CookieConsent } from "@components/cookie-consent";
 import { DynamicBreadcrumb } from "@components/dynamic-breadcrumb";
 import { ThemeProvider } from "@components/theme-provider";
 import { SidebarInset, SidebarProvider } from "@components/ui";
@@ -36,6 +37,7 @@ export default function DashboardLayout({
         disableTransitionOnChange
       >
         <SidebarProvider className="flex flex-col" defaultOpen={false}>
+          <CookieConsent variant="small" />
           <ProjectStoreInitializer />
           <OnboardingStoreInitializer />
           <NoCreditAlert />
