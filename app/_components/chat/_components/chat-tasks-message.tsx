@@ -1,4 +1,5 @@
 import { Button, Typography } from "@components/ui";
+import { routes } from "@constants/routes";
 import { cn } from "@lib/utils";
 import { FileScan } from "lucide-react";
 import Link from "next/link";
@@ -18,10 +19,10 @@ const ChatTaskMessage = ({ message, isSameUser }: Props) => {
     let url = "";
     switch (entity) {
       case "project":
-        url = `/requests/${task.uuid}`;
+        url = routes.requests(task.uuid);
         break;
       case "request":
-        url = `/tasks/${task.uuid}`;
+        url = routes.tasks(task.uuid);
         break;
       default:
         url = `#`;
