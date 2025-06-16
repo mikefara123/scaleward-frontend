@@ -139,19 +139,21 @@ const UserAssignment = ({
   );
   return (
     <>
-      <DialogHeader>
-        <DialogTitle>
+      <DialogHeader className="space-y-2">
+        <DialogTitle className="text-left text-lg sm:text-xl">
           Assign User to{" "}
-          <span className="font-bold text-primary">{activeProject?.name}</span>
+          <span className="font-bold text-primary break-words">
+            {activeProject?.name}
+          </span>
         </DialogTitle>
-        <DialogDescription>
+        <DialogDescription className="text-left text-sm sm:text-base">
           Assign a user to the project to start working on it.
         </DialogDescription>
       </DialogHeader>
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex items-end gap-2 "
+          className="flex flex-col sm:flex-row sm:items-end gap-2 sm:gap-2 space-y-2 sm:space-y-0"
         >
           <FormField
             control={form.control}
@@ -214,7 +216,11 @@ const UserAssignment = ({
               </FormItem>
             )}
           />
-          <Button type="submit" disabled={isAssigningUser}>
+          <Button
+            type="submit"
+            disabled={isAssigningUser}
+            className="w-full sm:w-auto"
+          >
             {isAssigningUser ? "Assigning..." : "Assign User"}
           </Button>
         </form>
@@ -226,46 +232,59 @@ const UserAssignment = ({
       ) : (
         assignedUsers &&
         assignedUsers?.length > 0 && (
-          <div className="d-flex flex-column mt-4">
+          <div className="flex flex-col mt-4 space-y-3">
             <Typography variant="body_m_bold">Assigned Users:</Typography>
-            {assignedUsers?.map((user, index) => (
-              <div
-                key={user.id}
-                className="border-bottom py-2 flex items-center gap-5 justify-between"
-              >
-                <div className="flex items-center gap-2">
-                  <Typography variant="body_m_regular">{index + 1}.</Typography>
-                  <Typography variant="body_m_regular">
-                    {user.user.email}
-                  </Typography>
-                  <Badge variant="secondary">
-                    {projectRoleSeparator(user?.user_role?.name)}
-                  </Badge>
-                </div>
-                {profileData?.result?.id !== user?.user?.id ? (
-                  <Button
-                    variant="ghost"
-                    className="p-0 ml-2"
-                    size="icon"
-                    disabled={deleteAssignIsLoading && deletedUser === user.id}
-                    onClick={() => {
-                      setDeletedUser(user.id);
-                      deleteAssignDeveloper({
-                        id: user.id,
-                      });
-                    }}
-                  >
-                    {deleteAssignIsLoading && deletedUser === user.id ? (
-                      <Loader variant="dots" size="sm" />
+            <div className="space-y-2">
+              {assignedUsers?.map((user, index) => (
+                <div
+                  key={user.id}
+                  className="border-b border-border pb-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 sm:justify-between"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <Typography variant="body_m_regular">
+                        {index + 1}.
+                      </Typography>
+                      <Typography
+                        variant="body_m_regular"
+                        className="truncate max-w-[200px] sm:max-w-none"
+                      >
+                        {user.user.email}
+                      </Typography>
+                    </div>
+                    <Badge variant="secondary" className="w-fit">
+                      {projectRoleSeparator(user?.user_role?.name)}
+                    </Badge>
+                  </div>
+                  <div className="flex justify-end sm:justify-center flex-shrink-0">
+                    {profileData?.result?.id !== user?.user?.id ? (
+                      <Button
+                        variant="ghost"
+                        className="p-1 h-8 w-8"
+                        size="icon"
+                        disabled={
+                          deleteAssignIsLoading && deletedUser === user.id
+                        }
+                        onClick={() => {
+                          setDeletedUser(user.id);
+                          deleteAssignDeveloper({
+                            id: user.id,
+                          });
+                        }}
+                      >
+                        {deleteAssignIsLoading && deletedUser === user.id ? (
+                          <Loader variant="dots" size="sm" />
+                        ) : (
+                          <Trash className="size-4" />
+                        )}
+                      </Button>
                     ) : (
-                      <Trash className="size-4" />
+                      <Badge variant="outline">You</Badge>
                     )}
-                  </Button>
-                ) : (
-                  <Badge variant="outline">You</Badge>
-                )}
-              </div>
-            ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )
       )}
@@ -313,7 +332,7 @@ export const UserAssignmentDialog = () => {
           </TooltipProvider>
         </div>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[525px]">
+      <DialogContent className="w-[95vw] max-w-[525px] max-h-[90vh] overflow-y-auto">
         <UserAssignment
           assignedUsers={assignedUsers?.result || []}
           isLoadingAssignedUsers={isLoadingAssignedUsers}
