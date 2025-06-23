@@ -38,7 +38,7 @@ export function UploadZipOption() {
   };
 
   return (
-    <Card className="w-full">
+    <Card data-testid="upload-zip-option" className="w-full">
       <CardHeader className="gap-2">
         <CardTitle className="text-xl flex items-center gap-2">
           <Upload className="h-5 w-5" />
@@ -55,6 +55,7 @@ export function UploadZipOption() {
       <CardContent>
         <div className="flex flex-col gap-4">
           <DropzoneUpload
+            data-testid="zip-upload-area"
             accept=".zip"
             onFileSelect={handleFileSelect}
             selectedFile={selectedFile}

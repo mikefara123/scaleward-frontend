@@ -11,10 +11,10 @@ test.describe("Authentication", () => {
 
   test("should render login page correctly", async ({ page }) => {
     // Check page title
-    await expect(page).toHaveTitle(/EZPZ/);
+    await expect(page).toHaveTitle(/Sign In|Scaleward/);
 
     // Check main heading
-    const heading = page.getByRole("heading", { name: /Welcome to EZPZ/i });
+    const heading = page.getByRole("heading", { name: /Welcome to|Sign In/i });
     await expect(heading).toBeVisible();
 
     // Check email input field
@@ -45,8 +45,10 @@ test.describe("Authentication", () => {
     await emailInput.fill(email);
     await continueButton.click();
 
-    // to have Verify your OTP in the page title
-    await expect(page.getByText(/Verify your OTP/i)).toBeVisible();
+    // Wait for and check OTP verification step
+    await expect(page.getByText(/Verify your OTP/i)).toBeVisible({
+      timeout: 10000,
+    });
   });
 
   test("should handle button states correctly", async ({ page }) => {
@@ -65,14 +67,20 @@ test.describe("Authentication", () => {
   test("should handle Login and verify OTP successfully", async ({ page }) => {
     const emailInput = page.getByLabel(emailInputLabel);
     const continueButton = page.getByRole("button", { name: buttonText });
-    const verifyButton = page.getByRole("button", { name: "Verify" });
 
     await emailInput.fill(email);
     await continueButton.click();
 
-    // to have Verify your OTP in the page title
-    await expect(page.getByText(/Verify your OTP/i)).toBeVisible();
+    // Wait for OTP verification step
+    await expect(page.getByText(/Verify your OTP/i)).toBeVisible({
+      timeout: 10000,
+    });
 
+    // Get verify button after OTP form loads
+    const verifyButton = page.getByRole("button", { name: "Verify" });
     await verifyButton.click();
+
+    // Optional: Check if redirected to dashboard or login is successful
+    // await page.waitForURL("/", { timeout: 15000 });
   });
 });

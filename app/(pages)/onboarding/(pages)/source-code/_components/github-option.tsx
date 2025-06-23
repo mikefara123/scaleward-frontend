@@ -12,10 +12,10 @@ import { Github } from "lucide-react";
 
 export function GithubOption() {
   return (
-    <Card className="w-full">
+    <Card data-testid="github-option" className="w-full">
       <CardHeader className="gap-2">
         <CardTitle className="text-xl flex items-center gap-2">
-          <Github className="h-5 w-5" />
+          <Github data-testid="github-icon" className="h-5 w-5" />
           Connect via GitHub
         </CardTitle>
         <CardDescription>

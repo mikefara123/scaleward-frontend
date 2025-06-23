@@ -28,7 +28,7 @@ export function OnboardingChatContainer() {
   }, []);
 
   return (
-    <>
+    <div data-testid="onboarding-chat-container">
       <ChatContainer className="flex-1 space-y-4 py-4" ref={chatContainerRef}>
         {messages.map((message) => {
           const isAssistant = message.user_info.id === "ai";
@@ -66,6 +66,6 @@ export function OnboardingChatContainer() {
       </div>
 
       <OnboardingPromptInput sendMessage={sendMessage} isReady={isReady} />
-    </>
+    </div>
   );
 }

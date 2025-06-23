@@ -170,7 +170,10 @@ export function OnboardingStatusBar() {
   const isCurrentStepCompleted = currentStep?.completed || false;
 
   return (
-    <div className="w-full h-[var(--onboarding-statusbar-height)] px-4 sm:px-6 border rounded-lg">
+    <div
+      data-testid="onboarding-status-bar"
+      className="w-full h-[var(--onboarding-statusbar-height)] px-4 sm:px-6 border rounded-lg"
+    >
       <div className="flex flex-col gap-2 justify-center h-full relative pb-6">
         <div className="flex justify-between items-center">
           <h3 className="text-sm font-medium">Onboarding Progress</h3>
@@ -207,11 +210,13 @@ export function OnboardingStatusBar() {
         </div>
 
         {nextStep && (
-          <NextStepButton
-            isCurrentStepCompleted={isCurrentStepCompleted}
-            nextStepLink={nextStep.link}
-            nextStepTitle={nextStep.title}
-          />
+          <div data-testid="next-recommended-action">
+            <NextStepButton
+              isCurrentStepCompleted={isCurrentStepCompleted}
+              nextStepLink={nextStep.link}
+              nextStepTitle={nextStep.title}
+            />
+          </div>
         )}
       </div>
     </div>

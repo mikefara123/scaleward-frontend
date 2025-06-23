@@ -28,7 +28,7 @@ export const PaymentMethodContainer = () => {
     return (
       <Card className="max-w-md mx-auto w-full mt-8 px-4">
         <CardContent className="pt-6">
-          <div className="space-y-4">
+          <div data-testid="loading-skeleton" className="space-y-4">
             <Skeleton className="h-6 w-full" />
             <Skeleton className="h-10 w-2/3 mx-auto" />
           </div>
@@ -57,6 +57,7 @@ export const PaymentMethodContainer = () => {
       </h1>
       {clientSecret ? (
         <Elements
+          data-testid="stripe-payment-element"
           stripe={stripePromise}
           options={{
             clientSecret,

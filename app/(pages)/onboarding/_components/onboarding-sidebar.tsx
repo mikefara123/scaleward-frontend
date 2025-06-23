@@ -97,6 +97,7 @@ export function OnboardingSidebar({
       ?.optional;
   return (
     <Sidebar
+      data-testid="onboarding-sidebar"
       collapsible="offcanvas"
       variant="sidebar"
       sidebarState={isOpen ? "expanded" : "collapsed"}

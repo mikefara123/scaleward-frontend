@@ -41,6 +41,7 @@ export function OnboardingPromptInput({ sendMessage, isReady }: Props) {
         className="w-full"
       >
         <PromptInputTextarea
+          data-testid="chat-input"
           placeholder="Ask About the Project..."
           disabled={!isReady}
         />
@@ -49,6 +50,7 @@ export function OnboardingPromptInput({ sendMessage, isReady }: Props) {
             tooltip={isLoading ? "Stop generation" : "Send message"}
           >
             <Button
+              data-testid="send-button"
               variant="default"
               size="icon"
               className="h-8 w-8 rounded-full"

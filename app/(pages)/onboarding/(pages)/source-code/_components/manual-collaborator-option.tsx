@@ -83,7 +83,7 @@ export function ManualCollaboratorOption() {
   };
 
   return (
-    <Card className="w-full">
+    <Card data-testid="manual-collaborator-option" className="w-full">
       <CardHeader className="gap-2">
         <CardTitle className="text-xl flex items-center gap-2">
           <GitBranch className="h-5 w-5" />
@@ -96,6 +96,7 @@ export function ManualCollaboratorOption() {
       <CardContent>
         <Form {...form}>
           <form
+            data-testid="manual-collaborator-section"
             onSubmit={form.handleSubmit(onSubmit)}
             className="flex flex-col gap-4"
           >
