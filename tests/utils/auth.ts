@@ -1,14 +1,32 @@
 import { Page } from "@playwright/test";
 
 /**
- * Login to the application using email
+ * User types for testing
+ */
+export type UserType = "project_manager" | "developer" | "client";
+
+/**
+ * User email mapping
+ */
+export const USER_EMAILS: Record<UserType, string> = {
+  project_manager: "project_manager_fe@ezpz.com",
+  developer: "seraj@felixin.io",
+  client: "client_fe@scaleward.ai",
+};
+
+/**
+ * Login to the application using email or user type
  * @param page - Playwright page object
- * @param email - User email to login with
+ * @param userTypeOrEmail - User type or email to login with
  */
 export async function login(
   page: Page,
-  email: string = "project_manager_fe@ezpz.com"
+  userTypeOrEmail: UserType | string = "project_manager"
 ): Promise<void> {
+  // Determine the email to use
+  const email = Object.keys(USER_EMAILS).includes(userTypeOrEmail)
+    ? USER_EMAILS[userTypeOrEmail as UserType]
+    : userTypeOrEmail;
   // Navigate to login page
   await page.goto("/login");
 
@@ -37,10 +55,10 @@ export async function login(
 
 /**
  * Create a test setup function that handles authentication
- * @param email - User email to login with
+ * @param userTypeOrEmail - User type or email to login with
  */
-export function withAuthentication(email?: string) {
+export function withAuthentication(userTypeOrEmail?: UserType | string) {
   return async ({ page }: { page: Page }) => {
-    await login(page, email);
+    await login(page, userTypeOrEmail);
   };
 }
