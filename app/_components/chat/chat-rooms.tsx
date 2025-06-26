@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Badge,
   Button,
@@ -17,10 +19,10 @@ import { useProjectStore } from "@store/useProjectStore";
 import { ArrowLeft, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChatContainer } from "./_components";
 import ChatRoom from "./_components/chat-room";
-import { ChatRoomsProps, Notification, Room } from "./types";
+import { ChatRoomsProps, Notification } from "./types";
 
 type SelectedRoom = {
   entity: "project" | "request";
@@ -29,14 +31,9 @@ type SelectedRoom = {
 };
 const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
   const [currentRoom, setCurrentRoom] = useState<SelectedRoom | null>(null);
-  const [isClient, setIsClient] = useState(false);
-  const [requests, setRequests] = useState<Room[]>([]);
   const pathname = usePathname();
 
   const { setRightSidebarOpen } = useRightSidebar();
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const { activeProject } = useProjectStore();
   const projectUUID = activeProject?.uuid;
@@ -46,29 +43,29 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
     offset: 0,
   });
 
-  const mergeRequestsWithNotifications = (
-    requests: Request[],
-    notifications: Notification[]
-  ) => {
-    return requests.map((request) => {
-      const notification = notifications?.find(
-        (notification) => notification.room_id === request.uuid
-      );
-      return {
-        ...request,
-        notificationCount: notification?.count || 0,
-      };
-    });
-  };
+  const requests = useMemo(() => {
+    const mergeRequestsWithNotifications = (
+      requests: Request[],
+      notifications: Notification[]
+    ) => {
+      return requests.map((request) => {
+        const notification = notifications?.find(
+          (notification) => notification.room_id === request.uuid
+        );
+        return {
+          ...request,
+          notificationCount: notification?.count || 0,
+        };
+      });
+    };
 
-  useEffect(() => {
     if (requestsData?.result) {
-      const requests = mergeRequestsWithNotifications(
+      return mergeRequestsWithNotifications(
         requestsData.result.results,
         notifications
       );
-      setRequests(requests);
     }
+    return [];
   }, [requestsData, notifications]);
 
   useEffect(() => {
@@ -124,8 +121,6 @@ const ChatRooms = ({ notifications, onNotificationClick }: ChatRoomsProps) => {
   const generalProjectNotificationCount = notifications?.find(
     (notification) => notification.room_id === projectUUID
   )?.count;
-
-  if (!isClient) return <></>;
 
   return (
     <ChatContainer>
