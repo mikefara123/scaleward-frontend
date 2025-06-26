@@ -1,7 +1,7 @@
 import { COOKIE_TOKEN_NAME } from "@/app/auth";
 import { CookieStore } from "@lib/cookie-store";
 import { useGetProfile } from "@profile/_hooks";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import useWebSocket from "react-use-websocket";
 import { Message, RoomTask } from "../types";
 
@@ -59,7 +59,7 @@ export const useChat = ({
     onClose: () => {
       console.log("WebSocket connection closed.");
     },
-    shouldReconnect: (closeEvent) => true, // Auto-reconnect on disconnection
+    shouldReconnect: () => true, // Auto-reconnect on disconnection
   });
 
   useEffect(() => {
@@ -71,31 +71,53 @@ export const useChat = ({
     setFile(null);
     setLoading(false);
     setIsReadingHistory(false);
+    setIsHistoryEnd(false);
+    setPage(1);
+    setIsInitialLoad(true);
   }, [roomId]);
 
-  const handleSetMessages = (data: Message[], isHistoryMessage = false) => {
-    setMessages((prevMessages) => {
-      data.forEach((message: Message) => {
-        message.page = page;
-      });
+  const handleSetMessages = useCallback(
+    (newMessages: Message[]) => {
+      setMessages((prevMessages) => {
+        const messageMap = new Map(
+          prevMessages.map((msg) => [msg.timestamp, msg])
+        );
 
-      const newMessages = [...prevMessages, ...data];
-      return newMessages
-        .filter(
-          (value, index, self) =>
-            index === self.findIndex((t) => t.timestamp === value.timestamp)
-        )
-        .sort(
+        newMessages.forEach((msg) => {
+          if (!messageMap.has(msg.timestamp)) {
+            messageMap.set(msg.timestamp, msg);
+          }
+        });
+
+        const updatedMessages = Array.from(messageMap.values());
+
+        updatedMessages.sort(
           (a, b) =>
             new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
         );
-    });
-    if (view === "media" && data?.find((message) => message.file_content)) {
-      setMediaMessages((prevMessages) => {
-        return [...prevMessages, ...data];
+
+        return updatedMessages;
       });
-    }
-  };
+
+      if (
+        view === "media" &&
+        newMessages.some((message) => message.file_content)
+      ) {
+        setMediaMessages((prevMessages) => {
+          const mediaMap = new Map(
+            prevMessages.map((msg) => [msg.timestamp, msg])
+          );
+          newMessages.forEach((msg) => {
+            if (msg.file_content && !mediaMap.has(msg.timestamp)) {
+              mediaMap.set(msg.timestamp, msg);
+            }
+          });
+          return Array.from(mediaMap.values());
+        });
+      }
+    },
+    [view]
+  );
 
   const scrollToBottom = () => {
     if (messagesEndRef.current) {
@@ -109,15 +131,8 @@ export const useChat = ({
       if (data.type === "history") {
         if (data.is_history_end) setIsHistoryEnd(true);
 
-        handleSetMessages(data.messages, true);
-        const lastPage = page - 1;
-        const lastPageDiv = document.getElementById(`page-${lastPage}`);
-        if (lastPageDiv) {
-          setTimeout(() => {
-            lastPageDiv.scrollIntoView();
-            setLoading(false);
-          }, 100);
-        }
+        handleSetMessages(data.messages);
+        setLoading(false);
 
         // If this is the first history message, mark initial load as complete
         if (page === 1) {
@@ -129,7 +144,7 @@ export const useChat = ({
         setMediaMessages(data?.medias);
       }
     }
-  }, [lastMessage]);
+  }, [lastMessage, handleSetMessages, page]);
 
   useEffect(() => {
     // Don't auto-scroll to bottom if we're loading more history or during initial load
@@ -148,17 +163,17 @@ export const useChat = ({
     }
   }, [messages, isReadingHistory, isInitialLoad, view, page]);
 
+  const getAllMedia = useCallback(() => {
+    sendWsMessage(JSON.stringify({ type: "all_media" }));
+  }, [sendWsMessage]);
+
   useEffect(() => {
     if (view === "media") {
       getAllMedia();
     }
-  }, [view]);
+  }, [view, getAllMedia]);
 
-  const getAllMedia = () => {
-    sendWsMessage(JSON.stringify({ type: "all_media" }));
-  };
-
-  const sendMessage = () => {
+  const sendMessage = useCallback(() => {
     if (inputMessage.trim() !== "" || file || selectedTasks.length > 0) {
       setReplyTo(null);
       if (file) {
@@ -204,23 +219,33 @@ export const useChat = ({
         scrollToBottom();
       }
     }
-  };
+  }, [
+    inputMessage,
+    file,
+    selectedTasks,
+    replyTo,
+    entity,
+    entityTitle,
+    userProfileData?.result?.uuid,
+    sendWsMessage,
+    clearSelectedTasks,
+  ]);
 
-  const loadMoreMessages = () => {
-    console.log("load");
+  const loadMoreMessages = useCallback(() => {
     if (!loading && !isHistoryEnd) {
       setLoading(true);
       setIsReadingHistory(true);
+      const nextPage = page + 1;
       sendWsMessage(
         JSON.stringify({
           type: "history",
-          page: page + 1,
+          page: nextPage,
           page_size: pageSize,
         })
       );
-      setPage((prevPage) => prevPage + 1);
+      setPage(nextPage);
     }
-  };
+  }, [loading, isHistoryEnd, page, sendWsMessage]);
 
   const onAttachmentClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
