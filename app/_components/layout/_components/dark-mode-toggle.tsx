@@ -6,10 +6,15 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@components/ui";
+import { cn } from "@lib/utils";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
-export function DarkModeToggle() {
+type Props = {
+  type?: "toggle" | "singleButton";
+  className?: string;
+};
+export function DarkModeToggle({ type = "toggle", className }: Props) {
   const { setTheme, theme } = useTheme();
 
   const modes = [
@@ -32,8 +37,21 @@ export function DarkModeToggle() {
       onClick: () => setTheme("system"),
     },
   ];
+
+  if (type === "singleButton") {
+    return (
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+        className={className}
+      >
+        {theme === "light" ? <Moon /> : <Sun />}
+      </Button>
+    );
+  }
   return (
-    <div className="flex items-center gap-2 justify-around">
+    <div className={cn("flex items-center gap-2 justify-around", className)}>
       {modes.map((mode) => (
         <Tooltip key={mode.label}>
           <TooltipTrigger asChild>

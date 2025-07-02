@@ -148,10 +148,10 @@ export function UnifiedLoginForm() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <>
       <LoginHeader currentStep={currentStep} />
 
-      <div className="relative h-auto">
+      <div className="relative h-auto w-full">
         {currentStep === "email" ? (
           <EmailForm
             onSubmit={handleEmailSubmit}
@@ -171,6 +171,6 @@ export function UnifiedLoginForm() {
           />
         )}
       </div>
-    </div>
+    </>
   );
 }

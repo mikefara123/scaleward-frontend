@@ -33,19 +33,19 @@ export function GoogleCallback() {
 
   if (!code) {
     return (
-      <div className="flex flex-col gap-6 items-center justify-center h-full">
+      <>
         <p className="text-md text-muted-foreground">
           There was an error signing in, please try again
         </p>
         <Button variant="secondary" onClick={handleChangeEmail}>
           Back to login
         </Button>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="flex flex-col gap-6 items-center justify-center h-full">
+    <>
       {error ? (
         <div className="flex flex-col gap-6 items-center justify-center h-full">
           <p className="text-md text-muted-foreground">
@@ -61,6 +61,6 @@ export function GoogleCallback() {
       ) : (
         <LoadingScreen text="Signing in..." />
       )}
-    </div>
+    </>
   );
 }
