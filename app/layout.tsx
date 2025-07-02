@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_BASE_URL || "https://scaleward.com"
+    process.env.NEXT_PUBLIC_BASE_URL || "https://scaleward.ai"
   ),
   alternates: {
     canonical: "/",

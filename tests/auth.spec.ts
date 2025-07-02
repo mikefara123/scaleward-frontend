@@ -14,7 +14,7 @@ test.describe("Authentication", () => {
     await expect(page).toHaveTitle(/Sign In|Scaleward/);
 
     // Check main heading
-    const heading = page.getByRole("heading", { name: /Welcome to|Sign In/i });
+    const heading = page.getByRole("heading", { name: /Log in|Sign In/i });
     await expect(heading).toBeVisible();
 
     // Check email input field

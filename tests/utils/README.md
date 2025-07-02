@@ -1,6 +1,6 @@
 # Test Utilities
 
-This directory contains utilities to help with testing the EZPZ application.
+This directory contains utilities to help with testing the Scaleward application.
 
 ## Authentication
 

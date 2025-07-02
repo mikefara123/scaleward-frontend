@@ -3,7 +3,7 @@
 import { FolderCode } from "lucide-react";
 
 import { ChatSidebarTrigger } from "@/app/_components/chat";
-import Logo from "@components/layout/_components/logo";
+import { LogoWithText } from "@components/layout/_components/logo";
 import { Button, useSidebar } from "@components/ui";
 import { NavUser } from "@layouts/sidebar/nav-user";
 import { ProjectSwitch } from "@layouts/sidebar/project-switch";
@@ -42,7 +42,7 @@ export function Header({
         </div>
         {!hideLogo && (
           <Link href="/" className="absolute left-1/2 -translate-x-1/2">
-            <Logo />
+            <LogoWithText />
           </Link>
         )}
         <div className="flex items-center gap-2">
