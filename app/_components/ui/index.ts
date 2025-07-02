@@ -1,3 +1,5 @@
+export * from "./animated-shiny-text";
+export * from "./aurora-text";
 export * from "./avatar";
 export * from "./badge";
 export * from "./breadcrumb";
