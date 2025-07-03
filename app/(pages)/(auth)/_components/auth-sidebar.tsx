@@ -5,56 +5,28 @@ import { AnimatedShinyText, Typography } from "@components/ui";
 import { Ripple } from "@components/ui/backgrounds";
 import { cn } from "@lib/utils";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { TypeAnimation } from "react-type-animation";
 
 const prompts = [
-  "Generate API documentation",
-  "Fix security vulnerabilities",
-  "Optimize database queries",
-  "Write comprehensive tests",
-  "Refactor legacy components",
-  "Create user stories",
-  "Analyze code quality",
-  "Generate deployment scripts",
+  "Ask Scaleward to generate API documentation",
+  1000,
+  "Ask Scaleward to fix security vulnerabilities",
+  1000,
+  "Ask Scaleward to optimize database queries",
+  1000,
+  "Ask Scaleward to write comprehensive tests",
+  1000,
+  "Ask Scaleward to refactor legacy components",
+  1000,
+  "Ask Scaleward to create user stories",
+  1000,
+  "Ask Scaleward to analyze code quality",
+  1000,
+  "Ask Scaleward to generate deployment scripts",
+  1000,
 ];
 
 const AuthSidebar = () => {
-  const [currentPrompt, setCurrentPrompt] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isTyping, setIsTyping] = useState(true);
-
-  useEffect(() => {
-    const prompt = prompts[currentPrompt];
-
-    if (isTyping) {
-      // Typing animation
-      if (displayText.length < prompt.length) {
-        const timer = setTimeout(() => {
-          setDisplayText(prompt.slice(0, displayText.length + 1));
-        }, 100);
-        return () => clearTimeout(timer);
-      } else {
-        // Pause before erasing
-        const timer = setTimeout(() => {
-          setIsTyping(false);
-        }, 2000);
-        return () => clearTimeout(timer);
-      }
-    } else {
-      // Erasing animation
-      if (displayText.length > 0) {
-        const timer = setTimeout(() => {
-          setDisplayText(displayText.slice(0, -1));
-        }, 50);
-        return () => clearTimeout(timer);
-      } else {
-        // Move to next prompt
-        setCurrentPrompt((prev) => (prev + 1) % prompts.length);
-        setIsTyping(true);
-      }
-    }
-  }, [currentPrompt, displayText, isTyping]);
-
   return (
     <div
       className={cn(
@@ -73,10 +45,12 @@ const AuthSidebar = () => {
           <LogoTypo className="absolute top-[-60px]" />
           <div className="flex justify-between w-full h-[62px] items-center gap-4 rounded-full bg-white px-4 py-4 shadow-xl">
             <div className="flex items-center gap-2">
-              <Typography variant="body_m_regular" className="text-black">
-                {displayText}
-              </Typography>
-              <div className="w-px h-5 bg-primary" />
+              <TypeAnimation
+                sequence={prompts}
+                speed={60}
+                style={{ fontSize: "16px", fontWeight: 500, color: "#000" }}
+                repeat={Infinity}
+              />
             </div>
             <div className="size-10 bg-black rounded-full flex items-center justify-center">
               <ArrowRight className="size-5 text-white" />
