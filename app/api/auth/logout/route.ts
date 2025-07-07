@@ -1,7 +1,7 @@
-import { COOKIE_TOKEN_NAME } from "@/app/auth";
-import { NextRequest, NextResponse } from "next/server";
+import { COOKIE_TOKEN_NAME } from "@constants/auth";
+import { NextResponse } from "next/server";
 
-export async function POST(request: NextRequest) {
+export async function POST() {
   const response = NextResponse.json(
     { success: true, message: "Logged out successfully" },
     { status: 200 }

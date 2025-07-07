@@ -1,3 +1,5 @@
+import { COOKIE_TOKEN_NAME } from "@constants/auth";
+import { routes } from "@constants/routes";
 import { CookieStore } from "@lib/cookie-store";
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
@@ -6,8 +8,6 @@ import Google from "next-auth/providers/google";
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
 const GOOGLE_CLIENT_SECRET = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_SECRET || "";
-
-export const COOKIE_TOKEN_NAME = "auth_token";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
@@ -23,7 +23,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
       return session;
     },
-    async signIn({ account, profile }) {
+    async signIn({ account }) {
       if (account?.provider === "google") {
         try {
           const response = await axios.post(endpoints.accounts.auth.google, {
@@ -44,6 +44,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   pages: {
-    signIn: "/login",
+    signIn: routes.auth.login,
   },
 });

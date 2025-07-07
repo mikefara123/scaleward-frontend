@@ -59,12 +59,8 @@ export async function POST(request: NextRequest) {
       message: response.data.message,
       status: response.data.status,
     });
-  } catch (error: Error | any) {
+  } catch (error: any) {
     console.error("Send OTP error:", error);
-
-    // Handle API errors
-    const status = error?.status || 500;
-
-    return NextResponse.json(error?.response?.data, { status });
+    return NextResponse.json(error?.response?.data, { status: 500 });
   }
 }

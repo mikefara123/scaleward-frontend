@@ -1,4 +1,4 @@
-import { COOKIE_TOKEN_NAME } from "@/app/auth";
+import { COOKIE_TOKEN_NAME } from "@constants/auth";
 import useTabActive from "@hooks/use-tab-active";
 import { CookieStore } from "@lib/cookie-store";
 import { useGetProfile } from "@profile/_hooks";
@@ -63,7 +63,7 @@ export const useNotifications = (): HookResponse => {
     onClose: () => {
       console.log("Notification connection closed.");
     },
-    shouldReconnect: (closeEvent) => true,
+    shouldReconnect: () => true,
   });
 
   const mergeNotifications = (notifications: Notification[]) => {

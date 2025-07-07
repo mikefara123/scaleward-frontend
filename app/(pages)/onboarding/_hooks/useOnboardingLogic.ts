@@ -1,5 +1,5 @@
 import queryKeys from "@/app/_services/query-keys";
-import { COOKIE_TOKEN_NAME } from "@/app/auth";
+import { COOKIE_TOKEN_NAME } from "@constants/auth";
 import { CookieStore } from "@lib/cookie-store";
 import { isEmpty } from "@lib/helpers";
 import { useGetProfile } from "@profile/_hooks";
@@ -50,10 +50,10 @@ export const useOnboardingLogic = () => {
     onClose: () => {
       console.log("WebSocket connection closed.");
     },
-    shouldReconnect: (closeEvent) => true, // Auto-reconnect on disconnection
+    shouldReconnect: () => true, // Auto-reconnect on disconnection
   });
 
-  const handleSetMessages = (data: Message[], isHistoryMessage = false) => {
+  const handleSetMessages = (data: Message[]) => {
     setMessages((prevMessages) => {
       const newMessages = [...prevMessages, ...data];
       return newMessages
@@ -84,7 +84,7 @@ export const useOnboardingLogic = () => {
       if (data.type === "history") {
         if (data.is_history_end) setIsHistoryEnd(true);
 
-        handleSetMessages(data.messages, true);
+        handleSetMessages(data.messages);
 
         // If this is the first history message, mark initial load as complete
         setIsInitialLoad(false);

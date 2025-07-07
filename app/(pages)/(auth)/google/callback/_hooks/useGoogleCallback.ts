@@ -1,4 +1,4 @@
-import { COOKIE_TOKEN_NAME } from "@/app/auth";
+import { COOKIE_TOKEN_NAME } from "@constants/auth";
 import { routes } from "@constants/routes";
 import { CookieStore } from "@lib/cookie-store";
 import axios from "@services/axios";

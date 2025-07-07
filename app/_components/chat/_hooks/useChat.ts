@@ -1,4 +1,4 @@
-import { COOKIE_TOKEN_NAME } from "@/app/auth";
+import { COOKIE_TOKEN_NAME } from "@constants/auth";
 import { CookieStore } from "@lib/cookie-store";
 import { useGetProfile } from "@profile/_hooks";
 import { useCallback, useEffect, useRef, useState } from "react";
