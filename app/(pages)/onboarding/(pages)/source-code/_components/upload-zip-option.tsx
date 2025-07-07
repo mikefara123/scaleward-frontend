@@ -10,21 +10,14 @@ import {
   DropzoneUpload,
 } from "@components/ui";
 import { useGetOnboardingStatus } from "@onboarding/_hooks";
-import { useQueryClient } from "@tanstack/react-query";
 import { Upload } from "lucide-react";
 import { useState } from "react";
 import { useUploadSourceCodeZip } from "../_hooks";
 
-type ErrorResponse = {
-  file?: string;
-  project_id?: string[];
-  [key: string]: any;
-};
 export function UploadZipOption() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const { mutate: uploadZip, isPending } = useUploadSourceCodeZip();
   const { data: onboardingStatus } = useGetOnboardingStatus();
-  const queryClient = useQueryClient();
   const project_id = onboardingStatus?.result?.project_id;
 
   const handleFileSelect = (file: File | null) => {

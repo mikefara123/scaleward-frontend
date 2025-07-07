@@ -76,7 +76,7 @@ export type ChatTaskProps = {
   title: string;
   uuid: string;
   status: string;
-  [key: string]: any;
+  [key: string]: string | number | Array<string | number> | boolean | object;
 };
 
 export type ChatMediaProps = {

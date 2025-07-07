@@ -31,40 +31,22 @@ import { DataTableToolbar } from "./data-table-toolbar";
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
-  searchableColumns?: {
-    id: string;
-    title: string;
-  }[];
-  filterableColumns?: {
-    id: string;
-    title: string;
-    options: {
-      label: string;
-      value: string;
-    }[];
-  }[];
   pageCount?: number;
-  projectId?: string;
   pageSize?: number;
   pageIndex?: number;
   onPaginationChange?: (pageIndex: number, pageSize: number) => void;
   onFiltersChange?: (filters: ColumnFiltersState) => void;
-  onTaskCreated?: () => void;
   onRowClick?: (data: TData) => void;
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
-  searchableColumns = [],
-  filterableColumns = [],
   pageCount = 0,
-  projectId,
   pageSize = 10,
   pageIndex = 0,
   onFiltersChange,
   onPaginationChange,
-  onTaskCreated,
   onRowClick,
 }: DataTableProps<TData, TValue>) {
   const [rowSelection, setRowSelection] = React.useState({});
@@ -130,33 +112,9 @@ export function DataTable<TData, TValue>({
     isInternalPaginationChange.current = false;
   }, [pagination.pageIndex, pagination.pageSize, onPaginationChange]);
 
-  // Handle incoming filter changes from parent
-  const handleFiltersChange = React.useCallback(
-    (newFilters: ColumnFiltersState) => {
-      isInternalFilterChange.current = true;
-      setColumnFilters(newFilters);
-    },
-    []
-  );
-
-  // Handle incoming pagination changes from parent
-  const handlePaginationChange = React.useCallback(
-    (pageIndex: number, pageSize: number) => {
-      isInternalPaginationChange.current = true;
-      setPagination({ pageIndex, pageSize });
-    },
-    []
-  );
-
   return (
     <div className="space-y-4">
-      <DataTableToolbar
-        table={table}
-        searchableColumns={searchableColumns}
-        filterableColumns={filterableColumns}
-        projectId={projectId}
-        onTaskCreated={onTaskCreated}
-      />
+      <DataTableToolbar table={table} />
       <div className="rounded-md border">
         <Table>
           <TableHeader>

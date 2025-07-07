@@ -1,9 +1,9 @@
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
-import { Response, User } from "@types";
-import { useQuery } from "@tanstack/react-query";
 import { useProjectStore } from "@store/useProjectStore";
+import { useQuery } from "@tanstack/react-query";
+import { Response } from "@types";
 import { AssignedUserRole } from "../_types";
 type Params = {
   search?: string;

@@ -1,23 +1,21 @@
 "use client";
 
-import { PlusIcon } from "lucide-react";
 import {
+  Button,
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
-  CardDescription,
-  Button,
   Skeleton,
 } from "@components/ui";
-import { usePermissions } from "@lib/permissions";
 import { CreateTaskDialog } from "@tasks/_components";
-import { SubTaskItem } from "./task-sub-tasks-item";
+import { PlusIcon } from "lucide-react";
 import { useGetTask } from "../_hooks";
+import { SubTaskItem } from "./task-sub-tasks-item";
 
 export function TaskSubTasks({ taskUuid }: { taskUuid: string }) {
   const { data, isLoading } = useGetTask(taskUuid);
-  const { hasPermission } = usePermissions();
   const task = data?.result;
 
   if (isLoading) return <Skeleton className="h-64 w-full" />;

@@ -45,7 +45,7 @@ const fadeVariants = {
 
 const transition = {
   duration: 0.3,
-  ease: "easeInOut",
+  ease: "easeInOut" as const,
 };
 
 export function OtpForm({
@@ -86,7 +86,7 @@ export function OtpForm({
                 <FormItem>
                   <div className="flex items-center gap-2 justify-between">
                     <FormLabel>OTP</FormLabel>
-                    <OtpTimer email={userEmail} onResend={onResendOtp} />
+                    <OtpTimer onResend={onResendOtp} />
                   </div>
                   <FormControl>
                     <InputOTP maxLength={6} {...field}>

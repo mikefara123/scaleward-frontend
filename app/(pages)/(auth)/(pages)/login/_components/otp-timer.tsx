@@ -6,11 +6,10 @@ import { useEffect, useState } from "react";
 import { useSendOtp } from "../_hooks";
 
 type OtpTimerProps = {
-  email: string;
   onResend: () => void;
 };
 
-export function OtpTimer({ email, onResend }: OtpTimerProps) {
+export function OtpTimer({ onResend }: OtpTimerProps) {
   const [remainingTime, setRemainingTime] = useState(
     parseInt(CookieStore.get("otp_duration_as_seconds") || "0") || 0
   );

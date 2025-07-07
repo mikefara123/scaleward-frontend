@@ -11,7 +11,7 @@ import { routes } from "@constants/routes";
 import { CheckCircle2, Circle } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useGetOnboardingStatus } from "../_hooks/useGetOnboardingStatus";
 import { NextStepButton } from "./next-step-button";
 
@@ -76,28 +76,30 @@ export function OnboardingStatusBar() {
   const router = useRouter();
 
   // Define steps here so we can use them in useEffect
-  const steps: Step[] = data?.result
-    ? [
-        {
-          id: 1,
-          title: "Create project",
-          link: routes.onboarding.ai,
-          completed: data.result.onboarding_steps.has_project,
-        },
-        {
-          id: 2,
-          title: "Add source code",
-          link: routes.onboarding.sourceCode,
-          completed: data.result.onboarding_steps.is_source_code_added,
-        },
-        {
-          id: 3,
-          title: "Add payment method",
-          link: routes.onboarding.paymentMethod,
-          completed: data.result.onboarding_steps.is_payment_method_added,
-        },
-      ]
-    : [];
+  const steps: Step[] = useMemo(() => {
+    return data?.result
+      ? [
+          {
+            id: 1,
+            title: "Create project",
+            link: routes.onboarding.ai,
+            completed: data.result.onboarding_steps.has_project,
+          },
+          {
+            id: 2,
+            title: "Add source code",
+            link: routes.onboarding.sourceCode,
+            completed: data.result.onboarding_steps.is_source_code_added,
+          },
+          {
+            id: 3,
+            title: "Add payment method",
+            link: routes.onboarding.paymentMethod,
+            completed: data.result.onboarding_steps.is_payment_method_added,
+          },
+        ]
+      : [];
+  }, [data?.result]);
 
   // Check if the user is trying to access a step they shouldn't
   useEffect(() => {

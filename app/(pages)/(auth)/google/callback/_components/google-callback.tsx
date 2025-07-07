@@ -13,12 +13,7 @@ export function GoogleCallback() {
   const code = searchParams.get("code");
   const router = useRouter();
 
-  const {
-    mutateAsync: googleCallback,
-    isSuccess,
-    error,
-    isPending,
-  } = useGoogleCallback();
+  const { mutateAsync: googleCallback, isSuccess, error } = useGoogleCallback();
 
   useEffect(() => {
     if (code) {

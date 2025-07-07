@@ -1,13 +1,13 @@
-import { useMutation } from "@tanstack/react-query";
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
-import queryKeys from "@services/query-keys";
 import { getQueryClient } from "@services/get-query-client";
+import queryKeys from "@services/query-keys";
 import { useProjectStore } from "@store/useProjectStore";
-import { Response } from "@types";
+import { useMutation } from "@tanstack/react-query";
 import { Task, UpdateTaskInput } from "@tasks/_types";
-import { toast } from "sonner";
+import { Response } from "@types";
 import { AxiosError } from "axios";
+import { toast } from "sonner";
 
 const formatTaskData = (
   data: Omit<UpdateTaskInput, "uuid" | "project__uuid">
@@ -46,7 +46,7 @@ export const useUpdateTask = () => {
   return useMutation({
     mutationFn: (data: UpdateTaskInput) =>
       updateTask({ ...data, project__uuid: activeProject?.uuid }),
-    onSuccess: (_, variables) => {
+    onSuccess: () => {
       toast.success("Task updated successfully");
       // Invalidate the task list
       queryClient.invalidateQueries({
@@ -63,7 +63,7 @@ export const useUpdateTask = () => {
         queryKey: [queryKeys.tasks.statistics],
       });
     },
-    onError: (error: AxiosError<any>) => {
+    onError: (error: AxiosError<{ detail: string }>) => {
       toast.error(error.response?.data?.detail || "Failed to update task");
       console.error(error);
     },

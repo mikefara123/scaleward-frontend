@@ -19,7 +19,6 @@ import { TaskFilters } from "@tasks/_types";
 import { Status } from "@types";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useGetRequest } from "../_hooks";
 
 export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
   const { activeProject } = useProjectStore();
@@ -31,10 +30,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
     project__uuid: activeProject?.uuid || "",
     request_uuid: requestUuid,
   });
-  const { data: request } = useGetRequest({
-    uuid: requestUuid,
-    project__uuid: activeProject?.uuid as string,
-  });
+
   const { data, isLoading } = useGetTasks(filters);
   const { mutate: updateTask } = useUpdateTask();
 

@@ -39,9 +39,9 @@ function FilterSet<TFilter extends FiltersType>({
 
   useEffect(() => {
     if (debouncedSearchableTerms) {
-      const searchableDebouncedvalues: any = {};
+      const searchableDebouncedvalues: Record<string, string> = {};
       debouncedSearchableTerms.forEach((item) => {
-        searchableDebouncedvalues[item.id] = item.value;
+        searchableDebouncedvalues[item.id as string] = item.value as string;
       });
 
       setFilters((prev) => {

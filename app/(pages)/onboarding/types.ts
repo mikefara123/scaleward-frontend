@@ -2,7 +2,7 @@ import { Project } from "@projects/_types";
 
 export type Message = {
   message: string;
-  metadata: any;
+  metadata: OnboardingMetaData;
   timestamp: string;
   type: "chat_message";
   user_info: {

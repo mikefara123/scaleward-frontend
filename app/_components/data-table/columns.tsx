@@ -1,6 +1,11 @@
 "use client";
 
-import { Assignees, PriorityBadge, StatusBadge, TypeBadge } from "@constants/task-and-request";
+import {
+  Assignees,
+  PriorityBadge,
+  StatusBadge,
+  TypeBadge,
+} from "@constants/task-and-request";
 import { Request } from "@requests/_types";
 import { ColumnDef } from "@tanstack/react-table";
 import { Task } from "@tasks/_types";
@@ -11,7 +16,7 @@ import { DataTableColumnHeader } from "./data-table-column-header";
 const formatDate = (dateString: string) => {
   try {
     return format(new Date(dateString), "MMM dd, yyyy");
-  } catch (error) {
+  } catch {
     return "N/A";
   }
 };

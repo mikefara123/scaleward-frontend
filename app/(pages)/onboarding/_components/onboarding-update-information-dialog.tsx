@@ -21,7 +21,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useUpdateProfile } from "@profile/_hooks";
 import queryKeys from "@services/query-keys";
 import { useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { isValidPhoneNumber } from "react-phone-number-input";
 import { toast } from "sonner";
@@ -46,7 +45,6 @@ type FormData = z.infer<typeof schema>;
 const OnboardingUpdateInformation = () => {
   const { mutateAsync: updateProfile, isPending } = useUpdateProfile();
   const queryClient = useQueryClient();
-  const [isTermsDialogOpen, setIsTermsDialogOpen] = useState(false);
   const form = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
