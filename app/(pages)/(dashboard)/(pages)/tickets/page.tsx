@@ -13,11 +13,18 @@ export const metadata: Metadata = {
     "issue tracking",
     "technical support",
   ],
+  alternates: {
+    canonical: "/tickets",
+  },
 };
 
 export default function TicketsPage() {
   return (
-    <PagesLayout className="gap-4">
+    <PagesLayout
+      title="Support Tickets"
+      className="@container"
+      headerActions={<></>}
+    >
       <TicketContainer />
     </PagesLayout>
   );

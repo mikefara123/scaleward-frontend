@@ -24,6 +24,9 @@ export async function generateMetadata({
       "request timeline",
       "attachments",
     ],
+    alternates: {
+      canonical: `/requests/${uuid}`,
+    },
   };
 }
 

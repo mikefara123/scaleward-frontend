@@ -1,0 +1,45 @@
+User-agent: *
+
+# Disallow private dashboard pages
+Disallow: /billing
+Disallow: /profile  
+Disallow: /projects
+Disallow: /requests
+Disallow: /tasks
+Disallow: /tickets
+
+# Disallow authentication pages
+Disallow: /login
+Disallow: /auth/*
+Disallow: /google/*
+
+# Disallow onboarding pages (private user flow)
+Disallow: /onboarding
+Disallow: /onboarding/*
+
+# Disallow API routes
+Disallow: /api/*
+
+# Disallow admin or internal pages
+Disallow: /_next/
+Disallow: /_error
+Disallow: /404
+Disallow: /500
+
+# Allow static assets
+Allow: /favicon.ico
+Allow: /logo/*
+Allow: /*.css
+Allow: /*.js
+Allow: /*.png
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.gif
+Allow: /*.svg
+Allow: /*.webp
+
+# Sitemap location
+Sitemap: https://scaleward.ai/sitemap.xml
+
+# Crawl delay (optional - adjust based on your server capacity)
+Crawl-delay: 1 

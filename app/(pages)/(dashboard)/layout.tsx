@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     "team collaboration",
     "scaleward",
   ],
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function DashboardLayout({

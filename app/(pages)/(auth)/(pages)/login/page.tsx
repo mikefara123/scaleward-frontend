@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     "project management",
     "scaleward",
   ],
+  alternates: {
+    canonical: "/login",
+  },
 };
 
 export default function LoginPage() {

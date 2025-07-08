@@ -23,6 +23,9 @@ export async function generateMetadata({
       "task timeline",
       "project tasks",
     ],
+    alternates: {
+      canonical: `/tasks/${uuid}`,
+    },
   };
 }
 
