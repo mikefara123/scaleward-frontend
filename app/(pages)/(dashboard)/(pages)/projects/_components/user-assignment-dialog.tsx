@@ -49,8 +49,8 @@ import {
 import { AssignedUserForm, AssignedUserRole } from "../_types";
 
 const schema = z.object({
-  user: z.string().min(1, ""),
-  user_role: z.string().min(1, ""),
+  user: z.string().min(1, { error: "" }),
+  user_role: z.string().min(1, { error: "" }),
 });
 
 const UserAssignment = ({

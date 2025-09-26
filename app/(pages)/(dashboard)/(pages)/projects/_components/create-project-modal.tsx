@@ -29,12 +29,14 @@ import { CreateProjectFormData } from "../_types";
 const schema = z.object({
   name: z
     .string()
-    .min(1, "Name must be at least one character")
-    .max(255, "Name must be less than 255 characters"),
+    .min(1, { error: "Name must be at least one character" })
+    .max(255, { error: "Name must be less than 255 characters" }),
   software_introduction: z
     .string()
-    .min(2, "Software introduction is required")
-    .max(1000, "Software introduction must be less than 1000 characters"),
+    .min(2, { error: "Software introduction is required" })
+    .max(1000, {
+      error: "Software introduction must be less than 1000 characters",
+    }),
 });
 
 export const CreateProjectModal = () => {

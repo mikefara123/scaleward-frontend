@@ -21,7 +21,7 @@ export type SendOtpResponse = {
 
 // Define validation schema - only email required
 const loginSchema = z.object({
-  email: z.string().email({ message: "Invalid email address" }),
+  email: z.string().email({ error: "Invalid email address" }),
 });
 
 export async function POST(request: NextRequest) {

@@ -37,8 +37,8 @@ import { z } from "zod";
 const createTaskFormSchema = z.object({
   title: z
     .string()
-    .min(1, "Title must be at least one character")
-    .max(255, "Title must be less than 255 characters"),
+    .min(1, { error: "Title must be at least one character" })
+    .max(255, { error: "Title must be less than 255 characters" }),
   description: z.string().optional(),
   priority: z.enum(["low", "medium", "high", "critical"] as const),
   task_status: z.enum([

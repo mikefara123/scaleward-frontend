@@ -30,13 +30,13 @@ import { PrivacyAndPolicyDialog } from "./privacy-and-policy-dialog";
 import { TermsAndConditionsDialog } from "./terms-and-conditions-dialog";
 
 const schema = z.object({
-  first_name: z.string().min(1, { message: "First name is required" }),
-  last_name: z.string().min(1, { message: "Last name is required" }),
+  first_name: z.string().min(1, { error: "First name is required" }),
+  last_name: z.string().min(1, { error: "Last name is required" }),
   phone_number: z
     .string()
-    .refine(isValidPhoneNumber, { message: "Invalid phone number" }),
+    .refine(isValidPhoneNumber, { error: "Invalid phone number" }),
   accepted_terms_and_conditions: z.boolean().refine((val) => val === true, {
-    message: "You must accept the terms and privacy policy",
+    error: "You must accept the terms and privacy policy",
   }),
 });
 

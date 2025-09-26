@@ -40,8 +40,8 @@ const ACCEPTED_IMAGE_TYPES = [
 ];
 
 const profileFormSchema = z.object({
-  first_name: z.string().min(1, "First name is required"),
-  last_name: z.string().min(1, "Last name is required"),
+  first_name: z.string().min(1, { error: "First name is required" }),
+  last_name: z.string().min(1, { error: "Last name is required" }),
   bio: z.string().optional(),
   street_address: z.string().optional(),
   city: z.string().optional(),
@@ -49,7 +49,7 @@ const profileFormSchema = z.object({
   postal_code: z.string().optional(),
   phone_number: z
     .string()
-    .refine(isValidPhoneNumber, { message: "Invalid phone number" }),
+    .refine(isValidPhoneNumber, { error: "Invalid phone number" }),
 });
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;

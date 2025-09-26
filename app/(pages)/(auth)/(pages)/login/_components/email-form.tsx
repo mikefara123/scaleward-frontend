@@ -9,8 +9,8 @@ import { SendOtpFormData } from "../_types";
 const sendOtpSchema = z.object({
   email: z
     .string()
-    .min(1, { message: "Email is required" })
-    .email({ message: "Invalid email address" }),
+    .min(1, { error: "Email is required" })
+    .email({ error: "Invalid email address" }),
 });
 
 type EmailFormProps = {

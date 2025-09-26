@@ -20,7 +20,7 @@ import { VerifyOtpFormData } from "../_types";
 import { OtpTimer } from "./otp-timer";
 
 const verifyOtpSchema = z.object({
-  otp: z.string().length(6, { message: "OTP must be 6 characters" }),
+  otp: z.string().length(6, { error: "OTP must be 6 characters" }),
 });
 
 type OtpFormProps = {

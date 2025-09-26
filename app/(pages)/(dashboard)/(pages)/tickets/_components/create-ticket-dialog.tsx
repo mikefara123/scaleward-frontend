@@ -1,13 +1,5 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { PlusIcon, PaperclipIcon, XIcon } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useCreateTicket } from "../_hooks";
-import { CreateTicket } from "../_types";
-import { cn } from "@lib/utils";
 import {
   Button,
   Dialog,
@@ -21,17 +13,25 @@ import {
   Label,
   Textarea,
 } from "@components/ui";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { cn } from "@lib/utils";
+import { PaperclipIcon, PlusIcon, XIcon } from "lucide-react";
+import { useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { useCreateTicket } from "../_hooks";
+import { CreateTicket } from "../_types";
 
 // Define the validation schema with Zod
 const ticketFormSchema = z.object({
   subject: z
     .string()
-    .min(1, "Subject must be at least one character")
-    .max(255, "Subject must be less than 255 characters"),
+    .min(1, { error: "Subject must be at least one character" })
+    .max(255, { error: "Subject must be less than 255 characters" }),
   content: z
     .string()
-    .min(1, "Content is required")
-    .max(5000, "Content must be less than 5000 characters"),
+    .min(1, { error: "Content is required" })
+    .max(5000, { error: "Content must be less than 5000 characters" }),
 });
 
 // Type for the form values

@@ -1,16 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { PlusIcon } from "lucide-react";
-import { toast } from "sonner";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useCreateRequest } from "../_hooks";
-import { Request } from "../_types";
-import { useProjectStore } from "@store/useProjectStore";
-import { usePermissions } from "@lib/permissions";
-import { cn } from "@lib/utils";
 import {
   Button,
   Dialog,
@@ -30,12 +19,23 @@ import {
   Textarea,
 } from "@components/ui";
 import { priorities } from "@constants/task-and-request";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { usePermissions } from "@lib/permissions";
+import { cn } from "@lib/utils";
+import { useProjectStore } from "@store/useProjectStore";
+import { PlusIcon } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
+import { useCreateRequest } from "../_hooks";
+import { Request } from "../_types";
 // Define the validation schema with Zod
 const requestFormSchema = z.object({
   title: z
     .string()
-    .min(1, "Title must be at least one character")
-    .max(255, "Title must be less than 255 characters"),
+    .min(1, { error: "Title must be at least one character" })
+    .max(255, { error: "Title must be less than 255 characters" }),
   description: z.string(),
   priority: z.enum(["low", "medium", "high", "critical"] as const),
 });

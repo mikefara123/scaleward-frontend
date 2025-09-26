@@ -26,18 +26,18 @@ import { useAddCollaborator, useGetSourceCodeConnections } from "../_hooks";
 
 const repositoryUrlSchema = z
   .string()
-  .url("Please enter a valid URL")
+  .url({ error: "Please enter a valid URL" })
   .refine((url) => url.startsWith("https://github.com/"), {
-    message: "URL must be a GitHub repository",
+    error: "URL must be a GitHub repository",
   })
   .refine((url) => /https:\/\/github\.com\/[\w-]+\/[\w.-]+\/?$/.test(url), {
-    message: "URL must follow the format: https://github.com/username/repo",
+    error: "URL must follow the format: https://github.com/username/repo",
   });
 
 const formSchema = z.object({
   repositoryUrls: z
     .array(repositoryUrlSchema)
-    .min(1, "At least one repository is required"),
+    .min(1, { error: "At least one repository is required" }),
 });
 
 type FormValues = z.infer<typeof formSchema>;

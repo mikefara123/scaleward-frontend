@@ -1,11 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Edit } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { useProjectStore } from "@store/useProjectStore";
 import {
   Button,
   Dialog,
@@ -24,16 +18,22 @@ import {
   SelectValue,
   Textarea,
 } from "@components/ui";
-import { statuses, priorities, types } from "@constants/task-and-request";
+import { priorities, statuses, types } from "@constants/task-and-request";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useProjectStore } from "@store/useProjectStore";
 import { useUpdateTask } from "@tasks/_hooks";
 import { Task } from "@tasks/_types";
+import { Edit } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 // Define the validation schema with Zod
 const updateTaskFormSchema = z.object({
   title: z
     .string()
-    .min(1, "Title must be at least one character")
-    .max(255, "Title must be less than 255 characters"),
+    .min(1, { error: "Title must be at least one character" })
+    .max(255, { error: "Title must be less than 255 characters" }),
   description: z.string().optional(),
   priority: z.enum(["low", "medium", "high", "critical"] as const),
   task_status: z.enum([

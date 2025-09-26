@@ -1,15 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Edit, Pencil } from "lucide-react";
-import { toast } from "sonner";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Request, UpdateRequestInput } from "@requests/_types";
-import { useUpdateRequest } from "@requests/_hooks";
-import { useProjectStore } from "@store/useProjectStore";
-import { cn } from "@lib/utils";
 import {
   Button,
   Dialog,
@@ -28,16 +18,26 @@ import {
   SelectValue,
   Textarea,
 } from "@components/ui";
+import { priorities, statuses, types } from "@constants/task-and-request";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useIsMobile } from "@hooks/use-mobile";
-import { statuses, priorities, types } from "@constants/task-and-request";
 import { usePermissions } from "@lib/permissions";
+import { cn } from "@lib/utils";
+import { useUpdateRequest } from "@requests/_hooks";
+import { Request, UpdateRequestInput } from "@requests/_types";
+import { useProjectStore } from "@store/useProjectStore";
+import { Edit, Pencil } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { z } from "zod";
 
 // Define the validation schema with Zod
 const updateRequestFormSchema = z.object({
   title: z
     .string()
-    .min(1, "Title must be at least one character")
-    .max(255, "Title must be less than 255 characters"),
+    .min(1, { error: "Title must be at least one character" })
+    .max(255, { error: "Title must be less than 255 characters" }),
   description: z.string().optional(),
   priority: z.enum(["low", "medium", "high", "critical"] as const),
   status: z.enum([

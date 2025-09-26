@@ -16,8 +16,8 @@ type VerifyOtpResponse = {
 };
 // Define validation schema for OTP verification
 const verifyOtpSchema = z.object({
-  email: z.string().email({ message: "Invalid email address" }),
-  otp: z.string().min(1, { message: "OTP is required" }),
+  email: z.string().email({ error: "Invalid email address" }),
+  otp: z.string().min(1, { error: "OTP is required" }),
 });
 
 export async function POST(request: NextRequest) {
