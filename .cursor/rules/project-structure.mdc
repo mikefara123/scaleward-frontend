@@ -1,8 +1,9 @@
 ---
-description: 
-globs: 
+description:
+globs:
 alwaysApply: true
 ---
+
 # Project Structure
 
 This is a Next.js application with TypeScript, following a structured organization pattern.
@@ -19,17 +20,19 @@ This is a Next.js application with TypeScript, following a structured organizati
 The app directory follows a specific organization:
 
 - **Route Groups**:
-  - [(auth)](mdc:app/(auth)): Authentication-related pages (login, verify-otp)
-  - [(dashboard)](mdc:app/(dashboard)): Main application features (projects, tasks, etc.)
-  - [(landing)](mdc:app/(landing)): Public-facing pages (packages, checkout)
+
+  - [(auth)](<mdc:app/(auth)>): Authentication-related pages (login, verify-otp)
+  - [(dashboard)](<mdc:app/(dashboard)>): Main application features (projects, tasks, etc.)
+  - [(landing)](<mdc:app/(landing)>): Public-facing pages (packages, checkout)
 
 - **Shared Components and Utilities**:
-  - [_components](mdc:app/_components): Reusable UI components
-  - [_hooks](mdc:app/_hooks): Custom React hooks
-  - [_lib](mdc:app/_lib): Utility functions and libraries
-  - [_services](mdc:app/_services): API service functions
-  - [_store](mdc:app/_store): State management (Zustand)
-  - [_types](mdc:app/_types): TypeScript type definitions
+
+  - [\_components](mdc:app/_components): Reusable UI components
+  - [\_hooks](mdc:app/_hooks): Custom React hooks
+  - [\_lib](mdc:app/_lib): Utility functions and libraries
+  - [\_services](mdc:app/_services): API service functions
+  - [\_store](mdc:app/_store): State management (Zustand)
+  - [\_types](mdc:app/_types): TypeScript type definitions
 
 - **API Routes**:
   - [api](mdc:app/api): Backend API endpoints

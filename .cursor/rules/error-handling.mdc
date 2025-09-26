@@ -1,8 +1,9 @@
 ---
-description: 
-globs: 
+description:
+globs:
 alwaysApply: true
 ---
+
 # Error Handling
 
 ## General Principles
@@ -33,7 +34,7 @@ alwaysApply: true
 
 - Implement error boundaries for unexpected errors
 - Design clear error states for components
-- Provide actionable error messages 
+- Provide actionable error messages
 - Include retry/refresh functionality where appropriate
 - Handle loading, empty, and error states consistently
 

@@ -1,0 +1,461 @@
+---
+description: Semantic commit message conventions for consistent version control
+globs:
+alwaysApply: true
+---
+
+# Semantic Commit Message Conventions
+
+## Commit Message Format
+
+All commit messages MUST follow this structure:
+
+```
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+### Basic Examples
+
+```
+feat(auth): add user authentication system
+fix(dashboard): resolve chart rendering issue
+docs(api): update endpoint documentation
+```
+
+## Commit Types
+
+### **feat** - New Features
+
+- Adding new functionality
+- New components, pages, or features
+- API endpoint additions
+
+```bash
+feat(dashboard): add team management page
+feat(api): implement user registration endpoint
+feat(ui): create data table component
+```
+
+### **fix** - Bug Fixes
+
+- Fixing existing functionality
+- Resolving errors or issues
+- Performance improvements that fix problems
+
+```bash
+fix(auth): resolve login redirect loop
+fix(ui): correct button styling on mobile
+fix(api): handle null user data gracefully
+```
+
+### **docs** - Documentation
+
+- Documentation changes only
+- README updates
+- Code comments
+- API documentation
+
+```bash
+docs(readme): update installation instructions
+docs(api): add authentication flow documentation
+docs(hooks): document data fetching patterns
+```
+
+### **style** - Code Style & Formatting
+
+- Code formatting changes
+- Missing semicolons
+- White-space changes
+- ESLint/Prettier fixes
+
+```bash
+style(components): fix code formatting
+style(api): remove trailing whitespace
+style(global): apply prettier formatting
+```
+
+### **refactor** - Code Refactoring
+
+- Code changes that neither fix bugs nor add features
+- Improving code structure
+- Renaming variables/functions
+
+```bash
+refactor(auth): extract authentication logic
+refactor(hooks): simplify data fetching hooks
+refactor(utils): reorganize helper functions
+```
+
+### **perf** - Performance Improvements
+
+- Code changes that improve performance
+- Optimization without changing functionality
+
+```bash
+perf(dashboard): optimize chart rendering
+perf(api): reduce database query complexity
+perf(ui): implement component memoization
+```
+
+### **test** - Tests
+
+- Adding missing tests
+- Correcting existing tests
+- Test-related changes only
+
+```bash
+test(auth): add user login test cases
+test(api): implement endpoint integration tests
+test(components): add unit tests for forms
+```
+
+### **build** - Build System
+
+- Changes to build process
+- Dependencies
+- CI/CD configurations
+
+```bash
+build(deps): update react to v18.3.0
+build(ci): add automated testing pipeline
+build(webpack): optimize bundle configuration
+```
+
+### **ci** - Continuous Integration
+
+- CI configuration changes
+- Pipeline modifications
+- Deployment scripts
+
+```bash
+ci(github): update workflow for automated deployment
+ci(docker): optimize container build process
+ci(testing): add parallel test execution
+```
+
+### **chore** - Maintenance Tasks
+
+- Routine tasks
+- Configuration updates
+- Tool-related changes
+
+```bash
+chore(config): update ESLint rules
+chore(deps): upgrade development dependencies
+chore(scripts): add database migration script
+```
+
+### **revert** - Reverting Changes
+
+- Reverting previous commits
+- Rolling back changes
+
+```bash
+revert: feat(auth): add social login feature
+
+This reverts commit 667ecc1654a317a13331b17617d973392f415f02.
+```
+
+## Scope Guidelines
+
+### Common Scopes by Area
+
+**Frontend/UI:**
+
+- `ui` - General UI components
+- `components` - Specific component changes
+- `pages` - Page-level changes
+- `styles` - Styling and CSS
+- `forms` - Form-related changes
+
+**Backend/API:**
+
+- `api` - API endpoints and routes
+- `auth` - Authentication and authorization
+- `db` - Database changes
+- `middleware` - Request/response middleware
+
+**Features:**
+
+- `dashboard` - Dashboard-related changes
+- `teams` - Team management features
+- `projects` - Project management features
+- `billing` - Billing and payments
+- `notifications` - Notification system
+
+**Infrastructure:**
+
+- `config` - Configuration changes
+- `deps` - Dependencies
+- `deployment` - Deployment-related
+- `security` - Security improvements
+
+**Documentation:**
+
+- `readme` - README files
+- `docs` - General documentation
+- `api-docs` - API documentation
+- `guides` - User/developer guides
+
+## Breaking Changes
+
+For commits that introduce breaking changes, add `!` after the type/scope:
+
+```bash
+feat(api)!: change user authentication response format
+
+BREAKING CHANGE: The authentication endpoint now returns user data
+in a different format. Update client applications accordingly.
+
+Before: { user: { id, name } }
+After: { userData: { userId, userName } }
+```
+
+## Commit Message Rules
+
+### **Subject Line (Description)**
+
+- Use imperative mood ("add" not "added" or "adds")
+- Don't capitalize first letter
+- No period at the end
+- Maximum 50 characters
+- Be concise but descriptive
+
+✅ **Good Examples:**
+
+```bash
+feat(auth): add password reset functionality
+fix(ui): resolve mobile navigation collapse issue
+docs(api): update authentication endpoints
+```
+
+❌ **Bad Examples:**
+
+```bash
+feat(auth): Added password reset functionality  # Wrong tense
+Fix(ui): Resolve mobile navigation.             # Capitalized, period
+docs: updated some docs                         # Too vague
+feat(auth): implement comprehensive password reset functionality with email verification and security token generation # Too long
+```
+
+### **Body (Optional)**
+
+- Explain what and why, not how
+- Wrap at 72 characters
+- Separate from subject with blank line
+- Use bullet points for multiple changes
+
+```bash
+feat(dashboard): add real-time notifications
+
+- Implement WebSocket connection for live updates
+- Add notification badge to header
+- Create dismissible notification component
+- Update user preferences to control notifications
+
+This feature improves user engagement by providing instant
+feedback on important system events and team activities.
+```
+
+### **Footer (Optional)**
+
+- Reference issues/tickets
+- Note breaking changes
+- Co-authored commits
+
+```bash
+fix(api): resolve user data validation error
+
+Fixes #123
+Closes #456
+Co-authored-by: Jane Doe <jane@example.com>
+```
+
+## Workflow Integration
+
+### **Development Workflow**
+
+1. **Feature Development:**
+
+```bash
+git commit -m "feat(teams): add team member invitation system"
+```
+
+2. **Bug Fixes:**
+
+```bash
+git commit -m "fix(dashboard): resolve chart data loading issue"
+```
+
+3. **Documentation Updates:**
+
+```bash
+git commit -m "docs(api): add team management endpoint documentation"
+```
+
+4. **Code Maintenance:**
+
+```bash
+git commit -m "refactor(hooks): simplify data fetching logic"
+```
+
+### **Multi-commit Features**
+
+For larger features spanning multiple commits:
+
+```bash
+# Initial setup
+feat(teams): add basic team structure and types
+
+# Add functionality
+feat(teams): implement team creation and validation
+
+# Add UI components
+feat(teams): create team management interface
+
+# Add tests
+test(teams): add comprehensive team functionality tests
+
+# Documentation
+docs(teams): document team management features
+```
+
+## Tools Integration
+
+### **Commitizen Setup**
+
+```bash
+# Install commitizen for interactive commits
+pnpm add -D commitizen cz-conventional-changelog
+
+# Add to package.json
+{
+  "scripts": {
+    "commit": "git-cz"
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
+  }
+}
+
+# Usage
+pnpm run commit
+```
+
+### **Commit Linting**
+
+```bash
+# Install commit linting
+pnpm add -D @commitlint/cli @commitlint/config-conventional
+
+# Add commitlint.config.js
+module.exports = { extends: ['@commitlint/config-conventional'] };
+
+# Add to package.json
+{
+  "husky": {
+    "hooks": {
+      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
+    }
+  }
+}
+```
+
+## Benefits
+
+### **Automatic Changelog Generation**
+
+- Tools can parse semantic commits to generate changelogs
+- Clear release notes for stakeholders
+- Version bumping automation
+
+### **Better Code Review**
+
+- Clear understanding of change impact
+- Easy filtering by change type
+- Consistent review expectations
+
+### **Project Management**
+
+- Link commits to issues/tickets
+- Track feature development progress
+- Identify bug fix patterns
+
+### **Team Collaboration**
+
+- Consistent communication standard
+- Clear commit history navigation
+- Easier debugging and rollbacks
+
+## Examples by Scenario
+
+### **New Feature Implementation**
+
+```bash
+# Planning phase
+docs(teams): add team management requirements
+
+# Initial setup
+feat(teams): add team data models and types
+
+# Backend implementation
+feat(api): implement team CRUD endpoints
+
+# Frontend implementation
+feat(ui): create team management interface
+
+# Integration
+feat(teams): integrate team management with dashboard
+
+# Testing
+test(teams): add unit and integration tests
+
+# Documentation
+docs(teams): document team management API and usage
+```
+
+### **Bug Fix Process**
+
+```bash
+# Investigation
+docs(issue): document cart calculation bug reproduction
+
+# Fix implementation
+fix(cart): resolve tax calculation rounding error
+
+# Testing
+test(cart): add tax calculation edge case tests
+
+# Documentation update
+docs(api): clarify tax calculation behavior
+```
+
+### **Refactoring Project**
+
+```bash
+# Planning
+docs(refactor): outline authentication system improvements
+
+# Code restructure
+refactor(auth): extract authentication utilities
+
+# Performance improvements
+perf(auth): optimize token validation
+
+# Update dependencies
+refactor(auth): migrate to new authentication library
+
+# Testing
+test(auth): update tests for refactored authentication
+
+# Documentation
+docs(auth): update authentication flow documentation
+```
+
+This semantic commit convention ensures clear, consistent, and meaningful commit history that supports automated tooling, better collaboration, and efficient project management.

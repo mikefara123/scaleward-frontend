@@ -1,0 +1,303 @@
+---
+description: Task implementation workflow with documentation requirements for complex features
+globs:
+alwaysApply: true
+---
+
+# Task Implementation Guidelines
+
+## Task Classification
+
+### **Big Tasks** (Documentation Required)
+
+Big tasks are complex features or changes that require careful planning and documentation **BEFORE** implementation begins.
+
+#### **Criteria for Big Tasks:**
+
+**Always Document:**
+
+- **New features** that add significant functionality
+- **Major refactoring** that affects multiple components/files
+- **Architecture changes** that impact project structure
+- **New pages or routes** being added to the application
+- **API integrations** or external service implementations
+- **Authentication/authorization** changes
+- **Database schema changes** or major data flow modifications
+- **Performance optimization** initiatives
+- **Security implementations** or updates
+- **Multi-component features** that span across different parts of the app
+- **Breaking changes** that affect existing functionality
+
+#### **Documentation Requirements for Big Tasks:**
+
+**MANDATORY**: Create documentation in `_documents/` folder before starting implementation.
+
+**File Naming Convention:**
+
+```
+_documents/[task-name].md
+```
+
+- Use lowercase with dashes (e.g., `user-authentication-system.md`)
+- Be descriptive and specific
+- Avoid generic names like `feature.md` or `update.md`
+
+**Required Document Sections:**
+
+```markdown
+# [Task Title]
+
+## Overview
+
+Brief description of what needs to be implemented and why.
+
+## Requirements
+
+- Functional requirements (what the feature should do)
+- Technical requirements (performance, compatibility, etc.)
+- Business requirements (user stories, acceptance criteria)
+
+## Technical Approach
+
+- Architecture decisions
+- Key components/files to be created or modified
+- Dependencies or integrations needed
+- Database changes (if applicable)
+
+## Implementation Plan
+
+1. Step-by-step breakdown of implementation
+2. Order of development (what depends on what)
+3. Testing strategy
+4. Deployment considerations
+
+## Acceptance Criteria
+
+- Clear, testable criteria for when the task is complete
+- User experience expectations
+- Performance benchmarks (if applicable)
+
+## Risks & Considerations
+
+- Potential challenges or blockers
+- Alternative approaches considered
+- Impact on existing functionality
+```
+
+#### **Big Task Workflow:**
+
+1. **Planning Phase**
+
+   ```bash
+   # Create documentation first
+   touch _documents/[task-name].md
+   # Fill out all required sections
+   # Review with team if needed
+   ```
+
+2. **Implementation Phase**
+
+   ```bash
+   # Start implementation following the documented plan
+   # Update documentation if approach changes significantly
+   # Reference documentation file in commit messages
+   ```
+
+3. **Completion Phase**
+   ```bash
+   # Add "Implementation Results" section to documentation
+   # Move document to _documents/completed/
+   # Update with actual results and deviations
+   ```
+
+### **Small Tasks** (Direct Implementation)
+
+Small tasks are minor changes, updates, or bug fixes that can proceed directly to implementation without formal documentation.
+
+#### **Criteria for Small Tasks:**
+
+**No Documentation Required:**
+
+- **Bug fixes** - regardless of complexity
+- **Small UI tweaks** (color changes, spacing adjustments, text updates)
+- **Typo corrections** in code or documentation
+- **Dependency updates** unless they require code changes
+- **Configuration changes** that don't affect functionality
+- **Style/formatting** improvements
+- **Simple component prop additions** without new functionality
+- **Copy/text content updates**
+- **Single-file modifications** that don't affect other components
+- **Performance optimizations** that don't change functionality
+- **Accessibility improvements** to existing components
+
+#### **Small Task Workflow:**
+
+1. **Direct Implementation**
+
+   ```bash
+   # Identify the issue or improvement needed
+   # Make the necessary changes
+   # Test the changes
+   # Commit with semantic commit message
+   ```
+
+2. **Commit Message Requirements**
+
+   - Follow semantic commit conventions
+   - Be descriptive about what was changed
+   - Include context for why the change was made
+
+   ```bash
+   # Examples:
+   fix(ui): correct button alignment in header
+   style(dashboard): improve spacing between metric cards
+   chore(deps): update react-query to latest version
+   ```
+
+## Implementation Guidelines
+
+### **Before Starting Any Task:**
+
+**Ask These Questions:**
+
+1. Does this task affect multiple files or components?
+2. Will this change impact other developers' work?
+3. Does this introduce new architectural patterns?
+4. Will this take more than 4 hours to implement?
+5. Does this change user workflows or behavior?
+
+**If YES to 2+ questions** → **Big Task** (requires documentation)
+**If NO to most questions** → **Small Task** (direct implementation)
+
+### **Documentation Management:**
+
+**Folder Organization:**
+
+```
+_documents/
+├── completed/          # Finished big tasks
+├── in-progress/        # Currently being implemented
+├── planned/            # Documented but not started
+└── README.md          # Documentation guidelines
+```
+
+**Document Lifecycle:**
+
+1. **Planning**: Create in `_documents/`
+2. **Implementation**: Move to `_documents/in-progress/`
+3. **Completion**: Move to `_documents/completed/`
+
+### **Quality Standards:**
+
+#### **For Big Tasks:**
+
+- All requirements clearly defined in documentation
+- Implementation follows documented approach
+- Acceptance criteria met and tested
+- Documentation updated with actual results
+
+#### **For Small Tasks:**
+
+- Changes tested in relevant browsers/devices
+- No unintended side effects introduced
+- Code follows existing patterns and conventions
+- Semantic commit message provides clear context
+
+### **Team Communication:**
+
+#### **Big Tasks:**
+
+- Share documentation with team for review
+- Include documentation link in pull request
+- Update team on any significant deviations from plan
+- Document lessons learned for future tasks
+
+#### **Small Tasks:**
+
+- Communicate context in commit messages
+- Flag any unexpected complications
+- Note any related issues discovered during implementation
+
+## Examples
+
+### **Big Task Examples:**
+
+```bash
+# User Authentication System
+_documents/user-authentication-system.md
+
+# Real-time Chat Feature
+_documents/real-time-chat-implementation.md
+
+# Database Migration to PostgreSQL
+_documents/database-migration-postgresql.md
+
+# Multi-language Support
+_documents/internationalization-implementation.md
+```
+
+### **Small Task Examples:**
+
+```bash
+# Direct implementation with semantic commits
+fix(auth): resolve login button disabled state
+style(sidebar): adjust navigation icon spacing
+chore(config): update ESLint rules for TypeScript
+perf(table): optimize data rendering with useMemo
+```
+
+## Benefits
+
+### **Big Task Documentation:**
+
+- ✅ Clear understanding before starting work
+- ✅ Better estimation and planning
+- ✅ Smoother code reviews
+- ✅ Knowledge transfer and team alignment
+- ✅ Historical record of architectural decisions
+- ✅ Reduced scope creep and requirements drift
+
+### **Small Task Direct Implementation:**
+
+- ⚡ Fast turnaround for minor issues
+- ⚡ Reduced overhead for simple changes
+- ⚡ Quick bug fixes and improvements
+- ⚡ Efficient development workflow
+
+## Integration with Development Workflow
+
+### **Branch Naming:**
+
+**Big Tasks:**
+
+```bash
+feature/user-authentication-system
+refactor/dashboard-component-restructure
+feat/real-time-notifications
+```
+
+**Small Tasks:**
+
+```bash
+fix/login-button-alignment
+style/header-spacing
+chore/update-dependencies
+```
+
+### **Pull Request Requirements:**
+
+**Big Tasks:**
+
+- Include link to documentation
+- Reference acceptance criteria
+- Provide implementation summary
+- Note any deviations from plan
+
+**Small Tasks:**
+
+- Clear description of change
+- Context for why change was needed
+- Screenshots if UI-related
+- Testing notes
+
+This task implementation system ensures that complex features are properly planned while keeping development velocity high for minor changes and bug fixes.

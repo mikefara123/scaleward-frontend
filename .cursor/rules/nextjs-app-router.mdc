@@ -1,8 +1,9 @@
 ---
-description: 
-globs: 
+description:
+globs:
 alwaysApply: true
 ---
+
 # Next.js App Router
 
 ## Route Organization
@@ -25,11 +26,13 @@ alwaysApply: true
 ## Data Fetching
 
 For Server Components:
+
 - Use async/await directly in components
 - Fetch data at the highest level possible
 - Use React cache() for deduplication when appropriate
 
 For Client Components:
+
 - Use React Query hooks for data fetching
 - Implement proper loading and error states
 - Use optimistic updates for better UX

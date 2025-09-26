@@ -1,43 +1,301 @@
 ---
-description: 
-globs: 
+description:
+globs:
 alwaysApply: true
 ---
+
 # UI Components & Styling
+
+## **CRITICAL: Always Use @components/ui Components First**
+
+**MANDATORY RULE**: Before implementing any UI element, ALWAYS check if a component exists in `@components/ui` and use it as the foundation.
+
+### Available @components/ui Components
+
+The project includes these components in `@components/ui`:
+
+#### Core Shadcn UI Components
+
+- `Button` - for all interactive buttons
+- `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` - for card layouts
+- `Input` - for form inputs (text, email, password, etc.)
+- `Textarea` - for multiline text inputs
+- `Label` - for form labels
+- `Form` - for form handling with react-hook-form integration
+- `Select`, `SelectContent`, `SelectItem`, `SelectTrigger`, `SelectValue` - for dropdowns
+- `Checkbox` - for checkboxes
+- `Switch` - for toggle switches
+- `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableCell` - for data tables
+- `Badge` - for status indicators and tags
+- `Avatar` - for user profiles and images
+- `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` - for tab navigation
+- `Dialog` - for modal dialogs
+- `Sheet` - for side panels and drawers
+- `Popover` - for floating content
+- `Tooltip` - for help text and hover information
+- `DropdownMenu` - for action menus
+- `Command` - for command palettes and search
+- `Separator` - for visual dividers
+- `ScrollArea` - for custom scrollbars
+- `Collapsible` - for expandable content
+- `Breadcrumb` - for navigation breadcrumbs
+- `Sidebar` - for navigation sidebars
+- `Calendar` - for date selection
+- `Pagination` - for data pagination
+
+#### Loading & Feedback Components
+
+- `Skeleton` - for loading states and placeholders
+- `Loader` - for loading spinners
+- `Spinner` - for inline loading indicators
+- `Progress` - for progress bars
+- `Sonner` - for toast notifications (using Sonner library)
+
+#### Enhanced Input Components
+
+- `InputOTP` - for one-time password inputs
+- `DropzoneUpload` - for file upload with drag & drop
+
+#### Custom Animated Components
+
+- `AnimatedShinyText` - for animated text effects
+- `AuroraText` - for gradient text animations
+
+#### Background Components
+
+- `InteractiveGridPattern` - for interactive grid backgrounds
+- `Ripple` - for ripple effect backgrounds
+
+#### Prompt Kit Components (AI/Chat)
+
+- `ChatContainer` - for chat interfaces
+- `CodeBlock` - for code syntax highlighting
+- `FileUpload` - for file upload in chat
+- `Markdown` - for markdown rendering
+- `PromptInput` - for AI prompt inputs
+- `PromptMessage` - for chat messages
+- `ResponseStream` - for streaming responses
+- `ScrollButton` - for scroll-to-bottom functionality
+
+#### Typography
+
+- `Typography` - for consistent text styling
+
+### Higher-Level Composite Components
+
+The project also includes these specialized composite components in `@components`:
+
+- `DataTable` - comprehensive data table with sorting, filtering, pagination
+- `KanbanBoard` - drag-and-drop kanban board functionality
+- `Chat` - complete chat system with rooms, messages, file sharing
+- `FilterSet` - advanced filtering components
+- `StatusHistory` - timeline/history display components
+- `DynamicBreadcrumb` - automatic breadcrumb navigation
+- `PhoneNumberInput` - international phone number input
+- `LoadingScreen` - full-screen loading states
+- `CookieConsent` - GDPR cookie consent management
+- `Captcha` - reCAPTCHA integration components
+
+### Usage Rules
+
+1. **Import Pattern**: Always import from `@components/ui` path:
+
+   ```typescript
+   import { Button } from "@components/ui/button";
+   import { Card, CardHeader, CardContent } from "@components/ui/card";
+   import { Sonner } from "@components/ui/sonner";
+   ```
+
+   For composite components:
+
+   ```typescript
+   import { DataTable } from "@components/data-table";
+   import { KanbanBoard } from "@components/kanban-board";
+   import { Chat } from "@components/chat";
+   ```
+
+2. **Check Shadcn Documentation**: When using any @components/ui component, ALWAYS reference the official Shadcn documentation at https://ui.shadcn.com/docs/components/[component-name] for:
+
+   - Proper usage patterns
+   - Available props and variants
+   - Composition patterns
+   - Accessibility guidelines
+   - Code examples
+
+3. **Component Variants**: Use built-in variants when available:
+
+   ```typescript
+   // Button variants
+   <Button variant="default" size="sm">Click me</Button>
+   <Button variant="destructive">Delete</Button>
+   <Button variant="outline">Cancel</Button>
+
+   // Badge variants
+   <Badge variant="default">Active</Badge>
+   <Badge variant="destructive">Error</Badge>
+   ```
+
+4. **Project-Specific Components**: Use specialized components for common patterns:
+
+   ```typescript
+   // Toast notifications
+   import { toast } from "@components/ui/sonner";
+   toast.success("Operation completed!");
+
+   // File uploads
+   import { DropzoneUpload } from "@components/ui/dropzone-upload";
+   <DropzoneUpload onUpload={handleFileUpload} />;
+
+   // Animated text effects
+   import { AnimatedShinyText } from "@components/ui/animated-shiny-text";
+   <AnimatedShinyText>Loading...</AnimatedShinyText>;
+
+   // OTP inputs
+   import {
+     InputOTP,
+     InputOTPGroup,
+     InputOTPSlot,
+   } from "@components/ui/input-otp";
+   <InputOTP maxLength={6}>
+     <InputOTPGroup>
+       <InputOTPSlot index={0} />
+       <InputOTPSlot index={1} />
+       // ...
+     </InputOTPGroup>
+   </InputOTP>;
+
+   // Data tables with full functionality
+   import { DataTable } from "@components/data-table";
+   <DataTable columns={columns} data={data} />;
+
+   // Chat functionality
+   import { Chat } from "@components/chat";
+   <Chat roomId={roomId} />;
+
+   // Kanban boards
+   import { KanbanBoard } from "@components/kanban-board";
+   <KanbanBoard items={items} onUpdate={handleUpdate} />;
+   ```
+
+5. **Composable Components**: Follow Shadcn's composable patterns:
+
+   ```typescript
+   // Card composition
+   <Card>
+     <CardHeader>
+       <CardTitle>Title</CardTitle>
+       <CardDescription>Description</CardDescription>
+     </CardHeader>
+     <CardContent>
+       Content here
+     </CardContent>
+   </Card>
+
+   // Select composition
+   <Select>
+     <SelectTrigger>
+       <SelectValue placeholder="Choose..." />
+     </SelectTrigger>
+     <SelectContent>
+       <SelectItem value="option1">Option 1</SelectItem>
+     </SelectContent>
+   </Select>
+   ```
+
+6. **Custom Styling**: Use `className` prop with Tailwind classes when needed:
+   ```typescript
+   <Button className="w-full bg-blue-600 hover:bg-blue-700">
+     Custom styled button
+   </Button>
+   ```
 
 ## Component Libraries
 
-This project uses a combination of component libraries:
+This project uses:
 
-- [Shadcn UI](mdc:app/_components/ui): For core UI components
-- [Radix UI](mdc:package.json): Primitive UI components 
-- [Tailwind CSS](mdc:tailwind.config.ts): For styling
+- **[Shadcn UI](https://ui.shadcn.com/)**: Primary component library - ALWAYS check this first
+- **[Radix UI](https://www.radix-ui.com/)**: Underlying primitives (used by Shadcn)
+- **[Tailwind CSS](https://tailwindcss.com/)**: Utility-first CSS framework
+- **[Class Variance Authority (CVA)](https://cva.style/)**: For component variants
+- **[Lucide Icons](https://lucide.dev/)**: Icon library
+- **[Sonner](https://sonner.emilkowal.ski/)**: Toast notification library
+- **[React Hook Form](https://react-hook-form.com/)**: Form handling library
+- **[Zod](https://zod.dev/)**: Schema validation library
+
+## Import Aliases
+
+This project uses TypeScript path mapping for clean imports:
+
+- `@components/ui/*` → `./app/_components/ui/*` (Base UI components)
+- `@components/*` → `./app/_components/*` (All components including composite ones)
+- Other aliases: `@lib`, `@hooks`, `@services`, `@types`, etc.
+
+Always use the alias imports instead of relative paths for consistency and maintainability.
+
+## Development Workflow
+
+1. **Design Implementation Process**:
+
+   - Examine the design requirements
+   - First check if suitable higher-level composite components exist in `@components`
+   - Then identify which `@components/ui` components can be used as building blocks
+   - Check Shadcn documentation for usage patterns
+   - Implement using composable component patterns
+   - Apply custom styles with Tailwind only when necessary
+
+2. **Component Selection Priority**:
+
+   - **Priority 1**: Use existing composite components from `@components` (DataTable, Chat, KanbanBoard, etc.)
+   - **Priority 2**: Use base UI components from `@components/ui`
+   - **Priority 3**: Compose multiple `@components/ui` components together
+   - **Priority 4**: Create custom components only when existing components cannot meet the need
+
+3. **Before Creating Custom Components**:
+   - Check if `@components` has a suitable composite component
+   - Check if `@components/ui` has a suitable base component
+   - Check if multiple `@components/ui` components can be composed together
+   - Consider specialized components like AnimatedShinyText, DropzoneUpload, or PromptKit components
+   - Only create new custom components when existing components cannot meet the need
 
 ## Styling Standards
 
-- Use Tailwind CSS for styling components
-- Follow a mobile-first approach for responsive design
-- Use the `class-variance-authority` (cva) for component variations
-- Follow `tailwind-merge` patterns for conditional classes
-- Use semantic color tokens from the theme
+- Use Tailwind CSS for all styling
+- Follow mobile-first responsive design approach
+- Use semantic color tokens from the design system
+- Leverage `cn()` utility function for conditional classes
+- Follow `class-variance-authority` patterns for component variants
+- Use `tailwind-merge` for class deduplication
 
 ## Component Architecture
 
-- Components should be modular and reusable
-- Implement proper loading states and error handling
-- Use the composable component pattern (e.g., Dialog.Root, Dialog.Trigger, Dialog.Content)
-- Ensure accessibility compliance with aria attributes and keyboard navigation
+- Build on top of `@components/ui` components as foundation
+- Use composite components from `@components` for complex functionality
+- Implement proper loading states using `Skeleton`, `Loader`, or `Spinner` from `@components/ui`
+- Use `LoadingScreen` from `@components` for full-page loading states
+- Use composable component patterns (Card.Header, Card.Content, etc.)
+- Leverage specialized components like `DropzoneUpload` for file handling
+- Use `Sonner` for toast notifications instead of creating custom toast systems
+- Ensure accessibility compliance (all `@components/ui` components include proper ARIA attributes)
+- Handle error states with appropriate `@components/ui` components
 
 ## Form Handling
 
-- Use `react-hook-form` for form state management
-- Apply `zod` for form validation
-- Create custom form component wrappers when needed
+- Use `Input`, `Textarea`, `Label`, `Checkbox`, `Switch`, `Select` from `@components/ui` for form elements
+- Use `Form` component from `@components/ui` for react-hook-form integration
+- Use `InputOTP` for one-time password inputs
+- Use `PhoneNumberInput` from `@components` for international phone numbers
+- Use `DropzoneUpload` from `@components/ui` for file uploads with drag & drop
+- Apply `react-hook-form` for form state management
+- Use `zod` for form validation
+- Leverage `@components/ui` form components for consistent styling and behavior
 
 ## Performance Optimization
 
-- Optimize images with proper sizing and WebP format
+- `@components/ui` components are already optimized for performance
+- Use `Skeleton` from `@components/ui` for loading placeholders
+- Use `Loader` or `Spinner` from `@components/ui` for inline loading indicators
+- Use `LoadingScreen` from `@components` for full-page loading states
 - Implement lazy loading for non-critical components
-- Minimize client-side JavaScript
 - Use proper keys for lists to avoid unnecessary re-renders
-- Optimize Web Vitals (LCP, CLS, FID)
+- Optimize images with Next.js Image component
+- Leverage composite components like `DataTable` and `KanbanBoard` for complex UI patterns instead of building from scratch
