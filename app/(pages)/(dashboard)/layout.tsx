@@ -5,7 +5,6 @@ import { ThemeProvider } from "@components/theme-provider";
 import { SidebarInset, SidebarProvider } from "@components/ui";
 import { Header } from "@layouts/header";
 import { SidebarLeft, SidebarRight } from "@layouts/sidebar";
-import { OnboardingStoreInitializer } from "@store/OnboardingStoreInitializer";
 import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
 import { Metadata } from "next";
 
@@ -42,7 +41,7 @@ export default function DashboardLayout({
         <SidebarProvider className="flex flex-col" defaultOpen={false}>
           <CookieConsent variant="small" />
           <ProjectStoreInitializer />
-          <OnboardingStoreInitializer />
+          {/* <OnboardingStoreInitializer /> */}
           <NoCreditAlert />
           <Header />
           <div className="flex flex-1">
