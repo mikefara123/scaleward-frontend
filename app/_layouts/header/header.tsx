@@ -3,6 +3,7 @@
 import { FolderCode } from "lucide-react";
 
 import { ChatSidebarTrigger } from "@/app/_components/chat";
+import ChatAiTrigger from "@/app/ai-chat/components/chat-ai-trigger";
 import { LogoWithText } from "@components/layout/_components/logo";
 import { Button, useSidebar } from "@components/ui";
 import { NavUser } from "@layouts/sidebar/nav-user";
@@ -11,13 +12,15 @@ import Link from "next/link";
 type Props = {
   hideProjectSwitch?: boolean;
   hideChatSidebarTrigger?: boolean;
+  hideChatAiTrigger?: boolean;
   hideNavUser?: boolean;
   hideLogo?: boolean;
   hideSidebarTrigger?: boolean;
 };
 export function Header({
   hideProjectSwitch = false,
-  hideChatSidebarTrigger = false,
+  hideChatSidebarTrigger = true,
+  hideChatAiTrigger = false,
   hideNavUser = false,
   hideLogo = false,
   hideSidebarTrigger = false,
@@ -48,6 +51,7 @@ export function Header({
         <div className="flex items-center gap-2">
           {!hideNavUser && <NavUser />}
           {!hideChatSidebarTrigger && <ChatSidebarTrigger />}
+          {!hideChatAiTrigger && <ChatAiTrigger />}
         </div>
       </div>
     </header>

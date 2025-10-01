@@ -8,6 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import useWebSocket from "react-use-websocket";
 import { Message } from "../types";
+
 export const useOnboardingLogic = () => {
   const queryClient = useQueryClient();
   const { data: profileData } = useGetProfile();

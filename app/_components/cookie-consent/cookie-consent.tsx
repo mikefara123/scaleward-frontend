@@ -50,23 +50,25 @@ export const CookieConsent = ({
     }
   };
 
+  const hasConsented = checkCookieConsent();
   useEffect(() => {
-    const hasConsented = checkCookieConsent();
     if (hasConsented) return;
 
     setIsOpen(true);
     setTimeout(() => {
       setIsHidden(false);
     }, ANIMATION_DELAY);
-  }, []);
+  }, [hasConsented]);
 
   const containerClasses = cn(
-    "fixed z-[52] bottom-0 right-0 sm:right-4 sm:bottom-4 w-full sm:max-w-md duration-700",
+    "fixed z-52 bottom-0 right-0 sm:right-4 sm:bottom-4 w-full sm:max-w-md duration-700",
     isOpen
       ? "transition-[opacity,transform] translate-y-0 opacity-100"
       : "transition-[opacity,transform] translate-y-8 opacity-0",
     isHidden && "hidden"
   );
+
+  if (hasConsented) return <></>;
 
   const CookieContent = () => (
     <>
