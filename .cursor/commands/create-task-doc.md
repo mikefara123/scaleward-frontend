@@ -6,7 +6,7 @@ Create comprehensive task documentation for big tasks following project standard
    - Major refactoring affecting multiple files
    - Architecture changes impacting project structure
    - New pages/routes, API integrations, auth changes
-2. Create document in \_documents/[task-name].md with lowercase-dash naming
+2. Create document in \_documents/planned/[task-name].md with lowercase-dash naming
 3. Include all required sections:
    - Overview (what and why)
    - Requirements (functional, technical, business)

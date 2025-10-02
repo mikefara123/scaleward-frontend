@@ -30,17 +30,18 @@ Big tasks are complex features or changes that require careful planning and docu
 
 #### **Documentation Requirements for Big Tasks:**
 
-**MANDATORY**: Create documentation in `_documents/` folder before starting implementation.
+**MANDATORY**: Create documentation in `_documents/planned/` folder before starting implementation.
 
 **File Naming Convention:**
 
 ```
-_documents/[task-name].md
+_documents/planned/[task-name].md
 ```
 
 - Use lowercase with dashes (e.g., `user-authentication-system.md`)
 - Be descriptive and specific
 - Avoid generic names like `feature.md` or `update.md`
+- **All NEW task documents MUST be created in `_documents/planned/` folder**
 
 **Required Document Sections:**
 
@@ -89,8 +90,8 @@ Brief description of what needs to be implemented and why.
 1. **Planning Phase**
 
    ```bash
-   # Create documentation first
-   touch _documents/[task-name].md
+   # Create documentation in planned folder
+   touch _documents/planned/[task-name].md
    # Fill out all required sections
    # Review with team if needed
    ```
@@ -98,6 +99,8 @@ Brief description of what needs to be implemented and why.
 2. **Implementation Phase**
 
    ```bash
+   # Move to in-progress when starting implementation
+   mv _documents/planned/[task-name].md _documents/in-progress/[task-name].md
    # Start implementation following the documented plan
    # Update documentation if approach changes significantly
    # Reference documentation file in commit messages
@@ -106,7 +109,8 @@ Brief description of what needs to be implemented and why.
 3. **Completion Phase**
    ```bash
    # Add "Implementation Results" section to documentation
-   # Move document to _documents/completed/
+   # Move document to completed folder
+   mv _documents/in-progress/[task-name].md _documents/completed/[task-name].md
    # Update with actual results and deviations
    ```
 
@@ -183,9 +187,22 @@ _documents/
 
 **Document Lifecycle:**
 
-1. **Planning**: Create in `_documents/`
+1. **Planning**: Create in `_documents/planned/` (for NEW documents)
 2. **Implementation**: Move to `_documents/in-progress/`
 3. **Completion**: Move to `_documents/completed/`
+
+**Workflow Commands:**
+
+```bash
+# Step 1: Create new task documentation
+touch _documents/planned/my-new-feature.md
+
+# Step 2: When ready to start implementation
+mv _documents/planned/my-new-feature.md _documents/in-progress/my-new-feature.md
+
+# Step 3: When task is completed
+mv _documents/in-progress/my-new-feature.md _documents/completed/my-new-feature.md
+```
 
 ### **Quality Standards:**
 
@@ -224,16 +241,16 @@ _documents/
 
 ```bash
 # User Authentication System
-_documents/user-authentication-system.md
+_documents/planned/user-authentication-system.md
 
 # Real-time Chat Feature
-_documents/real-time-chat-implementation.md
+_documents/planned/real-time-chat-implementation.md
 
 # Database Migration to PostgreSQL
-_documents/database-migration-postgresql.md
+_documents/planned/database-migration-postgresql.md
 
 # Multi-language Support
-_documents/internationalization-implementation.md
+_documents/planned/internationalization-implementation.md
 ```
 
 ### **Small Task Examples:**
