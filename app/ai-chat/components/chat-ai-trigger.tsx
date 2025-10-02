@@ -23,8 +23,6 @@ const ChatAiTrigger = () => {
     routes.profile,
     routes.notifications,
     routes.tickets,
-    routes.onboarding.ai,
-    routes.onboarding.sourceCode,
   ];
 
   const isNotAcceptableRoute = notAcceptableRoutes.includes(pathname);
