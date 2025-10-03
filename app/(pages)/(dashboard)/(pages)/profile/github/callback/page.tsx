@@ -5,14 +5,14 @@
  * Handles the redirect from GitHub OAuth flow
  */
 
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Loader, CheckCircle2, AlertCircle } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
 import { Button } from "@components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
+import { AlertCircle, CheckCircle2, Loader } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { useGitHubOAuthCallback } from "../../_hooks";
 
-export default function GitHubCallbackPage() {
+function GitHubCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [status, setStatus] = useState<"loading" | "success" | "error">(
@@ -132,7 +132,10 @@ export default function GitHubCallbackPage() {
                     {errorMessage}
                   </p>
                 </div>
-                <Button onClick={() => router.push("/profile")} className="w-full">
+                <Button
+                  onClick={() => router.push("/profile")}
+                  className="w-full"
+                >
                   Return to Profile
                 </Button>
               </div>
@@ -144,3 +147,28 @@ export default function GitHubCallbackPage() {
   );
 }
 
+export default function GitHubCallbackPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+          <Card className="w-full max-w-md">
+            <CardHeader>
+              <CardTitle className="text-center">GitHub Connection</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-col items-center gap-4 py-8">
+                <Loader className="h-12 w-12 animate-spin text-primary" />
+                <div className="text-center">
+                  <p className="font-medium">Loading...</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      }
+    >
+      <GitHubCallbackContent />
+    </Suspense>
+  );
+}
