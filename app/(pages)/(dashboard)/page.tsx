@@ -17,7 +17,6 @@ import {
 import { usePermissions } from "@lib/permissions";
 import { UserAssignmentDialog } from "@projects/_components";
 import {
-  CreateRequestDialog,
   RequestStatistics,
   UpdateRequestDialog,
   UpdateRequestDialogProps,
@@ -181,7 +180,7 @@ export default function Home() {
             setFilters={setFilters}
           />
 
-          <CreateRequestDialog />
+          {/* <CreateRequestDialog /> */}
         </div>
 
         {isLoading ? (
