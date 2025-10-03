@@ -36,7 +36,7 @@ import type {
 
 export const useChatAiLogic = (): UseChatAiLogicReturn => {
   const { data: profileData } = useGetProfile();
-  const { activeProject } = useProjectStore();
+  const { activeProject, setActiveProject } = useProjectStore();
   const queryClient = useQueryClient();
 
   // ============================================
@@ -139,7 +139,7 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
    * Invalidate queries based on completed function calls
    */
   const handleQueryInvalidation = useCallback(
-    (functionName: string) => {
+    async (functionName: string) => {
       switch (functionName) {
         case "create_request_with_tasks":
           // Invalidate requests list
@@ -154,12 +154,38 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
             "✅ Invalidated requests list and statistics after create_request_with_tasks"
           );
           break;
+
+        case "create_project":
+          // Invalidate and refetch projects
+          await queryClient.invalidateQueries({
+            queryKey: [queryKeys.projects.list],
+          });
+
+          // Wait for refetch to complete
+          await queryClient.refetchQueries({
+            queryKey: [queryKeys.projects.list],
+          });
+
+          // Get the updated projects data from cache
+          const projectsData = queryClient.getQueryData([
+            queryKeys.projects.list,
+          ]) as any;
+
+          // Set the first project as active (assuming it's the newly created one)
+          if (projectsData?.result && projectsData.result.length > 0) {
+            setActiveProject(projectsData.result[0]);
+            console.log(
+              "✅ Invalidated projects and activated newly created project"
+            );
+          }
+          break;
+
         // Add more function names here as needed
         default:
           break;
       }
     },
-    [queryClient]
+    [queryClient, setActiveProject]
   );
 
   const handleUserMessage = useCallback((data: UserMessage) => {

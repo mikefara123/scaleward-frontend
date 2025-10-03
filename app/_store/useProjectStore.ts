@@ -1,5 +1,5 @@
-import { Project } from "@projects/_types";
 import { CookieStore } from "@lib/cookie-store";
+import { Project } from "@projects/_types";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -25,6 +25,8 @@ export const useProjectStore = create<ProjectState>()(
       clearProject: () => {
         set({ activeProject: null });
         CookieStore.remove("activeProjectUuid");
+        //clear the storage of the activeProject
+        localStorage.removeItem("project-storage");
       },
     }),
     {
