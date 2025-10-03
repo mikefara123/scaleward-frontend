@@ -1,2 +1,45 @@
-#!/usr/bin/env sh
-. "$(dirname "$0")/h"
+#!/bin/sh
+
+echo "Running pre-push checks..."
+
+# Get list of changed files
+CHANGED_FILES=$(git diff --name-only HEAD @{upstream} 2>/dev/null || git diff --name-only --cached)
+
+# Check if changes are only documentation/non-logic files
+# Documentation patterns: .md files, _documents/, .cursor/, comments in code, README, etc.
+DOC_ONLY=true
+
+if [ -z "$CHANGED_FILES" ]; then
+  echo "✅ No changes detected"
+  exit 0
+fi
+
+for file in $CHANGED_FILES; do
+  case "$file" in
+    *.md|_documents/*|.cursor/*|README*|LICENSE*|CHANGELOG*|*.txt|.github/*|docs/*)
+      # Documentation files - skip
+      continue
+      ;;
+    *)
+      # Non-documentation file found
+      DOC_ONLY=false
+      break
+      ;;
+  esac
+done
+
+# Build only if there are non-documentation changes
+if [ "$DOC_ONLY" = true ]; then
+  echo "📝 Only documentation changes detected - skipping build"
+  echo "✅ Pre-push checks passed"
+else
+  echo "⏳ Building the project..."
+  pnpm build
+  
+  if [ $? -ne 0 ]; then
+    echo "❌ Build failed. Please fix errors before pushing."
+    exit 1
+  fi
+  
+  echo "✅ Build successful"
+fi
