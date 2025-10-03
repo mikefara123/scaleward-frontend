@@ -7,6 +7,7 @@ export type WebSocketMessage =
   | RequestStartedMessage
   | UserMessage
   | ThinkingMessage
+  | ThinkingStoppedMessage
   | AssistantProcessingMessage
   | FunctionCallMessage
   | AssistantStreamingMessage
@@ -44,6 +45,11 @@ export type UserMessage = {
 export type ThinkingMessage = {
   type: "thinking";
   dots: string;
+  timestamp: string;
+};
+
+export type ThinkingStoppedMessage = {
+  type: "thinking_stopped";
   timestamp: string;
 };
 

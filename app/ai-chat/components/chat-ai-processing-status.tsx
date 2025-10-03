@@ -29,9 +29,9 @@ export function ChatAiProcessingStatus({ events, isProcessing }: Props) {
         {activeEvents.map((event) => (
           <motion.div
             key={event.id}
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: 0 }}
             transition={{ duration: 0.2 }}
             className="flex items-center gap-2 text-sm text-muted-foreground"
           >
@@ -49,11 +49,12 @@ export function ChatAiProcessingStatus({ events, isProcessing }: Props) {
               )}
 
             {/* Event message */}
+
             <span className="flex-1">{event.message}</span>
 
             {/* Progress indicator */}
             {event.progress && (
-              <span className="text-xs text-muted-foreground">
+              <span className="text-xs text-muted-foreground flex items-center gap-1">
                 {event.progress}
                 {event.type === "thinking" && (
                   <Loader variant="loading-dots" size="sm" text="" />

@@ -54,6 +54,7 @@ export const MESSAGE_TYPES = {
   REQUEST_STARTED: "request_started",
   USER_MESSAGE: "user_message",
   THINKING: "thinking",
+  THINKING_STOPPED: "thinking_stopped",
   ASSISTANT_PROCESSING: "assistant_processing",
   FUNCTION_CALL: "function_call",
   ASSISTANT_STREAMING: "assistant_streaming",

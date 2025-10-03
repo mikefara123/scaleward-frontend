@@ -29,6 +29,7 @@ import type {
   OutgoingChatMessage,
   ProcessingEvent,
   ThinkingMessage,
+  ThinkingStoppedMessage,
   UseChatAiLogicReturn,
   UserMessage,
   WebSocketMessage,
@@ -221,6 +222,14 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
       },
     ]);
   }, []);
+
+  const handleThinkingStoppedMessage = useCallback(
+    (data: ThinkingStoppedMessage) => {
+      setIsThinking(false);
+      setProcessingEvents([]);
+    },
+    []
+  );
 
   const handleProcessingMessage = useCallback(
     (data: AssistantProcessingMessage) => {
@@ -542,6 +551,10 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
           handleThinkingMessage(data);
           break;
 
+        case MESSAGE_TYPES.THINKING_STOPPED:
+          handleThinkingStoppedMessage(data);
+          break;
+
         case MESSAGE_TYPES.ASSISTANT_PROCESSING:
           handleProcessingMessage(data);
           break;
@@ -582,6 +595,7 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
       currentRequestId,
       handleUserMessage,
       handleThinkingMessage,
+      handleThinkingStoppedMessage,
       handleProcessingMessage,
       handleFunctionCallMessage,
       handleStreamingStartMessage,
