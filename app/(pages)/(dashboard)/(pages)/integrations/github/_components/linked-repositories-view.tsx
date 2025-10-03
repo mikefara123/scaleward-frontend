@@ -68,7 +68,7 @@ export function LinkedRepositoriesView({
     unlinkRepository.mutate(
       {
         project_id: currentProject.id,
-        repo_id: repoToUnlink.github_repo_id,
+        repo_id: repoToUnlink.id,
       },
       {
         onSuccess: () => {
