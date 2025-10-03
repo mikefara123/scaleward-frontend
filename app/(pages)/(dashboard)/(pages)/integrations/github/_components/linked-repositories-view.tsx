@@ -6,11 +6,17 @@
  * Allows adding more repositories or unlinking existing ones
  */
 
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@components/ui/card";
-import { Button } from "@components/ui/button";
+import type { ProjectLinkedRepository } from "@/app/_types/github";
 import { Badge } from "@components/ui/badge";
-import { Separator } from "@components/ui/separator";
+import { Button } from "@components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -19,31 +25,42 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@components/ui/dialog";
-import { 
-  GitBranch, 
-  Lock, 
-  Globe, 
+import { Separator } from "@components/ui/separator";
+import { routes } from "@constants/routes";
+import { useProjectStore } from "@store/useProjectStore";
+import {
+  ExternalLink,
+  GitBranch,
+  Globe,
+  Loader2,
+  Lock,
+  Package,
   Plus,
   Trash2,
-  ExternalLink,
-  Loader2,
-  Package
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { toast } from "sonner";
-import { useProjectStore } from "@store/useProjectStore";
 import { useGetProjectRepositories, useUnlinkRepository } from "../_hooks";
-import type { ProjectLinkedRepository } from "@/app/_types/github";
 
 type LinkedRepositoriesViewProps = {
   onAddMore: () => void;
 };
 
-export function LinkedRepositoriesView({ onAddMore }: LinkedRepositoriesViewProps) {
+export function LinkedRepositoriesView({
+  onAddMore,
+}: LinkedRepositoriesViewProps) {
+  const router = useRouter();
   const currentProject = useProjectStore((state) => state.activeProject);
-  const { data: repositories, isLoading, error } = useGetProjectRepositories(currentProject?.id);
+  const {
+    data: repositories,
+    isLoading,
+    error,
+  } = useGetProjectRepositories(currentProject?.id);
   const unlinkRepository = useUnlinkRepository();
-  
-  const [repoToUnlink, setRepoToUnlink] = useState<ProjectLinkedRepository | null>(null);
+
+  const [repoToUnlink, setRepoToUnlink] =
+    useState<ProjectLinkedRepository | null>(null);
 
   const handleUnlink = async () => {
     if (!repoToUnlink || !currentProject) return;
@@ -55,7 +72,9 @@ export function LinkedRepositoriesView({ onAddMore }: LinkedRepositoriesViewProp
       },
       {
         onSuccess: () => {
-          toast.success(`Successfully unlinked ${repoToUnlink.github_repo_name}`);
+          toast.success(
+            `Successfully unlinked ${repoToUnlink.github_repo_name}`
+          );
           setRepoToUnlink(null);
         },
         onError: (error: unknown) => {
@@ -122,7 +141,8 @@ export function LinkedRepositoriesView({ onAddMore }: LinkedRepositoriesViewProp
           <div className="flex flex-col items-center justify-center py-12 gap-4">
             <Package className="h-16 w-16 text-muted-foreground" />
             <p className="text-sm text-muted-foreground text-center max-w-md">
-              Link your GitHub repositories to enable AI-powered code analysis and assistance.
+              Link your GitHub repositories to enable AI-powered code analysis
+              and assistance.
             </p>
             <Button onClick={onAddMore}>
               <Plus className="mr-2 h-4 w-4" />
@@ -144,7 +164,9 @@ export function LinkedRepositoriesView({ onAddMore }: LinkedRepositoriesViewProp
               <div>
                 <CardTitle>Linked Repositories</CardTitle>
                 <CardDescription>
-                  {repositories.length} {repositories.length === 1 ? 'repository' : 'repositories'} connected to {currentProject?.name}
+                  {repositories.length}{" "}
+                  {repositories.length === 1 ? "repository" : "repositories"}{" "}
+                  connected to {currentProject?.name}
                 </CardDescription>
               </div>
               <Button onClick={onAddMore}>
@@ -173,8 +195,10 @@ export function LinkedRepositoriesView({ onAddMore }: LinkedRepositoriesViewProp
           <DialogHeader>
             <DialogTitle>Unlink Repository?</DialogTitle>
             <DialogDescription>
-              Are you sure you want to unlink <strong>{repoToUnlink?.github_repo_full_name}</strong> from this project?
-              This action can be reversed by linking the repository again.
+              Are you sure you want to unlink{" "}
+              <strong>{repoToUnlink?.github_repo_full_name}</strong> from this
+              project? This action can be reversed by linking the repository
+              again.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
@@ -227,7 +251,10 @@ function RepositoryCard({ repository, onUnlink }: RepositoryCardProps) {
               {repository.github_repo_full_name}
             </CardDescription>
           </div>
-          <Badge variant={repository.is_private ? "secondary" : "outline"} className="ml-2 flex-shrink-0">
+          <Badge
+            variant={repository.is_private ? "secondary" : "outline"}
+            className="ml-2 flex-shrink-0"
+          >
             {repository.is_private ? (
               <>
                 <Lock className="mr-1 h-3 w-3" />
@@ -242,7 +269,7 @@ function RepositoryCard({ repository, onUnlink }: RepositoryCardProps) {
           </Badge>
         </div>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
         {repository.description && (
           <p className="text-sm text-muted-foreground line-clamp-2">
@@ -274,11 +301,7 @@ function RepositoryCard({ repository, onUnlink }: RepositoryCardProps) {
       </CardContent>
 
       <CardFooter className="flex justify-between gap-2">
-        <Button
-          variant="outline"
-          size="sm"
-          asChild
-        >
+        <Button variant="outline" size="sm" asChild>
           <a
             href={repository.github_repo_url}
             target="_blank"
@@ -289,11 +312,7 @@ function RepositoryCard({ repository, onUnlink }: RepositoryCardProps) {
             View on GitHub
           </a>
         </Button>
-        <Button
-          variant="destructive"
-          size="sm"
-          onClick={onUnlink}
-        >
+        <Button variant="destructive" size="sm" onClick={onUnlink}>
           <Trash2 className="mr-2 h-4 w-4" />
           Unlink
         </Button>
@@ -301,4 +320,3 @@ function RepositoryCard({ repository, onUnlink }: RepositoryCardProps) {
     </Card>
   );
 }
-
