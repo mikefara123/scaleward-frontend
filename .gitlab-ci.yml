@@ -6,11 +6,11 @@ build-dev:
   tags:
     - newdevserver
   script:
-    - 'cd ~/devserver/ezpz-fe-new/'
+    - 'cd ~/devserver/ezpz-fe/'
     - 'git pull origin develop'
     - '[ -f "$ENV_FILE" ] && cat "$ENV_FILE" > ./.env'
     - 'cd ..'
-    - 'docker compose up ezpz-fe-new -d --build --force-recreate --remove-orphans'
+    - 'docker compose up ezpz-fe -d --build --force-recreate --remove-orphans'
   only:
     - develop
 
