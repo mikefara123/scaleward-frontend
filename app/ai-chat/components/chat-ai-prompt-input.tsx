@@ -11,17 +11,30 @@ import { ArrowUp, Square } from "lucide-react";
 import { useState } from "react";
 
 type Props = {
-  sendMessage: (message: string) => void;
+  sendMessage: (message: string) => boolean;
   isReady: boolean;
+  isProcessing?: boolean;
 };
-export function ChatAiPromptInput({ sendMessage, isReady }: Props) {
+
+export function ChatAiPromptInput({
+  sendMessage,
+  isReady,
+  isProcessing = false,
+}: Props) {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = () => {
+    if (!input.trim() || !isReady) return;
+
     setIsLoading(true);
-    sendMessage(input);
-    setInput("");
+    const success = sendMessage(input);
+
+    if (success) {
+      setInput("");
+    }
+
+    // Reset loading state after brief delay
     setTimeout(() => {
       setIsLoading(false);
     }, 1000);
@@ -31,8 +44,17 @@ export function ChatAiPromptInput({ sendMessage, isReady }: Props) {
     setInput(value);
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSubmit();
+    }
+  };
+
+  const isDisabled = !isReady || isLoading || isProcessing;
+
   return (
-    <div className="flex w-full items-center justify-center pt-2">
+    <div className="flex w-full items-center justify-center pt-2 px-4 pb-4">
       <PromptInput
         value={input}
         onValueChange={handleValueChange}
@@ -42,8 +64,15 @@ export function ChatAiPromptInput({ sendMessage, isReady }: Props) {
       >
         <PromptInputTextarea
           data-testid="chat-input"
-          placeholder="Ask Anything..." // TODO: Change this placeholder
-          disabled={!isReady}
+          placeholder={
+            isProcessing
+              ? "AI is responding..."
+              : !isReady
+              ? "Connecting..."
+              : "Ask me anything..."
+          }
+          disabled={isDisabled}
+          onKeyDown={handleKeyDown}
         />
         <PromptInputActions className="justify-end pt-2">
           <PromptInputAction
@@ -55,9 +84,9 @@ export function ChatAiPromptInput({ sendMessage, isReady }: Props) {
               size="icon"
               className="h-8 w-8 rounded-full"
               onClick={handleSubmit}
-              disabled={isLoading || input.length === 0 || !isReady}
+              disabled={isDisabled || input.length === 0}
             >
-              {isLoading ? (
+              {isLoading || isProcessing ? (
                 <Square className="size-5 fill-current" />
               ) : (
                 <ArrowUp className="size-5" />
