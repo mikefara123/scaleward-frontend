@@ -5,23 +5,34 @@
  * First step: Connect GitHub account
  */
 
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@components/ui/card";
-import { Button } from "@components/ui/button";
+import { routes } from "@/app/_constants/routes";
 import { Badge } from "@components/ui/badge";
-import { Github, CheckCircle2, XCircle, Loader2 } from "lucide-react";
-import { toast } from "sonner";
+import { Button } from "@components/ui/button";
 import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@components/ui/card";
+import {
+  useDisconnectGitHub,
   useGitHubConnection,
   useGitHubOAuth,
-  useDisconnectGitHub,
 } from "@profile/_hooks";
+import { CheckCircle2, Github, Loader2, XCircle } from "lucide-react";
+import { toast } from "sonner";
 
 type GitHubConnectionStepProps = {
   onConnected: () => void;
 };
 
-export function GitHubConnectionStep({ onConnected }: GitHubConnectionStepProps) {
-  const { data: connectionData, isLoading: isLoadingConnection } = useGitHubConnection();
+export function GitHubConnectionStep({
+  onConnected,
+}: GitHubConnectionStepProps) {
+  const { data: connectionData, isLoading: isLoadingConnection } =
+    useGitHubConnection();
   const connectGitHub = useGitHubOAuth();
   const disconnectGitHub = useDisconnectGitHub();
 
@@ -30,7 +41,7 @@ export function GitHubConnectionStep({ onConnected }: GitHubConnectionStepProps)
   const githubEmail = connectionData?.github_email;
 
   const handleConnect = () => {
-    connectGitHub.mutate({});
+    connectGitHub.mutate({ redirect_to: routes.integrations.github });
   };
 
   const handleDisconnect = () => {
@@ -98,12 +109,16 @@ export function GitHubConnectionStep({ onConnected }: GitHubConnectionStepProps)
             <div className="space-y-2">
               <div className="flex items-center justify-between py-2 border-b">
                 <span className="text-sm font-medium">GitHub Username</span>
-                <span className="text-sm text-muted-foreground">{githubUsername}</span>
+                <span className="text-sm text-muted-foreground">
+                  {githubUsername}
+                </span>
               </div>
               {githubEmail && (
                 <div className="flex items-center justify-between py-2 border-b">
                   <span className="text-sm font-medium">Email</span>
-                  <span className="text-sm text-muted-foreground">{githubEmail}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {githubEmail}
+                  </span>
                 </div>
               )}
             </div>
@@ -111,8 +126,8 @@ export function GitHubConnectionStep({ onConnected }: GitHubConnectionStepProps)
         ) : (
           <div className="flex items-start gap-2 p-3 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-lg">
             <p className="text-sm text-blue-700 dark:text-blue-300">
-              Connect your GitHub account to get started. You&apos;ll be redirected to GitHub to
-              authorize access to your repositories.
+              Connect your GitHub account to get started. You&apos;ll be
+              redirected to GitHub to authorize access to your repositories.
             </p>
           </div>
         )}
@@ -162,4 +177,3 @@ export function GitHubConnectionStep({ onConnected }: GitHubConnectionStepProps)
     </Card>
   );
 }
-
