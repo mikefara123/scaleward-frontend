@@ -4,6 +4,7 @@ const queryKeys = {
     assignedUserRole: "assigned-user-role",
     assignedUsers: "assigned-users",
     roles: "project-roles",
+    repositories: (projectId: number) => ["projects", projectId, "github-repositories"] as const,
   },
   accounts: {
     users: {
@@ -42,6 +43,12 @@ const queryKeys = {
   },
   core: {
     recaptchaKey: "recaptcha-key",
+  },
+  github: {
+    all: ["github"] as const,
+    connection: () => [...queryKeys.github.all, "connection"] as const,
+    repositories: (filters?: { page?: number; per_page?: number }) =>
+      [...queryKeys.github.all, "repositories", filters] as const,
   },
 };
 

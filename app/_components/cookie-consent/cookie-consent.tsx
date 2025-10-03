@@ -18,6 +18,7 @@ export const CookieConsent = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   const handleAccept = () => {
     setIsOpen(false);
@@ -50,15 +51,19 @@ export const CookieConsent = ({
     }
   };
 
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const hasConsented = checkCookieConsent();
   useEffect(() => {
-    if (hasConsented) return;
+    if (!isMounted || hasConsented) return;
 
     setIsOpen(true);
     setTimeout(() => {
       setIsHidden(false);
     }, ANIMATION_DELAY);
-  }, [hasConsented]);
+  }, [hasConsented, isMounted]);
 
   const containerClasses = cn(
     "fixed z-52 bottom-0 right-0 sm:right-4 sm:bottom-4 w-full sm:max-w-md duration-700",
@@ -68,7 +73,10 @@ export const CookieConsent = ({
     isHidden && "hidden"
   );
 
-  if (hasConsented) return <></>;
+  // Don't render anything until mounted (prevents hydration mismatch)
+  if (!isMounted) return null;
+  
+  if (hasConsented) return null;
 
   const CookieContent = () => (
     <>

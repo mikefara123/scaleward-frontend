@@ -5,6 +5,7 @@ import {
   Bell,
   CreditCard,
   DollarSign,
+  Github,
   LogOut,
   Ticket,
 } from "lucide-react";
@@ -39,6 +40,11 @@ const links = [
     label: "Profile",
     icon: BadgeCheck,
     href: routes.profile,
+  },
+  {
+    label: "GitHub",
+    icon: Github,
+    href: routes.integrations.github,
   },
   {
     label: "Billing",

@@ -10,6 +10,7 @@ type PagesLayoutProps = {
   className?: string;
   title?: string;
   headerActions?: React.ReactNode;
+  description?: string;
 };
 
 export const PagesLayout = ({
@@ -17,6 +18,7 @@ export const PagesLayout = ({
   className,
   title,
   headerActions,
+  description,
 }: PagesLayoutProps) => {
   const pathname = usePathname();
   const isDashboard = pathname === routes.dashboard;
@@ -40,7 +42,12 @@ export const PagesLayout = ({
       >
         {(title || headerActions) && (
           <div className="flex items-center justify-between my-4">
-            {title && <Typography variant="title_02">{title}</Typography>}
+            <div className="flex flex-col gap-2">
+              {title && <Typography variant="title_02">{title}</Typography>}
+              {description && (
+                <Typography variant="body_s_regular">{description}</Typography>
+              )}
+            </div>
             {headerActions}
           </div>
         )}
