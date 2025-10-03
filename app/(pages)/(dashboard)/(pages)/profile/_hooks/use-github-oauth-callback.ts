@@ -2,14 +2,14 @@
  * Hook for completing GitHub OAuth callback
  */
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import axios from "@services/axios";
-import endpoints from "@services/endpoints";
-import queryKeys from "@services/query-keys";
 import type {
   GitHubOAuthCallback,
   GitHubOAuthCallbackResponse,
-} from "@types/github";
+} from "@/app/_types/github";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import queryKeys from "@services/query-keys";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useGitHubOAuthCallback() {
   const queryClient = useQueryClient();
@@ -29,4 +29,3 @@ export function useGitHubOAuthCallback() {
     },
   });
 }
-

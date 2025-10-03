@@ -2,18 +2,19 @@
  * Hook for initiating GitHub OAuth flow
  */
 
-import { useMutation } from "@tanstack/react-query";
-import axios from "@services/axios";
-import endpoints from "@services/endpoints";
+import { routes } from "@/app/_constants/routes";
 import type {
   GitHubOAuthInit,
   GitHubOAuthInitResponse,
-} from "@types/github";
+} from "@/app/_types/github";
+import axios from "@services/axios";
+import endpoints from "@services/endpoints";
+import { useMutation } from "@tanstack/react-query";
 
 export function useGitHubOAuth() {
   return useMutation({
     mutationFn: async (
-      data: GitHubOAuthInit = {}
+      data: GitHubOAuthInit = { redirect_to: routes.integrations.github }
     ): Promise<GitHubOAuthInitResponse> => {
       const response = await axios.post(endpoints.github.oauthInit, data);
       return response.data.result;
@@ -24,4 +25,3 @@ export function useGitHubOAuth() {
     },
   });
 }
-

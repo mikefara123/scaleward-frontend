@@ -2,11 +2,11 @@
  * Hook for fetching GitHub connection status
  */
 
-import { useQuery } from "@tanstack/react-query";
+import type { GitHubConnectionStatus } from "@/app/_types/github";
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
-import type { GitHubConnectionStatus } from "@types/github";
+import { useQuery } from "@tanstack/react-query";
 
 export function useGitHubConnection() {
   return useQuery({
@@ -19,4 +19,3 @@ export function useGitHubConnection() {
     gcTime: 10 * 60 * 1000, // 10 minutes
   });
 }
-

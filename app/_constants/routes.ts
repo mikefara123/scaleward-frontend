@@ -22,7 +22,6 @@ export const routes = {
   tickets: "/tickets",
   integrations: {
     github: "/integrations/github",
-    githubRepositories: "/integrations/github/repositories",
   },
   onboarding: {
     ai: "/onboarding",

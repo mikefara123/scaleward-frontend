@@ -2,14 +2,14 @@
  * Hook for fetching user's GitHub repositories
  */
 
-import { useQuery } from "@tanstack/react-query";
+import type {
+  GitHubRepositoriesParams,
+  GitHubRepository,
+} from "@/app/_types/github";
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
-import type {
-  GitHubRepository,
-  GitHubRepositoriesParams,
-} from "@types/github";
+import { useQuery } from "@tanstack/react-query";
 
 type UseGitHubRepositoriesProps = GitHubRepositoriesParams & {
   enabled?: boolean;
@@ -33,4 +33,3 @@ export function useGitHubRepositories({
     gcTime: 10 * 60 * 1000, // 10 minutes
   });
 }
-

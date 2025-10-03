@@ -26,6 +26,20 @@ export type GitHubOAuthCallbackResponse = {
   message: string;
 };
 
+export type GitHubOAuthCallback = {
+  code: string;
+  state: string;
+};
+
+export type GitHubOAuthInit = {
+  redirect_to: string;
+};
+
+export type GitHubRepositoriesParams = {
+  page?: number;
+  per_page?: number;
+};
+
 export type GitHubRepository = {
   id: number;
   name: string;
