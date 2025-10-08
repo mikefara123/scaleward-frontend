@@ -1,3 +1,4 @@
+export * from "./accordion";
 export * from "./animated-shiny-text";
 export * from "./aurora-text";
 export * from "./avatar";
@@ -31,5 +32,6 @@ export * from "./switch";
 export * from "./table";
 export * from "./tabs";
 export * from "./textarea";
+export * from "./theme-toggle-button";
 export * from "./tooltip";
 export * from "./typography";

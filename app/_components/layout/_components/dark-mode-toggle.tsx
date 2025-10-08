@@ -11,10 +11,15 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 type Props = {
-  type?: "toggle" | "singleButton";
+  type?: "toggle" | "singleButton" | "preferences";
   className?: string;
+  showLabel?: boolean;
 };
-export function DarkModeToggle({ type = "toggle", className }: Props) {
+export function DarkModeToggle({
+  type = "toggle",
+  className,
+  showLabel = false,
+}: Props) {
   const { setTheme, theme } = useTheme();
 
   const modes = [
@@ -50,8 +55,43 @@ export function DarkModeToggle({ type = "toggle", className }: Props) {
       </Button>
     );
   }
+
+  if (type === "preferences") {
+    return (
+      <div className={cn("space-y-4", className)}>
+        <h3 className="text-xs font-medium text-muted-foreground">
+          Preferences
+        </h3>
+        <div className="flex items-center justify-between">
+          <span className="text-sm">Theme</span>
+          <div className="inline-flex items-center rounded-full border">
+            {modes.map((mode, index) => (
+              <Tooltip key={mode.label}>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={mode.onClick}
+                    className={cn(
+                      "size-6 rounded-full  last:border-r-0",
+                      mode.isActive && "bg-accent"
+                    )}
+                  >
+                    <mode.icon className="size-3" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{mode.label}</TooltipContent>
+              </Tooltip>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={cn("flex items-center gap-2 justify-around", className)}>
+      {showLabel && <span className="text-sm">Theme</span>}
       {modes.map((mode) => (
         <Tooltip key={mode.label}>
           <TooltipTrigger asChild>

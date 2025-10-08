@@ -14,7 +14,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <QueryClientProvider client={queryClient}>
         {children}
         <ReactQueryDevtools buttonPosition="top-left" />
-        <Toaster />
+        <Toaster position="bottom-center" />
       </QueryClientProvider>
     </SessionProvider>
   );
