@@ -22,14 +22,15 @@ import { cn } from "../_lib/utils";
 
 // -----------------------------Status--------------------------------
 
+const iconSize = 16;
 // Status Icons
 export const statusIcons: Record<Status, React.ReactNode> = {
-  toDo: <ListTodo size={16} className="text-blue-500" />,
-  inReview: <MessageCircleCode size={16} className="text-orange-500" />,
-  pending: <Clock size={16} className="text-yellow-500" />,
-  inProgress: <Loader size={16} className="text-purple-500" />,
-  completed: <ListCheck size={16} className="text-green-500" />,
-  cancelled: <CircleAlert size={16} className="text-red-500" />,
+  toDo: <ListTodo size={iconSize} />,
+  inReview: <MessageCircleCode size={iconSize} />,
+  pending: <Clock size={iconSize} />,
+  inProgress: <Loader size={iconSize} />,
+  completed: <ListCheck size={iconSize} />,
+  cancelled: <CircleAlert size={iconSize} />,
 };
 
 // Statuses
