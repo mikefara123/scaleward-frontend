@@ -63,7 +63,7 @@ export function ChatAiContainer() {
             <div className="max-w-[85%] sm:max-w-[75%]">
               <div className="bg-muted text-muted-foreground rounded-lg p-4 space-y-2">
                 <p className="font-medium text-foreground">
-                  👋 Hello! I'm your AI assistant.
+                  👋 Hello! I&apos;m your AI assistant.
                 </p>
                 <p className="text-sm">
                   I can help you with creating requests, managing tasks,
@@ -74,9 +74,12 @@ export function ChatAiContainer() {
                     Try asking:
                   </p>
                   <ul className="text-xs text-muted-foreground space-y-1">
-                    <li>• "Create a new request for authentication feature"</li>
-                    <li>• "Show me my recent tasks"</li>
-                    <li>• "Help me organize my project"</li>
+                    <li>
+                      • &ldquo;Create a new request for authentication
+                      feature&rdquo;
+                    </li>
+                    <li>• &ldquo;Show me my recent tasks&rdquo;</li>
+                    <li>• &ldquo;Help me organize my project&rdquo;</li>
                   </ul>
                 </div>
               </div>
