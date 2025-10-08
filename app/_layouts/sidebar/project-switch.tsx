@@ -36,7 +36,7 @@ export function ProjectSwitch() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <div className="flex items-center gap-2 bg-accent data-[state=open]:bg-primary data-[state=open]:text-white text-white py-1 px-2 rounded-lg cursor-pointer">
+        <div className="flex items-center gap-2 bg-primary data-[state=open]:bg-primary data-[state=open]:text-primary-foreground text-primary-foreground py-1 px-2 rounded-lg cursor-pointer">
           <div className="grid text-left text-sm leading-tight">
             <span className="truncate font-medium">
               {activeProject?.name ?? "Create Project"}
@@ -70,7 +70,7 @@ export function ProjectSwitch() {
               className={cn(
                 "gap-2 p-2 cursor-pointer",
                 activeProject?.uuid === project.uuid &&
-                  "bg-primary text-accent-foreground"
+                  "bg-primary text-primary-foreground"
               )}
             >
               {project.name}

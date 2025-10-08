@@ -100,7 +100,7 @@ export function NavUser() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <div className="flex items-center">
-              <Button className="size-8" variant="ghost" size="icon">
+              <Button className="size-8" variant="outline" size="icon">
                 <Avatar className="size-8 rounded-lg">
                   {user?.avatar && (
                     <AvatarImage src={user?.avatar} alt={user?.first_name} />
@@ -151,11 +151,13 @@ export function NavUser() {
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DarkModeToggle />
+            <div className="px-2 py-2">
+              <DarkModeToggle type="preferences" />
+            </div>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="cursor-pointer" onClick={handleLogout}>
               <LogOut className="hover:text-accent" />
-              Log out
+              Sign Out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

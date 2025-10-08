@@ -44,7 +44,7 @@ export function Header({
           {!hideProjectSwitch && <ProjectSwitch />}
         </div>
         {!hideLogo && (
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2">
+          <Link href="/app" className="absolute left-1/2 -translate-x-1/2">
             <LogoWithText />
           </Link>
         )}

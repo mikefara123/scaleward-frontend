@@ -13,40 +13,44 @@ type RouteMapping = {
 
 // Define route mappings with labels and parent-child relationships
 const routeMappings: RouteMapping = {
-  "/": {
+  "/app": {
     label: "Dashboard",
   },
-  "/projects": {
+  "/app/projects": {
     label: "Projects",
-    parent: "/",
+    parent: "/app",
   },
-  "/pricing": {
+  "/app/pricing": {
     label: "Pricing",
-    parent: "/",
+    parent: "/app",
   },
-  "/business-assistance": {
+  "/app/business-assistance": {
     label: "Business Assistance",
-    parent: "/",
+    parent: "/app",
   },
-  "/billing": {
+  "/app/billing": {
     label: "Billing",
-    parent: "/",
+    parent: "/app",
   },
-  "/policy": {
+  "/app/policy": {
     label: "Policy",
-    parent: "/",
+    parent: "/app",
   },
-  "/profile": {
+  "/app/profile": {
     label: "Profile",
-    parent: "/",
+    parent: "/app",
   },
-  "/notifications": {
+  "/app/notifications": {
     label: "Notifications",
-    parent: "/",
+    parent: "/app",
   },
-  "/tickets": {
+  "/app/tickets": {
     label: "Tickets",
-    parent: "/",
+    parent: "/app",
+  },
+  "/app/integrations/github": {
+    label: "GitHub Integration",
+    parent: "/app",
   },
 };
 
@@ -56,56 +60,58 @@ const routeMappings: RouteMapping = {
  * @returns Array of breadcrumb objects with label, href, and isCurrentPage properties
  */
 export function getBreadcrumbs(pathname: string): Breadcrumb[] {
-  // Handle root path
-  if (pathname === "/") {
+  // Handle dashboard root path
+  if (pathname === "/app") {
     return [{ label: "Dashboard", isCurrentPage: true }];
   }
 
   const breadcrumbs: Breadcrumb[] = [];
   const pathSegments = pathname.split("/").filter(Boolean);
 
-  // Handle dynamic routes (like /projects/[uuid])
+  // Handle dynamic routes (like /app/projects/[uuid])
   if (pathSegments.length > 1) {
-    // Check if this is a known pattern like /projects/[uuid]
-    const baseRoute = `/${pathSegments[0]}`;
+    // Check if this is an app route
+    if (pathSegments[0] === "app") {
+      const baseRoute = `/${pathSegments[0]}/${pathSegments[1]}`;
 
-    if (baseRoute === "/projects" && pathSegments.length === 2) {
-      // Add dashboard as root
-      breadcrumbs.push({ label: "Dashboard", href: "/" });
+      if (baseRoute === "/app/projects" && pathSegments.length === 3) {
+        // Add dashboard as root
+        breadcrumbs.push({ label: "Dashboard", href: "/app" });
 
-      // Add projects as parent
-      breadcrumbs.push({ label: "Projects", href: "/projects" });
+        // Add projects as parent
+        breadcrumbs.push({ label: "Projects", href: "/app/projects" });
 
-      // Add current project as current page
-      breadcrumbs.push({ label: "Project Details", isCurrentPage: true });
+        // Add current project as current page
+        breadcrumbs.push({ label: "Project Details", isCurrentPage: true });
 
-      return breadcrumbs;
-    }
+        return breadcrumbs;
+      }
 
-    if (baseRoute === "/requests" && pathSegments.length === 2) {
-      // Add dashboard as root
-      breadcrumbs.push({ label: "Dashboard", href: "/" });
+      if (baseRoute === "/app/requests" && pathSegments.length === 3) {
+        // Add dashboard as root
+        breadcrumbs.push({ label: "Dashboard", href: "/app" });
 
-      // Add projects as parent
-      breadcrumbs.push({ label: "Requests", href: "/requests" });
+        // Add requests as parent
+        breadcrumbs.push({ label: "Requests", href: "/app/requests" });
 
-      // Add current project as current page
-      breadcrumbs.push({ label: "Request Details", isCurrentPage: true });
+        // Add current request as current page
+        breadcrumbs.push({ label: "Request Details", isCurrentPage: true });
 
-      return breadcrumbs;
-    }
+        return breadcrumbs;
+      }
 
-    if (baseRoute === "/tasks" && pathSegments.length === 2) {
-      // Add dashboard as root
-      breadcrumbs.push({ label: "Dashboard", href: "/" });
+      if (baseRoute === "/app/tasks" && pathSegments.length === 3) {
+        // Add dashboard as root
+        breadcrumbs.push({ label: "Dashboard", href: "/app" });
 
-      // Add projects as parent
-      breadcrumbs.push({ label: "Tasks", href: "/tasks" });
+        // Add tasks as parent
+        breadcrumbs.push({ label: "Tasks", href: "/app/tasks" });
 
-      // Add current project as current page
-      breadcrumbs.push({ label: "Task Details", isCurrentPage: true });
+        // Add current task as current page
+        breadcrumbs.push({ label: "Task Details", isCurrentPage: true });
 
-      return breadcrumbs;
+        return breadcrumbs;
+      }
     }
   }
 
@@ -143,7 +149,7 @@ export function getBreadcrumbs(pathname: string): Breadcrumb[] {
 
   // Fallback for unknown routes
   return [
-    { label: "Dashboard", href: "/" },
+    { label: "Dashboard", href: "/app" },
     { label: pathSegments[pathSegments.length - 1], isCurrentPage: true },
   ];
 }
