@@ -1,18 +1,13 @@
 "use client";
 
-import { useGetRequest } from "../_hooks";
 import { Button } from "@/app/_components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/app/_components/ui/card";
-import { Skeleton } from "@/app/_components/ui/skeleton";
+import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
+import { Skeleton } from "@components/ui/skeleton";
+import { useProjectStore } from "@store/useProjectStore";
 import { Download, File } from "lucide-react";
-import { useProjectStore } from "@/app/_store/useProjectStore";
-import { RequestAttachment } from "@/app/(pages)/(dashboard)/(pages)/requests/_types/types";
 import Link from "next/link";
+import { RequestAttachment } from "../../../_types";
+import { useGetRequest } from "../_hooks";
 
 type RequestAttachmentsProps = {
   requestUuid: string;
