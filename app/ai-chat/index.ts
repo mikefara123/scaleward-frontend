@@ -1,4 +1,5 @@
 // Components
+export { ChatAiConnectionStatus } from "./components/chat-ai-connection-status";
 export { ChatAiContainer } from "./components/chat-ai-container";
 export { ChatAiProcessingStatus } from "./components/chat-ai-processing-status";
 export { ChatAiPromptInput } from "./components/chat-ai-prompt-input";

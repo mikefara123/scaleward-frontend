@@ -45,15 +45,20 @@
 
       // Dashboard Pages
       "@dashboard/*": ["./app/(pages)/(dashboard)/*"],
-      "@billing/*": ["./app/(pages)/(dashboard)/(pages)/billing/*"],
-      "@chat/*": ["./app/(pages)/(dashboard)/(pages)/chat/*"],
-      "@notifications/*": ["./app/(pages)/(dashboard)/(pages)/notifications/*"],
-      "@pricing/*": ["./app/(pages)/(dashboard)/(pages)/pricing/*"],
-      "@profile/*": ["./app/(pages)/(dashboard)/(pages)/profile/*"],
-      "@projects/*": ["./app/(pages)/(dashboard)/(pages)/projects/*"],
-      "@requests/*": ["./app/(pages)/(dashboard)/(pages)/requests/*"],
-      "@tasks/*": ["./app/(pages)/(dashboard)/(pages)/tasks/*"],
-      "@tickets/*": ["./app/(pages)/(dashboard)/(pages)/tickets/*"],
+      "@billing/*": ["./app/(pages)/(dashboard)/app/(pages)/billing/*"],
+      "@chat/*": ["./app/(pages)/(dashboard)/app/(pages)/chat/*"],
+      "@notifications/*": [
+        "./app/(pages)/(dashboard)/app/(pages)/notifications/*"
+      ],
+      "@pricing/*": ["./app/(pages)/(dashboard)/app/(pages)/pricing/*"],
+      "@profile/*": ["./app/(pages)/(dashboard)/app/(pages)/profile/*"],
+      "@projects/*": ["./app/(pages)/(dashboard)/app/(pages)/projects/*"],
+      "@requests/*": ["./app/(pages)/(dashboard)/app/(pages)/requests/*"],
+      "@tasks/*": ["./app/(pages)/(dashboard)/app/(pages)/tasks/*"],
+      "@tickets/*": ["./app/(pages)/(dashboard)/app/(pages)/tickets/*"],
+      "@integrations/*": [
+        "./app/(pages)/(dashboard)/app/(pages)/integrations/*"
+      ],
 
       // Onboarding Pages
       "@onboarding/*": ["./app/(pages)/onboarding/*"],

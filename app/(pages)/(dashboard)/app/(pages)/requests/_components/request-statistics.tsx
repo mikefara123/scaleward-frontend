@@ -52,14 +52,8 @@ export function RequestStatistics() {
                     <p className="text-3xl font-bold">{stat.count}</p>
                   )}
                 </div>
-                <div
-                  className={`mix-blend-multiply filter blur-xl blur-0 p-2 pl-14 pb-14 group-hover:pl-30 group-hover:blur-lg group-hover:pb-30 transition-all duration-300 ${stat.bgColor} ${stat.textColor} absolute top-0 right-0`}
-                >
-                  {" "}
-                </div>
-                <div className={`absolute top-2 right-2 ${stat.textColor}`}>
-                  {stat.icon}
-                </div>
+
+                <div className="absolute top-2 right-2">{stat.icon}</div>
               </div>
             </CardContent>
           </Card>

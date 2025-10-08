@@ -4,24 +4,27 @@ export const routes = {
     googleCallback: "/google/callback",
   },
   landing: {
+    home: "/",
     packages: "/packages",
     checkout: "/packages/checkout",
   },
-  dashboard: "/",
-  projects: "/projects",
+  dashboard: "/app",
+  projects: "/app/projects",
   tasks: (uuid: string | null | undefined) =>
-    uuid === undefined || uuid === null ? "/tasks" : `/tasks/${uuid}`,
+    uuid === undefined || uuid === null ? "/app/tasks" : `/app/tasks/${uuid}`,
   requests: (uuid: string | null | undefined) =>
-    uuid === undefined || uuid === null ? "/requests" : `/requests/${uuid}`,
-  pricing: "/pricing",
-  businessAssistance: "/business-assistance",
-  billing: "/billing",
-  policy: "/policy",
-  profile: "/profile",
-  notifications: "/notifications",
-  tickets: "/tickets",
+    uuid === undefined || uuid === null
+      ? "/app/requests"
+      : `/app/requests/${uuid}`,
+  pricing: "/app/pricing",
+  businessAssistance: "/app/business-assistance",
+  billing: "/app/billing",
+  policy: "/app/policy",
+  profile: "/app/profile",
+  notifications: "/app/notifications",
+  tickets: "/app/tickets",
   integrations: {
-    github: "/integrations/github",
+    github: "/app/integrations/github",
   },
   onboarding: {
     ai: "/onboarding",

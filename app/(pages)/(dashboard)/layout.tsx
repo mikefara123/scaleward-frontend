@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "scaleward",
   ],
   alternates: {
-    canonical: "/",
+    canonical: "/app",
   },
 };
 

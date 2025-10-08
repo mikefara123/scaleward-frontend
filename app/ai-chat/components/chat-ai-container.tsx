@@ -7,9 +7,9 @@ import {
   MessageAvatar,
   MessageContent,
 } from "@components/ui/prompt-kit";
-import { cn } from "@lib/utils";
 import { useEffect, useRef } from "react";
 import { useChatAiLogic } from "../hooks/use-chat-ai-logic";
+import { ChatAiConnectionStatus } from "./chat-ai-connection-status";
 import { ChatAiProcessingStatus } from "./chat-ai-processing-status";
 import { ChatAiPromptInput } from "./chat-ai-prompt-input";
 import { ChatAiStreamedMessage } from "./chat-ai-streamed-message";
@@ -38,21 +38,7 @@ export function ChatAiContainer() {
   return (
     <>
       {/* Connection Status Banner */}
-      {connectionStatus !== "connected" && (
-        <div
-          className={cn(
-            "px-4 py-2 text-center text-sm",
-            connectionStatus === "connecting" &&
-              "bg-yellow-500/10 text-yellow-600",
-            connectionStatus === "disconnected" && "bg-red-500/10 text-red-600",
-            connectionStatus === "error" && "bg-red-500/20 text-red-700"
-          )}
-        >
-          {connectionStatus === "connecting" && "Connecting..."}
-          {connectionStatus === "disconnected" && "Disconnected"}
-          {connectionStatus === "error" && "Connection Error"}
-        </div>
-      )}
+      <ChatAiConnectionStatus status={connectionStatus} />
 
       {/* Chat Messages */}
       <ChatContainer
@@ -64,6 +50,41 @@ export function ChatAiContainer() {
           <div className="flex justify-center py-8">
             <Loader variant="pulse" size="lg" text="Loading conversation..." />
           </div>
+        )}
+
+        {/* Initial Welcome Message */}
+        {!isInitialLoad && messages.length === 0 && (
+          <Message className="justify-start">
+            <MessageAvatar
+              src="/avatars/ai.png"
+              alt="AI Assistant"
+              fallback="AI"
+            />
+            <div className="max-w-[85%] sm:max-w-[75%]">
+              <div className="bg-muted text-muted-foreground rounded-lg p-4 space-y-2">
+                <p className="font-medium text-foreground">
+                  👋 Hello! I&apos;m your AI assistant.
+                </p>
+                <p className="text-sm">
+                  I can help you with creating requests, managing tasks,
+                  organizing projects, and much more. Just ask me anything!
+                </p>
+                <div className="mt-3 pt-3 border-t border-border/50">
+                  <p className="text-xs text-muted-foreground font-medium mb-2">
+                    Try asking:
+                  </p>
+                  <ul className="text-xs text-muted-foreground space-y-1">
+                    <li>
+                      • &ldquo;Create a new request for authentication
+                      feature&rdquo;
+                    </li>
+                    <li>• &ldquo;Show me my recent tasks&rdquo;</li>
+                    <li>• &ldquo;Help me organize my project&rdquo;</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </Message>
         )}
 
         {/* Messages */}

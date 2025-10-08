@@ -6,9 +6,20 @@ export async function guestMiddleware(req: NextRequest) {
   const url = req.nextUrl.clone();
   const token = req.cookies.get(COOKIE_TOKEN_NAME);
 
+  // Allow both authenticated and unauthenticated users to see landing pages
+  if (
+    url.pathname === routes.landing.home ||
+    url.pathname === routes.landing.packages ||
+    url.pathname === routes.landing.checkout
+  ) {
+    return NextResponse.next();
+  }
+
+  // Redirect authenticated users from auth pages to dashboard
   if (token) {
     url.pathname = routes.dashboard;
     return NextResponse.redirect(url);
   }
+
   return NextResponse.next();
 }
