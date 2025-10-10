@@ -18,22 +18,170 @@ import {
 } from "../constants";
 import type {
   AssistantMessage,
-  AssistantProcessingMessage,
-  AssistantStreamingChunkMessage,
-  AssistantStreamingMessage,
   ChatMessage,
   ConnectionStatus,
   ErrorMessage,
-  FunctionCallMessage,
+  FunctionCallCompletedMessage,
+  FunctionCallStartedMessage,
   HistoryMessage,
   OutgoingChatMessage,
   ProcessingEvent,
-  ThinkingMessage,
-  ThinkingStoppedMessage,
+  ProcessingStartedMessage,
+  StreamChunkMessage,
+  StreamCompleteMessage,
   UseChatAiLogicReturn,
   UserMessage,
   WebSocketMessage,
 } from "../types";
+
+// ============================================
+// UTILITY FUNCTIONS
+// ============================================
+
+const getFunctionDisplayName = (
+  functionName: string
+): {
+  executing: string;
+  completed: string;
+  failed: string;
+} => {
+  const functionMessages: Record<
+    string,
+    { executing: string; completed: string; failed: string }
+  > = {
+    // Task & Request Management
+    get_project_overview: {
+      executing: "Fetching project overview...",
+      completed: "Project overview retrieved",
+      failed: "Failed to fetch project overview",
+    },
+    get_tasks: {
+      executing: "Fetching tasks...",
+      completed: "Tasks retrieved successfully",
+      failed: "Failed to fetch tasks",
+    },
+    get_requests: {
+      executing: "Fetching requests...",
+      completed: "Requests retrieved successfully",
+      failed: "Failed to fetch requests",
+    },
+    get_task_by_id: {
+      executing: "Fetching task details...",
+      completed: "Task details retrieved",
+      failed: "Failed to fetch task details",
+    },
+    get_request_by_id: {
+      executing: "Fetching request details...",
+      completed: "Request details retrieved",
+      failed: "Failed to fetch request details",
+    },
+    search_tasks_and_requests: {
+      executing: "Searching tasks and requests...",
+      completed: "Search completed",
+      failed: "Search failed",
+    },
+    get_user_tasks: {
+      executing: "Fetching your tasks...",
+      completed: "Your tasks retrieved",
+      failed: "Failed to fetch your tasks",
+    },
+    create_request: {
+      executing: "Creating request...",
+      completed: "Request created successfully",
+      failed: "Failed to create request",
+    },
+    create_task: {
+      executing: "Creating task...",
+      completed: "Task created successfully",
+      failed: "Failed to create task",
+    },
+    create_request_with_tasks: {
+      executing: "Creating request with tasks...",
+      completed: "Request and tasks created successfully",
+      failed: "Failed to create request with tasks",
+    },
+    check_user_credits: {
+      executing: "Checking your credits...",
+      completed: "Credits checked",
+      failed: "Failed to check credits",
+    },
+
+    // User & Project Management
+    get_session_context: {
+      executing: "Fetching session information...",
+      completed: "Session information retrieved",
+      failed: "Failed to fetch session information",
+    },
+    check_user_has_project: {
+      executing: "Checking project status...",
+      completed: "Project status checked",
+      failed: "Failed to check project status",
+    },
+    create_project: {
+      executing: "Creating project...",
+      completed: "Project created successfully",
+      failed: "Failed to create project",
+    },
+    get_onboarding_status: {
+      executing: "Checking onboarding status...",
+      completed: "Onboarding status retrieved",
+      failed: "Failed to check onboarding status",
+    },
+    update_project_stack: {
+      executing: "Updating project stack...",
+      completed: "Project stack updated",
+      failed: "Failed to update project stack",
+    },
+    check_website_stack: {
+      executing: "Analyzing website stack...",
+      completed: "Website stack analyzed",
+      failed: "Failed to analyze website stack",
+    },
+    store_source_code_access: {
+      executing: "Storing source code access...",
+      completed: "Source code access stored",
+      failed: "Failed to store source code access",
+    },
+    check_github_repo_access: {
+      executing: "Checking GitHub repository access...",
+      completed: "GitHub access verified",
+      failed: "Failed to check GitHub access",
+    },
+    initiate_github_oauth: {
+      executing: "Initiating GitHub authentication...",
+      completed: "GitHub authentication initiated",
+      failed: "Failed to initiate GitHub authentication",
+    },
+    check_github_oauth_status: {
+      executing: "Checking GitHub authentication status...",
+      completed: "GitHub authentication status checked",
+      failed: "Failed to check GitHub authentication",
+    },
+    get_github_service_account_info: {
+      executing: "Fetching GitHub service account info...",
+      completed: "GitHub account info retrieved",
+      failed: "Failed to fetch GitHub account info",
+    },
+    schedule_expert_meeting: {
+      executing: "Scheduling expert meeting...",
+      completed: "Meeting scheduled successfully",
+      failed: "Failed to schedule meeting",
+    },
+    provide_fallback_estimation: {
+      executing: "Providing estimation...",
+      completed: "Estimation provided",
+      failed: "Failed to provide estimation",
+    },
+  };
+
+  return (
+    functionMessages[functionName] || {
+      executing: `Executing ${functionName.replace(/_/g, " ")}...`,
+      completed: `${functionName.replace(/_/g, " ")} completed`,
+      failed: `${functionName.replace(/_/g, " ")} failed`,
+    }
+  );
+};
 
 export const useChatAiLogic = (): UseChatAiLogicReturn => {
   const { data: profileData } = useGetProfile();
@@ -55,6 +203,9 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
   const [isHistoryEnd, setIsHistoryEnd] = useState(false);
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [currentRequestId, setCurrentRequestId] = useState<string | null>(null);
+  const [streamingMessageId, setStreamingMessageId] = useState<string | null>(
+    null
+  );
 
   // ============================================
   // REFS (Non-reactive values)
@@ -143,16 +294,24 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
     async (functionName: string) => {
       switch (functionName) {
         case "create_request_with_tasks":
-          // Invalidate requests list
-          queryClient.invalidateQueries({
+          // Invalidate and refetch requests list
+          await queryClient.invalidateQueries({
             queryKey: [queryKeys.requests.list],
           });
-          // Invalidate requests statistics
-          queryClient.invalidateQueries({
+          await queryClient.refetchQueries({
+            queryKey: [queryKeys.requests.list],
+          });
+
+          // Invalidate and refetch requests statistics
+          await queryClient.invalidateQueries({
             queryKey: [queryKeys.requests.statistics],
           });
+          await queryClient.refetchQueries({
+            queryKey: [queryKeys.requests.statistics],
+          });
+
           console.log(
-            "✅ Invalidated requests list and statistics after create_request_with_tasks"
+            "✅ Reloaded requests list and statistics after create_request_with_tasks"
           );
           break;
 
@@ -192,7 +351,8 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
   const handleUserMessage = useCallback((data: UserMessage) => {
     const userMsg: ChatMessage = {
       message_id: `user-${data.timestamp}`,
-      type: "user_message",
+      type: data.type,
+      role: "user",
       content: data.message,
       timestamp: data.timestamp,
       user_info: {
@@ -210,112 +370,17 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
     });
   }, []);
 
-  const handleThinkingMessage = useCallback((data: ThinkingMessage) => {
-    setIsThinking(true);
-    setProcessingEvents((prev) => [
-      ...prev.filter((e) => e.type !== "thinking"),
-      {
-        id: `thinking-${Date.now()}`,
-        type: "thinking",
-        message: `Thinking${data.dots}`,
-        timestamp: data.timestamp,
-      },
-    ]);
-  }, []);
-
-  const handleThinkingStoppedMessage = useCallback(
-    (data: ThinkingStoppedMessage) => {
-      setIsThinking(false);
-      setProcessingEvents([]);
-    },
-    []
-  );
-
-  const handleProcessingMessage = useCallback(
-    (data: AssistantProcessingMessage) => {
-      if (data.status === "started") {
-        setIsThinking(false);
-        setIsProcessing(true);
-        // Clear all thinking events and non-function events, keep only function calls
-        setProcessingEvents((prev) => [
-          ...prev.filter(
-            (e) => e.type === "function_call" && e.status !== "completed"
-          ),
-          {
-            id: `processing-${data.run_id}`,
-            type: "assistant_processing",
-            status: "started",
-            message: data.message,
-            timestamp: data.timestamp,
-          },
-        ]);
-      } else if (data.status === "completed") {
-        setProcessingEvents((prev) =>
-          prev.filter((e) => e.id !== `processing-${data.run_id}`)
-        );
-      }
-    },
-    []
-  );
-
-  const handleFunctionCallMessage = useCallback(
-    (data: FunctionCallMessage) => {
-      const eventId = `function-${data.function_name}-${data.timestamp}`;
-
-      if (data.status === "started") {
-        setProcessingEvents(
-          (prev) =>
-            [
-              ...prev,
-              {
-                id: eventId,
-                type: "function_call",
-                status: "started",
-                message: `Executing ${data.function_name}...`,
-                function_name: data.function_name,
-                progress: data.progress,
-                timestamp: data.timestamp,
-              },
-            ] as ProcessingEvent[]
-        );
-      } else if (data.status === "completed") {
-        setProcessingEvents((prev) =>
-          prev.map((event) =>
-            event.function_name === data.function_name
-              ? {
-                  ...event,
-                  status: "completed" as const,
-                  message:
-                    data.result_summary || `${data.function_name} completed`,
-                  execution_time: data.execution_time,
-                }
-              : event
-          )
-        );
-
-        // Invalidate requests query when create_request_with_tasks completes
-        handleQueryInvalidation(data.function_name);
-
-        // Remove completed function call after 2 seconds
-        setTimeout(() => {
-          setProcessingEvents((prev) => prev.filter((e) => e.id !== eventId));
-        }, 2000);
-      }
-    },
-    [handleQueryInvalidation]
-  );
-
-  const handleStreamingStartMessage = useCallback(
-    (data: AssistantStreamingMessage) => {
-      setIsThinking(false);
-      setIsProcessing(true);
-      // Clear all thinking events and add streaming status
+  const handleProcessingStartedMessage = useCallback(
+    (data: ProcessingStartedMessage) => {
+      console.log("🤔 Processing started - showing thinking indicator");
+      setIsThinking(true);
+      setIsProcessing(false);
       setProcessingEvents([
         {
-          id: `streaming-${Date.now()}`,
-          type: "assistant_processing",
-          status: "streaming",
-          message: data.message || "Streaming response...",
+          id: `thinking-${data.message_id}`,
+          type: "processing_started",
+          status: "started",
+          message: "Thinking...",
           timestamp: data.timestamp,
         },
       ]);
@@ -323,121 +388,133 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
     []
   );
 
-  const handleStreamingChunkMessage = useCallback(
-    (data: AssistantStreamingChunkMessage) => {
-      setMessages((prev) => {
-        // Find existing streaming message
-        const streamingIndex = prev.findIndex(
-          (msg) =>
-            msg.message_id?.startsWith("streaming-") &&
-            msg.type === "assistant_message" &&
-            msg.metadata?.is_streaming
-        );
+  const handleStreamChunkMessage = useCallback((data: StreamChunkMessage) => {
+    console.log("📥 Stream chunk received:", data.content?.substring(0, 50));
 
-        if (streamingIndex >= 0) {
-          // Update existing streaming message
-          const updated = [...prev];
-          updated[streamingIndex] = {
-            ...updated[streamingIndex],
-            content: data.accumulated_text,
-            metadata: {
-              ...updated[streamingIndex].metadata,
-              is_streaming: !data.is_complete,
-              is_final: false,
-            },
-          };
-          return updated;
-        } else {
-          // Create new streaming message
-          return [
-            ...prev,
-            {
-              message_id: `streaming-${Date.now()}`,
-              type: "assistant_message",
-              content: data.accumulated_text,
-              timestamp: data.timestamp,
-              metadata: {
-                is_streaming: !data.is_complete,
-                is_final: false,
-              },
-            },
-          ];
-        }
-      });
+    // Clear thinking state and processing events when first chunk arrives
+    setIsThinking(false);
+    setIsProcessing(true);
+    setProcessingEvents([]);
 
-      // Clear all processing states when streaming is complete
-      if (data.is_complete) {
-        setIsThinking(false);
-        setIsProcessing(false);
-        setProcessingEvents([]);
+    // Track the currently streaming message
+    setStreamingMessageId(data.message_id);
+
+    setMessages((prev) => {
+      const streamingIndex = prev.findIndex(
+        (msg) => msg.message_id === data.message_id
+      );
+
+      const streamMessage: ChatMessage = {
+        message_id: data.message_id,
+        type: "stream_chunk",
+        role: "assistant",
+        content: data.accumulated || data.content || data.message,
+        timestamp: data.timestamp,
+      };
+
+      if (streamingIndex >= 0) {
+        // Update existing streaming message with accumulated content
+        const updated = [...prev];
+        updated[streamingIndex] = streamMessage;
+        return updated;
+      } else {
+        // Create new streaming message
+        return [...prev, streamMessage];
       }
+    });
+  }, []);
+
+  const handleStreamCompleteMessage = useCallback(
+    (data: StreamCompleteMessage) => {
+      console.log("✅ Stream complete");
+      setIsThinking(false);
+      setIsProcessing(false);
+      setProcessingEvents([]);
+      setCurrentRequestId(null);
+
+      // Clear streaming message ID to indicate streaming is complete
+      setStreamingMessageId(null);
     },
     []
   );
 
-  const handleAssistantMessage = useCallback((data: AssistantMessage) => {
-    const isFinalResponse = data.metadata?.is_final !== false;
+  const handleFunctionCallStarted = useCallback(
+    (data: FunctionCallStartedMessage) => {
+      const eventId = `function-${data.message_id}`;
+      const displayMessages = getFunctionDisplayName(data.function_name);
 
-    if (isFinalResponse) {
-      setIsThinking(false);
-      setIsProcessing(false);
-      setProcessingEvents([]);
-      setCurrentRequestId(null); // Clear request tracking
-
-      const isStreamingComplete = data.metadata?.streaming_complete;
-
-      if (isStreamingComplete) {
-        // Replace streaming message with final message
-        setMessages((prev) => {
-          const streamingIndex = prev.findIndex(
-            (msg) =>
-              msg.message_id?.startsWith("streaming-") &&
-              msg.type === "assistant_message" &&
-              msg.metadata?.is_streaming !== undefined
-          );
-
-          if (streamingIndex >= 0) {
-            const updated = [...prev];
-            updated[streamingIndex] = {
-              message_id: `assistant-${Date.now()}`,
-              type: "assistant_message",
-              content: data.message,
+      setProcessingEvents(
+        (prev) =>
+          [
+            ...prev,
+            {
+              id: eventId,
+              type: "function_call_started",
+              status: "started",
+              message: displayMessages.executing,
+              message_id: data.message_id,
+              function_name: data.function_name,
               timestamp: data.timestamp,
-              metadata: {
-                ...data.metadata,
-                is_streaming: false,
-                is_final: true,
-              },
-            };
-            return updated;
-          } else {
-            // No streaming message found, add new one
-            return [
-              ...prev,
-              {
-                message_id: `assistant-${Date.now()}`,
-                type: "assistant_message",
-                content: data.message,
+            },
+          ] as ProcessingEvent[]
+      );
+    },
+    []
+  );
+
+  const handleFunctionCallCompleted = useCallback(
+    (data: FunctionCallCompletedMessage) => {
+      const eventId = `function-${data.message_id}`;
+      const displayMessages = getFunctionDisplayName(data.function_name);
+
+      setProcessingEvents((prev) =>
+        prev.map((event) =>
+          event.message_id === data.message_id
+            ? {
+                ...event,
+                type: "function_call_completed",
+                status: data.result.success ? "success" : "failed",
+                message: data.result.success
+                  ? displayMessages.completed
+                  : displayMessages.failed,
+                result: data.result,
                 timestamp: data.timestamp,
-                metadata: data.metadata,
-              },
-            ];
-          }
-        });
-      } else {
-        // Non-streaming message, just add it
-        setMessages((prev) => [
-          ...prev,
-          {
-            message_id: `assistant-${Date.now()}`,
-            type: "assistant_message",
-            content: data.message,
-            timestamp: data.timestamp,
-            metadata: data.metadata,
-          },
-        ]);
+              }
+            : event
+        )
+      );
+
+      // Invalidate requests query when function completes successfully
+      if (data.result.success) {
+        handleQueryInvalidation(data.function_name);
       }
-    }
+
+      // Remove completed function call after 2 seconds
+      setTimeout(() => {
+        setProcessingEvents((prev) => prev.filter((e) => e.id !== eventId));
+      }, 2000);
+    },
+    [handleQueryInvalidation]
+  );
+
+  const handleAssistantMessage = useCallback((data: AssistantMessage) => {
+    setIsThinking(false);
+    setIsProcessing(false);
+    setProcessingEvents([]);
+    setCurrentRequestId(null);
+    setStreamingMessageId(null);
+
+    // Add assistant message
+    setMessages((prev) => [
+      ...prev,
+      {
+        message_id: `assistant-${Date.now()}`,
+        type: "assistant",
+        role: "assistant",
+        content: data.message,
+        timestamp: data.timestamp,
+      },
+    ]);
   }, []);
 
   const handleErrorMessage = useCallback((data: ErrorMessage) => {
@@ -465,7 +542,7 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
 
           // For assistant messages, use timestamp as message_id to ensure uniqueness
           const messageId =
-            msg.type === "assistant_message"
+            msg.type === "assistant"
               ? `assistant-${msg.timestamp}`
               : msg.message_id;
 
@@ -474,9 +551,9 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
             const transformedMsg: ChatMessage = {
               message_id: messageId,
               type: msg.type,
+              role: msg.role,
               content: content,
               timestamp: msg.timestamp,
-              metadata: msg.metadata, // Use metadata as-is from server (includes is_historical)
               user_info: msg.user_info,
             };
             messageMap.set(messageId, transformedMsg);
@@ -547,28 +624,24 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
           handleUserMessage(data);
           break;
 
-        case MESSAGE_TYPES.THINKING:
-          handleThinkingMessage(data);
+        case MESSAGE_TYPES.PROCESSING_STARTED:
+          handleProcessingStartedMessage(data);
           break;
 
-        case MESSAGE_TYPES.THINKING_STOPPED:
-          handleThinkingStoppedMessage(data);
+        case MESSAGE_TYPES.STREAM_CHUNK:
+          handleStreamChunkMessage(data);
           break;
 
-        case MESSAGE_TYPES.ASSISTANT_PROCESSING:
-          handleProcessingMessage(data);
+        case MESSAGE_TYPES.STREAM_COMPLETE:
+          handleStreamCompleteMessage(data);
           break;
 
-        case MESSAGE_TYPES.FUNCTION_CALL:
-          handleFunctionCallMessage(data);
+        case MESSAGE_TYPES.FUNCTION_CALL_STARTED:
+          handleFunctionCallStarted(data);
           break;
 
-        case MESSAGE_TYPES.ASSISTANT_STREAMING:
-          handleStreamingStartMessage(data);
-          break;
-
-        case MESSAGE_TYPES.ASSISTANT_STREAMING_CHUNK:
-          handleStreamingChunkMessage(data); // CRITICAL for streaming
+        case MESSAGE_TYPES.FUNCTION_CALL_COMPLETED:
+          handleFunctionCallCompleted(data);
           break;
 
         case MESSAGE_TYPES.ASSISTANT_MESSAGE:
@@ -594,12 +667,11 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
     [
       currentRequestId,
       handleUserMessage,
-      handleThinkingMessage,
-      handleThinkingStoppedMessage,
-      handleProcessingMessage,
-      handleFunctionCallMessage,
-      handleStreamingStartMessage,
-      handleStreamingChunkMessage,
+      handleProcessingStartedMessage,
+      handleStreamChunkMessage,
+      handleStreamCompleteMessage,
+      handleFunctionCallStarted,
+      handleFunctionCallCompleted,
       handleAssistantMessage,
       handleErrorMessage,
       handleHistoryMessage,
@@ -726,6 +798,7 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
     setIsThinking(false);
     setIsProcessing(false);
     setCurrentRequestId(null);
+    setStreamingMessageId(null);
   }, []);
 
   const resetThread = useCallback(() => {
@@ -792,5 +865,6 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
     isConnected,
     clearMessages,
     resetThread,
+    streamingMessageId,
   };
 };

@@ -44,13 +44,6 @@ export function ChatAiPromptInput({
     setInput(value);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSubmit();
-    }
-  };
-
   const isDisabled = !isReady || isLoading || isProcessing;
 
   return (
@@ -72,7 +65,6 @@ export function ChatAiPromptInput({
               : "Ask me anything..."
           }
           disabled={isDisabled}
-          onKeyDown={handleKeyDown}
         />
         <PromptInputActions className="justify-end pt-2">
           <PromptInputAction

@@ -6,12 +6,11 @@ export type WebSocketMessage =
   | ConnectionEstablishedMessage
   | RequestStartedMessage
   | UserMessage
-  | ThinkingMessage
-  | ThinkingStoppedMessage
-  | AssistantProcessingMessage
-  | FunctionCallMessage
-  | AssistantStreamingMessage
-  | AssistantStreamingChunkMessage
+  | ProcessingStartedMessage
+  | StreamChunkMessage
+  | StreamCompleteMessage
+  | FunctionCallStartedMessage
+  | FunctionCallCompletedMessage
   | AssistantMessage
   | ErrorMessage
   | PongMessage
@@ -32,9 +31,12 @@ export type RequestStartedMessage = {
 };
 
 export type UserMessage = {
-  type: "user_message";
+  id: string;
   message: string;
+  message_id: string;
+  role: "user";
   timestamp: string;
+  type: "user_message_received";
   user_info: {
     id: number;
     username: string;
@@ -42,49 +44,44 @@ export type UserMessage = {
   };
 };
 
-export type ThinkingMessage = {
-  type: "thinking";
-  dots: string;
+export type ProcessingStartedMessage = {
+  type: "processing_started";
+  message_id: string;
   timestamp: string;
 };
 
-export type ThinkingStoppedMessage = {
-  type: "thinking_stopped";
-  timestamp: string;
-};
-
-export type AssistantProcessingMessage = {
-  type: "assistant_processing";
-  status: "started" | "completed";
-  message: string;
-  run_id: string;
-  function_count?: number;
-  timestamp: string;
-};
-
-export type FunctionCallMessage = {
-  type: "function_call";
-  status: "started" | "completed";
+export type FunctionCallStartedMessage = {
+  type: "function_call_started";
   function_name: string;
-  function_args?: Record<string, any>;
-  progress?: string;
-  execution_time?: number;
-  result_summary?: string;
+  message_id: string;
   timestamp: string;
 };
 
-export type AssistantStreamingMessage = {
-  type: "assistant_streaming";
-  status: "started";
+export type FunctionCallCompletedMessage = {
+  type: "function_call_completed";
+  function_name: string;
+  message_id: string;
+  result: {
+    success: boolean;
+    [key: string]: any;
+  };
+  timestamp: string;
+};
+
+export type StreamChunkMessage = {
+  accumulated: string;
+  content: string;
+  id: string;
   message: string;
+  message_id: string;
+  role: "assistant";
   timestamp: string;
+  type: "stream_chunk";
 };
 
-export type AssistantStreamingChunkMessage = {
-  type: "assistant_streaming_chunk";
-  chunk: string;
-  accumulated_text: string;
-  is_complete: boolean;
+export type StreamCompleteMessage = {
+  type: "stream_complete";
+  message_id: string;
   timestamp: string;
 };
 
@@ -92,13 +89,6 @@ export type AssistantMessage = {
   type: "assistant_message";
   message: string;
   timestamp: string;
-  metadata?: {
-    tokens_used?: number;
-    model?: string;
-    processing_time?: number;
-    is_final?: boolean;
-    streaming_complete?: boolean;
-  };
 };
 
 export type ErrorMessage = {
@@ -154,19 +144,10 @@ export type OutgoingHistoryMessage = {
 
 export type ChatMessage = {
   message_id: string;
-  type: "user_message" | "assistant_message" | "assistant_streaming_chunk";
-  chunk?: string;
+  type: "user_message_received" | "stream_chunk" | "assistant";
+  role: "user" | "assistant";
   content: string;
   timestamp: string;
-  metadata?: {
-    is_streaming?: boolean;
-    is_final?: boolean;
-    streaming_complete?: boolean;
-    is_historical?: boolean;
-    tokens_used?: number;
-    model?: string;
-    processing_time?: number;
-  };
   user_info?: {
     id: number;
     username: string;
@@ -177,20 +158,21 @@ export type ChatMessage = {
 export type ProcessingEvent = {
   id: string;
   type:
-    | "thinking"
-    | "assistant_processing"
+    | "processing_started"
     | "request_started"
-    | "function_call"
-    | "thinking_stopped"
-    | "assistant_status"
-    | "assistant_streaming_chunk";
+    | "function_call_started"
+    | "function_call_completed"
+    | "stream_complete";
   status?:
     | "started"
     | "completed"
+    | "success"
+    | "failed"
     | "streaming"
     | "executing_functions"
     | "error";
   message: string;
+  message_id?: string;
   function_name?:
     | "get_project_overview"
     | "get_tasks"
@@ -219,6 +201,10 @@ export type ProcessingEvent = {
     | "provide_fallback_estimation";
   progress?: string;
   execution_time?: number;
+  result?: {
+    success: boolean;
+    [key: string]: any;
+  };
   timestamp: string;
 };
 
@@ -245,4 +231,5 @@ export type UseChatAiLogicReturn = {
   isConnected: boolean;
   clearMessages: () => void;
   resetThread: () => void;
+  streamingMessageId: string | null;
 };
