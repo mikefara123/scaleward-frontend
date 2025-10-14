@@ -77,10 +77,10 @@ export function VisualOverviewDashboard({ analysis }: VisualOverviewDashboardPro
       <div className="grid gap-4 md:grid-cols-3">
         <MetricCard
           title="Analysis Quality"
-          value={analysis.quality_score ? `${Math.round(analysis.quality_score * 100)}%` : "N/A"}
+          value={(analysis as any).quality_score ? `${Math.round((analysis as any).quality_score * 100)}%` : "N/A"}
           description="Confidence score"
           icon={ShieldCheck}
-          valueClassName={analysis.quality_score && analysis.quality_score >= 0.8 ? "text-green-600 dark:text-green-400" : ""}
+          valueClassName={(analysis as any).quality_score && (analysis as any).quality_score >= 0.8 ? "text-green-600 dark:text-green-400" : ""}
         />
         <MetricCard
           title="Processing Time"
