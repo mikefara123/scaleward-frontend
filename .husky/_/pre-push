@@ -34,7 +34,7 @@ if [ "$DOC_ONLY" = true ]; then
   echo "✅ Pre-push checks passed"
 else
   echo "⏳ Building the project..."
-  pnpm build
+  pnpm build:ci
   
   if [ $? -ne 0 ]; then
     echo "❌ Build failed. Please fix errors before pushing."

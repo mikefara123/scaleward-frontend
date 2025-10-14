@@ -28,8 +28,8 @@ export function useGetArtifacts({
       
       // Backend returns 200 with status field
       if (data.status === "no_analysis" || data.status === "generating") {
-        // Return null data but don't treat as error
-        return { status: data.status, data: null, available: false };
+        // Return empty data but don't treat as error
+        return { status: data.status, data: {}, available: false } as unknown as AnalysisArtifact;
       }
       
       return data;
