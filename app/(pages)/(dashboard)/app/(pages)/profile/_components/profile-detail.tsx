@@ -1,9 +1,6 @@
 "use client";
 
 import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
   Button,
   Card,
   CardContent,
@@ -13,7 +10,7 @@ import {
   Skeleton,
 } from "@components/ui";
 import { useIsMobile } from "@hooks/use-mobile";
-import { Edit, FileText, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Edit, Mail, Phone, User } from "lucide-react";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { useGetProfile } from "../_hooks";
 import { ProfileEditDialog } from "./profile-edit-dialog";
@@ -28,15 +25,20 @@ const FieldItem = ({
   icon: React.ReactNode;
 }) => {
   return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2 text-muted-foreground">
+    <div className="flex items-start gap-4 p-4 rounded-lg border bg-card hover:bg-accent/5 transition-colors">
+      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
         {icon}
-        <h3 className="font-medium">{label}</h3>
       </div>
-      <p className="pl-6 text-sm">{value}</p>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium text-muted-foreground mb-1">
+          {label}
+        </p>
+        <p className="text-base font-medium break-words">{value}</p>
+      </div>
     </div>
   );
 };
+
 export function ProfileDetail() {
   const { data: profileData, isLoading } = useGetProfile();
   const profile = profileData?.result;
@@ -46,29 +48,17 @@ export function ProfileDetail() {
     return <ProfileDetailSkeleton />;
   }
 
-  const fullName =
-    profile.first_name.trim() || profile.last_name.trim()
-      ? `${profile.first_name} ${profile.last_name}`
-      : "Not specified";
-
-  const fullAddress =
-    profile.street_address.trim() ||
-    profile.city.trim() ||
-    profile.state.trim() ||
-    profile.postal_code.trim()
-      ? `${profile.street_address} ${profile.city}${
-          profile.city && profile.state ? ", " : ""
-        }${profile.state} ${profile.postal_code}`
-      : "Not specified";
-
-  const bio = profile.bio.trim() || "Not specified";
-  const initials = `${profile.first_name.charAt(0)}${profile.last_name.charAt(
-    0
-  )}`.toUpperCase();
+  const firstName = profile.first_name.trim() || "Not specified";
+  const lastName = profile.last_name.trim() || "Not specified";
+  const email = profile.email || "Not specified";
+  const phone = profile.phone_number
+    ? formatPhoneNumberIntl(profile.phone_number)
+    : "Not specified";
+  const company = profile.company_name?.trim() || "Not specified";
 
   return (
     <Card className="shadow-none">
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
+      <CardHeader className="flex flex-row items-center justify-between pb-6">
         <div>
           <CardTitle className="text-2xl font-bold">
             Personal Information
@@ -79,9 +69,14 @@ export function ProfileDetail() {
         </div>
         <ProfileEditDialog
           trigger={
-            isMobile && (
+            isMobile ? (
               <Button variant="ghost" size="sm">
-                <Edit />
+                <Edit className="h-4 w-4" />
+              </Button>
+            ) : (
+              <Button variant="outline" size="sm">
+                <Edit className="h-4 w-4 mr-2" />
+                Edit Profile
               </Button>
             )
           }
@@ -89,58 +84,32 @@ export function ProfileDetail() {
       </CardHeader>
 
       <CardContent>
-        <div className="flex flex-col md:flex-row gap-8">
-          {/* Left column with avatar and basic info */}
-          <div className="md:w-1/3 space-y-6">
-            <div className="flex flex-col items-center md:items-start">
-              <Avatar className="h-32 w-32 rounded-xl shadow-md mb-4">
-                {profile.avatar ? (
-                  <AvatarImage
-                    src={profile.avatar}
-                    alt={`${profile.first_name} ${profile.last_name}`}
-                  />
-                ) : (
-                  <AvatarFallback className="text-2xl bg-primary/10 text-primary">
-                    {initials}
-                  </AvatarFallback>
-                )}
-              </Avatar>
-
-              <h2 className="text-xl font-semibold capitalize">{fullName}</h2>
-              <p className="text-muted-foreground">{profile.email}</p>
-            </div>
-          </div>
-
-          {/* Right column with detailed information */}
-          <div className="md:w-2/3 mt-6 md:mt-0">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="space-y-6">
-                <FieldItem
-                  label="Email"
-                  value={profile.email}
-                  icon={<Mail className="h-4 w-4" />}
-                />
-                <FieldItem
-                  label="Phone"
-                  value={formatPhoneNumberIntl(profile.phone_number)}
-                  icon={<Phone className="h-4 w-4" />}
-                />
-              </div>
-
-              <div className="space-y-6">
-                <FieldItem
-                  label="Address"
-                  value={fullAddress}
-                  icon={<MapPin className="h-4 w-4" />}
-                />
-                <FieldItem
-                  label="Bio"
-                  value={bio}
-                  icon={<FileText className="h-4 w-4" />}
-                />
-              </div>
-            </div>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <FieldItem
+            label="First Name"
+            value={firstName}
+            icon={<User className="h-5 w-5" />}
+          />
+          <FieldItem
+            label="Last Name"
+            value={lastName}
+            icon={<User className="h-5 w-5" />}
+          />
+          <FieldItem
+            label="Email Address"
+            value={email}
+            icon={<Mail className="h-5 w-5" />}
+          />
+          <FieldItem
+            label="Phone Number"
+            value={phone}
+            icon={<Phone className="h-5 w-5" />}
+          />
+          <FieldItem
+            label="Company Name"
+            value={company}
+            icon={<Building2 className="h-5 w-5" />}
+          />
         </div>
       </CardContent>
     </Card>
@@ -150,58 +119,30 @@ export function ProfileDetail() {
 function ProfileDetailSkeleton() {
   return (
     <Card className="shadow-none">
-      <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-2">
+      <CardHeader className="flex flex-row items-center justify-between pb-6">
         <div className="space-y-2">
           <Skeleton className="h-7 w-48" />
-          <Skeleton className="h-4 w64" />
+          <Skeleton className="h-4 w-64" />
         </div>
-        <Skeleton className="h-9 w28" />
+        <Skeleton className="h-9 w-28" />
       </CardHeader>
 
       <CardContent>
-        <div className="flex flex-col md:flex-row gap-8">
-          {/* Left column with avatar and basic info */}
-          <div className="md:w-1/3 space-y-6">
-            <div className="flex flex-col items-center md:items-start space-y-4">
-              <Skeleton className="h-32 w-32" />
-              <Skeleton className="h-6 w-40" />
-              <Skeleton className="h-4 w-48" />
-              <Skeleton className="h-6 w-24" />
-            </div>
-          </div>
-
-          {/* Right column with detailed information */}
-          <div className="md:w-2/3 mt-6 md:mt-0">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="space-y-6">
-                {Array(3)
-                  .fill(null)
-                  .map((_, i) => (
-                    <div key={`left-${i}`} className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Skeleton className="h-4 w-4" />
-                        <Skeleton className="h-4 w-24" />
-                      </div>
-                      <Skeleton className="h-5 w-40" />
-                    </div>
-                  ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {Array(5)
+            .fill(null)
+            .map((_, i) => (
+              <div
+                key={i}
+                className="flex items-start gap-4 p-4 rounded-lg border"
+              >
+                <Skeleton className="w-10 h-10 rounded-full" />
+                <div className="flex-1 space-y-2">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-5 w-40" />
+                </div>
               </div>
-
-              <div className="space-y-6">
-                {Array(2)
-                  .fill(null)
-                  .map((_, i) => (
-                    <div key={`right-${i}`} className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Skeleton className="h-4 w-4" />
-                        <Skeleton className="h-4 w-24" />
-                      </div>
-                      <Skeleton className="h-5 w-40" />
-                    </div>
-                  ))}
-              </div>
-            </div>
-          </div>
+            ))}
         </div>
       </CardContent>
     </Card>

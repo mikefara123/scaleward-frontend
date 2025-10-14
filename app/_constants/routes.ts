@@ -26,6 +26,7 @@ export const routes = {
   integrations: {
     github: "/app/integrations/github",
   },
+  knowledgeBase: "/app/knowledge-base",
   onboarding: {
     ai: "/onboarding",
     sourceCode: "/onboarding/source-code",

@@ -15,14 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@components/ui/dialog";
+import { GitHubDisconnectDialog } from "./github-disconnect-dialog";
 import { Badge } from "@components/ui/badge";
 import { Skeleton } from "@components/ui/skeleton";
 import { toast } from "sonner";
@@ -224,37 +217,11 @@ export function GitHubConnectionCard() {
             </Button>
 
             {/* Disconnect Confirmation Dialog */}
-            <Dialog
+            <GitHubDisconnectDialog
               open={showDisconnectDialog}
               onOpenChange={setShowDisconnectDialog}
-            >
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Disconnect GitHub?</DialogTitle>
-                  <DialogDescription>
-                    This will remove access to your GitHub repositories. You
-                    can reconnect at any time.
-                  </DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                  <Button
-                    variant="outline"
-                    onClick={() => setShowDisconnectDialog(false)}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    variant="destructive"
-                    onClick={handleDisconnect}
-                    disabled={disconnectGitHub.isPending}
-                  >
-                    {disconnectGitHub.isPending
-                      ? "Disconnecting..."
-                      : "Disconnect"}
-                  </Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
+              onConfirm={handleDisconnect}
+            />
           </div>
         ) : (
           <div className="space-y-4">

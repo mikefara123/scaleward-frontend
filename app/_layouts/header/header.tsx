@@ -1,6 +1,6 @@
 "use client";
 
-import { FolderCode } from "lucide-react";
+import { FolderCode, BookOpen } from "lucide-react";
 
 import { ChatSidebarTrigger } from "@/app/_components/chat";
 import ChatAiTrigger from "@/app/ai-chat/components/chat-ai-trigger";
@@ -8,6 +8,7 @@ import { LogoWithText } from "@components/layout/_components/logo";
 import { Button, useSidebar } from "@components/ui";
 import { NavUser } from "@layouts/sidebar/nav-user";
 import { ProjectSwitch } from "@layouts/sidebar/project-switch";
+import { routes } from "@constants/routes";
 import Link from "next/link";
 type Props = {
   hideProjectSwitch?: boolean;
@@ -42,6 +43,12 @@ export function Header({
             </Button>
           )}
           {!hideProjectSwitch && <ProjectSwitch />}
+          <Link href={routes.knowledgeBase}>
+            <Button variant="ghost" size="sm" className="gap-2">
+              <BookOpen className="h-4 w-4" />
+              <span className="hidden sm:inline">Knowledge Base</span>
+            </Button>
+          </Link>
         </div>
         {!hideLogo && (
           <Link href="/app" className="absolute left-1/2 -translate-x-1/2">

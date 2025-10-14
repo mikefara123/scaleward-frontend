@@ -58,7 +58,7 @@ function GitHubCallbackContent() {
           setStatus("success");
           // Redirect to profile after a short delay
           setTimeout(() => {
-            router.push("/profile");
+            router.push("/app/profile");
           }, 2000);
         },
         onError: (error: unknown) => {
@@ -133,7 +133,7 @@ function GitHubCallbackContent() {
                   </p>
                 </div>
                 <Button
-                  onClick={() => router.push("/profile")}
+                  onClick={() => router.push("/app/profile")}
                   className="w-full"
                 >
                   Return to Profile
