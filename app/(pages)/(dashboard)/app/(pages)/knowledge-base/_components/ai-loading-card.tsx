@@ -67,7 +67,7 @@ export function AILoadingCard({
           <p className="text-xs text-muted-foreground">
             <Sparkles className="mr-1 inline h-3 w-3 text-purple-500" />
             AI is analyzing your codebase to generate detailed insights. 
-            You'll see results here once the analysis completes.
+            You&apos;ll see results here once the analysis completes.
           </p>
         </div>
       </CardContent>

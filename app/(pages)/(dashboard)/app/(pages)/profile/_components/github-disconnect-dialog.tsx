@@ -94,7 +94,7 @@ export function GitHubDisconnectDialog({
 
             <p className="text-sm font-medium">
               Your Knowledge Base configurations and existing data will NOT be deleted.
-              You'll need to reconnect GitHub to analyze or update your codebases.
+              You&apos;ll need to reconnect GitHub to analyze or update your codebases.
             </p>
           </DialogDescription>
         </DialogHeader>

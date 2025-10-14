@@ -201,7 +201,7 @@ export function KBSetupWizard({ knowledgeBaseId, onComplete }: KBSetupWizardProp
             </div>
             <h3 className="text-lg font-semibold mb-2">Setup Complete!</h3>
             <p className="text-sm text-muted-foreground">
-              Your Knowledge Base is ready. Click "Analyze Codebase" to start the analysis.
+              Your Knowledge Base is ready. Click &quot;Analyze Codebase&quot; to start the analysis.
             </p>
           </div>
         )}

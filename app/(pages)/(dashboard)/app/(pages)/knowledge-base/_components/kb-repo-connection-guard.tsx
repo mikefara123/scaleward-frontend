@@ -159,10 +159,10 @@ export function KBRepoConnectionGuard({
           <div className="flex items-center justify-between">
             <div className="space-y-1">
               <h4 className="text-sm font-medium">
-                Analyzing {kbRepos.length} Repository(ies)
+                Analyzing {kbRepos?.length || 0} Repository(ies)
               </h4>
               <div className="flex flex-wrap gap-2">
-                {kbRepos.map((repo) => (
+                {kbRepos?.map((repo) => (
                   <Badge key={repo.id} variant="secondary" className="gap-1">
                     {repo.repo_name}
                     <span className="text-xs text-muted-foreground">
