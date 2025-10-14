@@ -54,7 +54,7 @@ export function ProfileDetail() {
   const phone = profile.phone_number
     ? formatPhoneNumberIntl(profile.phone_number)
     : "Not specified";
-  const company = profile.company_name?.trim() || "Not specified";
+  const company = (profile as any).company_name?.trim() || "Not specified";
 
   return (
     <Card className="shadow-none">

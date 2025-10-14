@@ -77,7 +77,7 @@ const ProfileEditForm = ({
       first_name: profile?.first_name || "",
       last_name: profile?.last_name || "",
       phone_number: profile?.phone_number || "",
-      company_name: profile?.company_name || "",
+      company_name: (profile as any)?.company_name || "",
     },
   });
 
@@ -88,7 +88,7 @@ const ProfileEditForm = ({
         first_name: profile.first_name || "",
         last_name: profile.last_name || "",
         phone_number: profile.phone_number || "",
-        company_name: profile.company_name || "",
+        company_name: (profile as any).company_name || "",
       });
     }
   }, [profile, form]);
