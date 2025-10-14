@@ -41,6 +41,7 @@ import {
   DualAnalysisProgress,
   AILoadingCard,
   AILoadingIndicator,
+  RepoArchitectureDiagram,
 } from "./_components";
 import type {
   ArchitectureDiagram as ArchitectureDiagramType,
@@ -50,6 +51,7 @@ import type {
   AuditReport,
   ApiDocumentation,
   FeatureMap,
+  RepoArchitecture,
 } from "./_types";
 
 export default function KnowledgeBasePage() {
@@ -100,44 +102,60 @@ export default function KnowledgeBasePage() {
   // Show Quick Analysis results as soon as static analysis completes
   const showQuickResults = staticAnalysisComplete || isAnalysisComplete;
 
-  // Only fetch AI-dependent artifacts if AI analysis is complete
-  const shouldFetchArtifacts = !!knowledgeBase?.id && hasConfiguredRepos && (aiAnalysisStatus === "completed" || isAnalysisComplete);
+  // Only fetch static artifacts if static analysis is complete
+  const shouldFetchStaticArtifacts = 
+    !!knowledgeBase?.id && 
+    hasConfiguredRepos && 
+    staticAnalysisComplete;
 
-  // Fetch artifacts for different tabs (only when conditions are met)
-  const { data: architectureArtifact } = useGetArtifacts({
-    knowledgeBaseId: knowledgeBase?.id || 0,
-    artifactType: "architecture",
-    enabled: shouldFetchArtifacts,
-  });
+  // Only fetch AI artifacts if AI analysis is complete
+  const shouldFetchAIArtifacts = 
+    !!knowledgeBase?.id && 
+    hasConfiguredRepos && 
+    (aiAnalysisStatus === "completed");
 
+  // Static artifacts (available after static analysis)
   const { data: metricsArtifact } = useGetArtifacts({
     knowledgeBaseId: knowledgeBase?.id || 0,
     artifactType: "metrics",
-    enabled: shouldFetchArtifacts,
+    enabled: shouldFetchStaticArtifacts,
   });
 
   const { data: techStackArtifact } = useGetArtifacts({
     knowledgeBaseId: knowledgeBase?.id || 0,
     artifactType: "tech_stack",
-    enabled: shouldFetchArtifacts,
+    enabled: shouldFetchStaticArtifacts,
+  });
+
+  const { data: repoArchitectureArtifact } = useGetArtifacts({
+    knowledgeBaseId: knowledgeBase?.id || 0,
+    artifactType: "repo_architecture",
+    enabled: shouldFetchStaticArtifacts,
+  });
+
+  // AI-dependent artifacts (only fetch when AI is done)
+  const { data: architectureArtifact } = useGetArtifacts({
+    knowledgeBaseId: knowledgeBase?.id || 0,
+    artifactType: "architecture",
+    enabled: shouldFetchAIArtifacts,
   });
 
   const { data: featureMapArtifact } = useGetArtifacts({
     knowledgeBaseId: knowledgeBase?.id || 0,
     artifactType: "feature_map",
-    enabled: shouldFetchArtifacts,
+    enabled: shouldFetchAIArtifacts,
   });
 
   const { data: apiDocsArtifact } = useGetArtifacts({
     knowledgeBaseId: knowledgeBase?.id || 0,
     artifactType: "api_documentation",
-    enabled: shouldFetchArtifacts,
+    enabled: shouldFetchAIArtifacts,
   });
 
   const { data: auditArtifact } = useGetArtifacts({
     knowledgeBaseId: knowledgeBase?.id || 0,
     artifactType: "audit_report",
-    enabled: shouldFetchArtifacts,
+    enabled: shouldFetchAIArtifacts,
   });
 
   // Fetch custom documents (only if repos are configured)
@@ -343,6 +361,11 @@ export default function KnowledgeBasePage() {
               analysisStatus && "id" in analysisStatus ? analysisStatus : null
             }
           />
+
+          {/* Repository Architecture (Quick Analysis) */}
+          {repoArchitectureArtifact?.data && (
+            <RepoArchitectureDiagram data={repoArchitectureArtifact.data as RepoArchitecture} />
+          )}
 
           {/* Tech Stack Section */}
           {techStackArtifact?.data && (

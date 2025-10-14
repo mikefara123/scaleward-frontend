@@ -47,17 +47,52 @@ const getTechColor = (tech: string): string => {
 };
 
 export function TechStackVisual({ techStack }: TechStackVisualProps) {
+  // Validate techStack data
+  if (!techStack || typeof techStack !== 'object') {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Technology Stack</CardTitle>
+          <CardDescription>No technology stack data available</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-center h-40 text-muted-foreground">
+            Run analysis to detect technology stack
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+  
+  // Use new structure (frameworks, tools, databases) or fall back to legacy (technologies)
+  const allTechnologies = techStack.all_technologies || techStack.technologies || [];
+  
+  // Check if framework name contains any of these keywords (handles versions like "React 18", "Next.js 15")
+  const frontendKeywords = ["React", "Vue", "Angular", "Next", "Nuxt", "Svelte"];
+  const backendKeywords = ["Django", "Flask", "FastAPI", "Express", "Nest"];
+  
+  const frontendFrameworks = techStack.frameworks?.filter((f) =>
+    frontendKeywords.some(keyword => f.includes(keyword))
+  ) || [];
+  
+  const backendFrameworks = techStack.frameworks?.filter((f) =>
+    backendKeywords.some(keyword => f.includes(keyword))
+  ) || [];
+  
   const categories = techStack.categories || {
-    Frontend: techStack.technologies.filter((t) =>
-      ["React", "Vue.js", "Angular", "Next.js", "TypeScript"].includes(t)
-    ),
-    Backend: techStack.technologies.filter((t) =>
-      ["Django", "Flask", "FastAPI", "Express.js", "Node.js", "Python"].includes(t)
-    ),
-    Tools: techStack.technologies.filter((t) =>
-      !["React", "Vue.js", "Angular", "Next.js", "TypeScript", "Django", "Flask", "FastAPI", "Express.js", "Node.js", "Python"].includes(t)
-    ),
+    Frontend: frontendFrameworks,
+    Backend: backendFrameworks,
+    Tools: techStack.tools || [],
+    Databases: techStack.databases || [],
   };
+
+  // Get language counts - handle both new structure (languages) and legacy (stats.languages)
+  const languages = techStack.languages || techStack.stats?.languages || {};
+  const totalLanguages = Object.keys(languages).length;
+  const totalTechnologies = allTechnologies.length;
+  
+  // Check if we have any meaningful data
+  const hasData = totalLanguages > 0 || totalTechnologies > 0 || Object.values(categories).some(arr => arr.length > 0);
 
   return (
     <Card>
@@ -65,28 +100,24 @@ export function TechStackVisual({ techStack }: TechStackVisualProps) {
         <CardTitle>Technology Stack</CardTitle>
         <CardDescription>
           Technologies and frameworks used in this project
+          {techStack.is_fullstack && " (Full-stack)"}
+          {techStack.is_monorepo && " (Monorepo)"}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Summary Stats */}
-        <div className="grid grid-cols-4 gap-4 text-center">
+        <div className="grid grid-cols-3 gap-4 text-center">
           <div>
-            <div className="text-2xl font-bold">{techStack.stats.total_files}</div>
-            <div className="text-xs text-muted-foreground">Total Files</div>
-          </div>
-          <div>
-            <div className="text-2xl font-bold">{techStack.stats.code_files}</div>
-            <div className="text-xs text-muted-foreground">Code Files</div>
-          </div>
-          <div>
-            <div className="text-2xl font-bold">
-              {Object.keys(techStack.stats.languages).length}
-            </div>
+            <div className="text-2xl font-bold">{totalLanguages}</div>
             <div className="text-xs text-muted-foreground">Languages</div>
           </div>
           <div>
-            <div className="text-2xl font-bold">{techStack.technologies.length}</div>
+            <div className="text-2xl font-bold">{totalTechnologies}</div>
             <div className="text-xs text-muted-foreground">Technologies</div>
+          </div>
+          <div>
+            <div className="text-2xl font-bold">{techStack.primary_language || "N/A"}</div>
+            <div className="text-xs text-muted-foreground">Primary Language</div>
           </div>
         </div>
 
@@ -115,16 +146,16 @@ export function TechStackVisual({ techStack }: TechStackVisualProps) {
         })}
 
         {/* Language Distribution */}
-        {techStack.stats.languages && Object.keys(techStack.stats.languages).length > 0 && (
+        {languages && Object.keys(languages).length > 0 && (
           <>
             <Separator />
             <div className="space-y-2">
               <h4 className="font-semibold text-sm">Language Distribution</h4>
               <div className="space-y-2">
-                {Object.entries(techStack.stats.languages)
+                {Object.entries(languages)
                   .sort(([, a], [, b]) => b - a)
                   .map(([lang, count]) => {
-                    const total = Object.values(techStack.stats.languages).reduce(
+                    const total = Object.values(languages).reduce(
                       (acc, val) => acc + val,
                       0
                     );
@@ -150,6 +181,16 @@ export function TechStackVisual({ techStack }: TechStackVisualProps) {
               </div>
             </div>
           </>
+        )}
+        
+        {/* Empty State if no meaningful data */}
+        {!hasData && (
+          <div className="flex items-center justify-center h-32 text-muted-foreground">
+            <div className="text-center space-y-2">
+              <p>No technology stack detected</p>
+              <p className="text-sm">Analysis may still be in progress</p>
+            </div>
+          </div>
         )}
       </CardContent>
     </Card>

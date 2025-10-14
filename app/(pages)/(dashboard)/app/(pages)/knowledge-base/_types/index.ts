@@ -27,7 +27,8 @@ export type ArtifactType =
   | "dependency_graph"
   | "metrics"
   | "audit_report"
-  | "tech_stack";
+  | "tech_stack"
+  | "repo_architecture";
 
 export type DocumentType =
   | "note"
@@ -222,14 +223,62 @@ export type ApiDocumentation = {
 
 // Tech stack types
 export type TechStack = {
-  technologies: string[];
-  stats: {
-    total_files: number;
-    code_files: number;
-    total_lines: number;
+  frameworks: string[];
+  tools: string[];
+  databases: string[];
+  languages: Record<string, number>;
+  all_technologies: string[];
+  primary_language: string;
+  is_monorepo: boolean;
+  is_fullstack: boolean;
+  // Legacy fields for backwards compatibility
+  technologies?: string[];
+  stats?: {
+    total_files?: number;
+    code_files?: number;
+    total_lines?: number;
     languages: Record<string, number>;
   };
   categories?: Record<string, string[]>;
+};
+
+// Repository Architecture types
+export type RepoArchitectureRepository = {
+  id: string;
+  name: string;
+  type: RepositoryType;
+  confidence: number;
+  is_primary?: boolean;
+  tech_stack?: {
+    frameworks?: string[];
+    primary_language?: string;
+  };
+};
+
+export type RepoArchitectureConnection = {
+  from: string;
+  to: string;
+  type: string;
+  confidence: number;
+  evidence?: string[];
+};
+
+export type RepoArchitecture = {
+  repositories: {
+    frontend: RepoArchitectureRepository[];
+    backend: RepoArchitectureRepository[];
+    other: RepoArchitectureRepository[];
+    all: RepoArchitectureRepository[];
+  };
+  connections: RepoArchitectureConnection[];
+  layout: string;
+  summary: {
+    total_repos: number;
+    total_connections: number;
+    has_frontend: boolean;
+    has_backend: boolean;
+    architecture_type: string;
+  };
 };
 
 // Metrics types

@@ -25,9 +25,24 @@ export function useGetArtifacts({
       const { data } = await axios.get(
         endpoints.knowledgeBase.artifacts.byType(knowledgeBaseId, artifactType)
       );
+      
+      // Backend returns 200 with status field
+      if (data.status === "no_analysis" || data.status === "generating") {
+        // Return null data but don't treat as error
+        return { status: data.status, data: null, available: false };
+      }
+      
       return data;
     },
     enabled: enabled && !!knowledgeBaseId && !!artifactType,
+    retry: (failureCount, error: any) => {
+      // Don't retry if backend says data isn't available yet
+      if (error?.response?.data?.status === "generating") {
+        return false;
+      }
+      // Retry up to 2 times for actual errors
+      return failureCount < 2;
+    },
     staleTime: 5 * 60 * 1000, // 5 minutes - artifacts don't change frequently
     gcTime: 30 * 60 * 1000, // 30 minutes
   });

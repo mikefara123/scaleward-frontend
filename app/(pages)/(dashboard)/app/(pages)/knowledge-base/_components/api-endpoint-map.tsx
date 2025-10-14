@@ -45,6 +45,20 @@ export function ApiEndpointMap({ apiDocs }: ApiEndpointMapProps) {
     setOpenEndpoints(newOpen);
   };
 
+  // Check if endpoints exist
+  if (!apiDocs || !apiDocs.endpoints || apiDocs.endpoints.length === 0) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>API Endpoints</CardTitle>
+          <CardDescription>
+            No API endpoints found in the analysis
+          </CardDescription>
+        </CardHeader>
+      </Card>
+    );
+  }
+
   // Group endpoints by base path
   const groupedEndpoints = apiDocs.endpoints.reduce(
     (acc, endpoint) => {

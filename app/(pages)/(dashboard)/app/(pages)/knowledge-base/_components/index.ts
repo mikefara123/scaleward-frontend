@@ -23,4 +23,5 @@ export { KBSetupWizard } from "./kb-setup-wizard";
 export { AnalysisProgressDetail } from "./analysis-progress-detail";
 export { DualAnalysisProgress } from "./dual-analysis-progress";
 export { AILoadingCard, AILoadingIndicator } from "./ai-loading-card";
+export { RepoArchitectureDiagram } from "./repo-architecture-diagram";
 

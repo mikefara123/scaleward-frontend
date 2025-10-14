@@ -16,7 +16,9 @@ import {
   Sparkles,
   Clock,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  XCircle,
+  Info
 } from "lucide-react";
 import type { AnalysisStatus as AnalysisStatusType } from "../_types";
 
@@ -160,7 +162,12 @@ export function DualAnalysisProgress({
       </Card>
 
       {/* AI Analysis Card */}
-      <Card className={aiStatus === "completed" ? "border-purple-500/50" : aiStatus === "in_progress" ? "border-purple-500" : ""}>
+      <Card className={
+        aiStatus === "completed" ? "border-purple-500/50" : 
+        aiStatus === "in_progress" ? "border-purple-500" : 
+        aiStatus === "failed" ? "border-red-500/50" :
+        ""
+      }>
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -168,6 +175,10 @@ export function DualAnalysisProgress({
                 <CheckCircle2 className="h-5 w-5 text-purple-500" />
               ) : aiStatus === "in_progress" ? (
                 <Sparkles className="h-5 w-5 animate-pulse text-purple-500" />
+              ) : aiStatus === "failed" ? (
+                <XCircle className="h-5 w-5 text-red-500" />
+              ) : aiStatus === "skipped" ? (
+                <Info className="h-5 w-5 text-yellow-500" />
               ) : staticComplete ? (
                 <Clock className="h-5 w-5 text-muted-foreground" />
               ) : (
@@ -178,13 +189,21 @@ export function DualAnalysisProgress({
             <Badge 
               variant={
                 aiStatus === "completed" ? "default" : 
-                aiStatus === "in_progress" ? "secondary" : 
+                aiStatus === "in_progress" ? "secondary" :
+                aiStatus === "failed" ? "destructive" :
+                aiStatus === "skipped" ? "secondary" :
                 "outline"
               }
-              className={aiStatus === "in_progress" ? "bg-purple-500" : ""}
+              className={
+                aiStatus === "in_progress" ? "bg-purple-500" :
+                aiStatus === "skipped" ? "bg-yellow-500" :
+                ""
+              }
             >
               {aiStatus === "completed" ? "Complete" : 
-               aiStatus === "in_progress" ? "In Progress" : 
+               aiStatus === "in_progress" ? "In Progress" :
+               aiStatus === "failed" ? "Failed" :
+               aiStatus === "skipped" ? "Skipped" :
                staticComplete ? "Queued" : "Waiting"}
             </Badge>
           </div>
@@ -193,6 +212,10 @@ export function DualAnalysisProgress({
               ? "Enhanced insights & documentation ready"
               : aiStatus === "in_progress"
               ? "Adding AI-powered insights..."
+              : aiStatus === "failed"
+              ? "AI analysis encountered errors. Quick Analysis results are available."
+              : aiStatus === "skipped"
+              ? "AI analysis skipped. Configure API keys to enable."
               : staticComplete
               ? "Starting AI analysis..."
               : "Starts after Quick Analysis"
