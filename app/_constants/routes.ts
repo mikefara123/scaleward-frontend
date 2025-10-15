@@ -21,6 +21,7 @@ export const routes = {
   billing: "/app/billing",
   policy: "/app/policy",
   profile: "/app/profile",
+  settings: "/app/settings",
   notifications: "/app/notifications",
   tickets: "/app/tickets",
   integrations: {

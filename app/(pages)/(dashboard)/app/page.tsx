@@ -1,5 +1,6 @@
 "use client";
 
+import { routes } from "@/app/_constants/routes";
 import { DataTable, requestcolumns } from "@components/data-table";
 import {
   FilterSet,
@@ -195,7 +196,7 @@ export default function Home() {
                 onPaginationChange={handlePaginationChange}
                 pageSize={filters.limit}
                 pageIndex={filters.offset}
-                onRowClick={(data) => push(`/requests/${data.uuid}`)}
+                onRowClick={(data) => push(routes.requests(data.uuid))}
               />
             </TabsContent>
             <TabsContent value="kanban" className="flex flex-col gap-4">
