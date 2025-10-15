@@ -1,23 +1,25 @@
 "use client";
 
-import { BadgeCheck, CreditCard, LogOut, Ticket } from "lucide-react";
+import {
+  BadgeCheck,
+  CreditCard,
+  Github,
+  LogOut,
+  Settings,
+  Ticket,
+} from "lucide-react";
 
 import { DarkModeToggle } from "@components/layout/_components/dark-mode-toggle";
 import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
   Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@components/ui";
 import { routes } from "@constants/routes";
-import { useGetProfile } from "@profile/_hooks";
 import endpoints from "@services/endpoints";
 import { useClearOnboardingMetaData } from "@store/useOnboardingStore";
 import { useClearProject } from "@store/useProjectStore";
@@ -53,7 +55,6 @@ type ProfileDropdownProps = {
 export function ProfileDropdown({ open, onOpenChange }: ProfileDropdownProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { data: profileData } = useGetProfile();
   const { data: planData } = useGetCurrentPlan();
   const clearProject = useClearProject();
   const clearOnboardingMetaData = useClearOnboardingMetaData();
@@ -71,25 +72,13 @@ export function ProfileDropdown({ open, onOpenChange }: ProfileDropdownProps) {
       });
   };
 
-  const user = profileData?.result;
   const planName = planData?.result?.plan_name || "Free Plan";
-  const avatarFallback =
-    user?.first_name && user?.last_name
-      ? `${user?.first_name?.charAt(0)}${user?.last_name?.charAt(0)}`
-      : "PR";
 
   return (
     <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger asChild>
-        <Button className="size-8" variant="outline" size="icon">
-          <Avatar className="size-8 rounded-lg">
-            {user?.avatar && (
-              <AvatarImage src={user?.avatar} alt={user?.first_name} />
-            )}
-            <AvatarFallback className="rounded-lg bg-transparent">
-              {avatarFallback}
-            </AvatarFallback>
-          </Avatar>
+        <Button variant="ghost" size="icon">
+          <Settings className="h-5 w-5" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -98,25 +87,6 @@ export function ProfileDropdown({ open, onOpenChange }: ProfileDropdownProps) {
         align="end"
         sideOffset={4}
       >
-        <DropdownMenuLabel className="p-0 font-normal">
-          <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-            <Avatar className="h-8 w-8 rounded-lg">
-              {user?.avatar && (
-                <AvatarImage src={user?.avatar} alt={user?.first_name} />
-              )}
-              <AvatarFallback className="rounded-md bg-transparent">
-                {avatarFallback}
-              </AvatarFallback>
-            </Avatar>
-            <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">
-                {user?.first_name} {user?.last_name}
-              </span>
-              <span className="truncate text-xs">{user?.email}</span>
-            </div>
-          </div>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <NextLink href={routes.profile}>
             <DropdownMenuItem className="cursor-pointer">
@@ -139,6 +109,21 @@ export function ProfileDropdown({ open, onOpenChange }: ProfileDropdownProps) {
             <DropdownMenuItem className="cursor-pointer">
               <Ticket />
               Ticketing/Support
+            </DropdownMenuItem>
+          </NextLink>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <NextLink href={routes.settings}>
+            <DropdownMenuItem className="cursor-pointer">
+              <Settings />
+              Settings
+            </DropdownMenuItem>
+          </NextLink>
+          <NextLink href={routes.integrations.github}>
+            <DropdownMenuItem className="cursor-pointer">
+              <Github />
+              GitHub Integration
             </DropdownMenuItem>
           </NextLink>
         </DropdownMenuGroup>
