@@ -110,22 +110,157 @@ Enhance the AI chat system to support interactive messages with selectable optio
 
 None - all state managed client-side and through WebSocket messages.
 
+### WebSocket Message Format
+
+**Important**:
+
+- `structured_data` is **ONLY** sent on `stream_complete` events, never during `stream_chunk` streaming
+- `structured_data` is **OPTIONAL** - it's only included if the AI has interactive questions for the user
+- If there are no questions, `stream_complete` is sent without `structured_data`
+
+**Actual `stream_complete` Message Structure:**
+
+When streaming is complete and the AI has interactive questions, the socket emits a `stream_complete` event with the following structure:
+
+```json
+{
+  "type": "stream_complete",
+  "structured_data": {
+    "type": "multiple-choice-question",
+    "options": [
+      {
+        "id": 1,
+        "label": "Yes, submit to team",
+        "value": "yes"
+      },
+      {
+        "id": 2,
+        "label": "No, I need to modify it",
+        "value": "no"
+      },
+      {
+        "id": 3,
+        "label": "Let me think about it",
+        "value": "maybe"
+      }
+    ],
+    "question": "I've created draft request #66 for this feature. Would you like me to submit it to the team?",
+    "variant": "single-choice"
+  }
+}
+```
+
+**Field Descriptions:**
+
+- `type`: Always `"stream_complete"` for end-of-stream messages
+- `structured_data`: Object containing interactive elements
+  - `type`: Interaction type (`"multiple-choice-question"`, `"confirmation"`, `"task-list"`, etc.)
+  - `options`: Array of selectable options
+    - `id`: Unique identifier for the option
+    - `label`: Display text for the option
+    - `value`: Value to send back when selected
+  - `question`: The question or prompt text to display
+  - `variant`: Selection mode (`"single-choice"`, `"multiple-choice"`)
+
+**User Selection Response Format:**
+
+When user selects an option, send back:
+
+```json
+{
+  "type": "user_selection",
+  "message_id": "msg_123",
+  "selection": {
+    "option_ids": [1],
+    "values": ["yes"],
+    "timestamp": "2025-10-16T10:30:00Z"
+  }
+}
+```
+
 ## Implementation Plan
 
 ### Phase 1: Type System & Data Structures (2 hours)
 
 1. Update `app/ai-chat/types.ts`:
 
-   - Add `StructuredData` discriminated union type
-   - Add `ConfirmationData`, `TaskListData`, `MultipleChoiceData` types
-   - Add `ConfirmationOption` with disabled state support
-   - Add `UserSelection` type for tracking choices
-   - Extend `StreamChunkMessage` with optional `structured_data` field
-   - Extend `ChatMessage` with `structured_data` and `user_selection` fields
+   ```typescript
+   // Option type for interactive choices
+   type InteractiveOption = {
+     id: number;
+     label: string;
+     value: string;
+     disabled?: boolean;
+     disabledReason?: string;
+   };
+
+   // Structured data types
+   type MultipleChoiceQuestionData = {
+     type: "multiple-choice-question";
+     question: string;
+     options: InteractiveOption[];
+     variant: "single-choice" | "multiple-choice";
+   };
+
+   type ConfirmationData = {
+     type: "confirmation";
+     question: string;
+     options: InteractiveOption[];
+     variant: "default" | "warning" | "error" | "success";
+   };
+
+   type TaskListData = {
+     type: "task-list";
+     question: string;
+     tasks: Array<{
+       id: number;
+       title: string;
+       description?: string;
+       credits: number;
+       disabled?: boolean;
+       disabledReason?: string;
+     }>;
+     variant: "single-select" | "multi-select";
+   };
+
+   type StructuredData =
+     | MultipleChoiceQuestionData
+     | ConfirmationData
+     | TaskListData;
+
+   // User selection tracking
+   type UserSelection = {
+     option_ids: number[];
+     values: string[];
+     timestamp: string;
+   };
+
+   // Extend StreamChunkMessage
+   type StreamChunkMessage = {
+     type: "stream_chunk" | "stream_complete";
+     content?: string;
+     structured_data?: StructuredData;
+   };
+
+   // Extend ChatMessage
+   type ChatMessage = {
+     // ... existing fields
+     structured_data?: StructuredData;
+     user_selection?: UserSelection;
+   };
+   ```
 
 2. Update `app/ai-chat/constants.ts`:
-   - Add structured data type constants
-   - Add selection action type constants
+   ```typescript
+   // Structured data type constants
+   export const STRUCTURED_DATA_TYPES = {
+     MULTIPLE_CHOICE: "multiple-choice-question",
+     CONFIRMATION: "confirmation",
+     TASK_LIST: "task-list",
+   } as const;
+   // Selection action type constants
+   export const SELECTION_ACTION_TYPE = "user_selection";
+   ```
 
 ### Phase 2: Interactive Message Components (4 hours)
 
