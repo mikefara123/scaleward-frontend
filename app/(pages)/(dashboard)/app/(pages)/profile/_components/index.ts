@@ -4,7 +4,6 @@
 
 // Existing profile components
 export { ProfileDetail } from "./profile-detail";
-export { UserProjects } from "./user-projects";
 
 // GitHub integration components
 export { GitHubConnectionCard } from "./github-connection-card";
