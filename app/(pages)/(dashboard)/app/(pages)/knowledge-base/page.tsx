@@ -5,12 +5,14 @@
  * Visual-first approach with interactive diagrams and metrics
  */
 
-import { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useProjectStore } from "@store/useProjectStore";
+import queryKeys from "@/app/_services/query-keys";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@components/ui/card";
 import { Button } from "@components/ui/button";
-import { Loader2, RefreshCw, AlertCircle, Sparkles } from "lucide-react";
+import { Progress } from "@components/ui/progress";
+import { Loader2, RefreshCw, AlertCircle, Sparkles, Brain } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@components/ui/alert";
 import {
   useGetKnowledgeBase,
@@ -61,6 +63,8 @@ import type {
 export default function KnowledgeBasePage() {
   const activeProject = useProjectStore((state) => state.activeProject);
   const [activeTab, setActiveTab] = useState("overview");
+  const queryClient = useQueryClient();
+  const previousStatusRef = useRef<string | null>(null);
 
   // Fetch knowledge base for current project
   const {
@@ -120,7 +124,8 @@ export default function KnowledgeBasePage() {
   const isLoadingStaticResults = isInTransition && !hasStaticData; // Show loading card during transition without data
   
   // AI trigger logic - show as soon as static is complete and we have data
-  const canTriggerAI = staticAnalysisComplete && hasStaticData && aiAnalysisStatus === "pending";
+  const canTriggerAI = staticAnalysisComplete && hasStaticData && 
+    aiAnalysisStatus === "pending" && !isAIAnalyzing;
   
   // Show tabs and content when we have actual data to display
   const showQuickResults = (staticAnalysisComplete && hasStaticData) || isFullyComplete;
@@ -156,12 +161,14 @@ export default function KnowledgeBasePage() {
     enabled: shouldFetchStaticArtifacts,
   });
 
-  // AI-dependent artifacts (only fetch when AI is done)
+  // Architecture is now available after static analysis (with ReactFlow format)
   const { data: architectureArtifact } = useGetArtifacts({
     knowledgeBaseId: knowledgeBase?.id || 0,
     artifactType: "architecture",
-    enabled: shouldFetchAIArtifacts,
+    enabled: shouldFetchStaticArtifacts,
   });
+
+  // AI-dependent artifacts (only fetch when AI is done)
 
   const { data: featureMapArtifact } = useGetArtifacts({
     knowledgeBaseId: knowledgeBase?.id || 0,
@@ -181,6 +188,35 @@ export default function KnowledgeBasePage() {
     enabled: shouldFetchAIArtifacts,
   });
 
+  // Auto-invalidate artifact cache when analysis completes
+  useEffect(() => {
+    const currentStatus = analysisStatus && "status" in analysisStatus ? analysisStatus.status : null;
+    const previousStatus = previousStatusRef.current;
+    
+    // Detect transition to completed state
+    const justCompleted = 
+      previousStatus !== "completed" && 
+      currentStatus === "completed";
+    
+    // Detect static analysis completion (Quick Analysis done)
+    const staticJustCompleted = 
+      analysisStatus && 
+      "static_analysis_complete" in analysisStatus &&
+      analysisStatus.static_analysis_complete === true &&
+      previousStatus !== "completed";
+    
+    if (justCompleted || staticJustCompleted) {
+      // Invalidate all artifact queries to force refetch
+      console.log("🔄 Analysis completed - invalidating artifact cache");
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.knowledgeBase.artifacts.all,
+      });
+    }
+    
+    // Update ref for next comparison
+    previousStatusRef.current = currentStatus;
+  }, [analysisStatus, queryClient]);
+
   // Fetch custom documents (only if repos are configured)
   const { data: documents = [] } = useGetDocuments(
     knowledgeBase?.id || 0,
@@ -192,7 +228,6 @@ export default function KnowledgeBasePage() {
   const semanticSearch = useSemanticSearch(knowledgeBase?.id || 0);
   
   // Manual AI analysis trigger
-  const queryClient = useQueryClient();
   const triggerAIAnalysis = useMutation({
     mutationFn: async () => {
       const response = await axios.post(
@@ -533,7 +568,7 @@ export default function KnowledgeBasePage() {
       )}
 
       {/* Manual AI Analysis Trigger */}
-      {canTriggerAI && (
+      {canTriggerAI && !isAIAnalyzing && (
         <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-indigo-50 dark:border-purple-800 dark:from-purple-950/50 dark:to-indigo-950/50">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
@@ -572,6 +607,33 @@ export default function KnowledgeBasePage() {
                   </>
                 )}
               </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* AI Progress Card - Show when analysis is running */}
+      {isAIAnalyzing && (
+        <Card className="border-purple-500 bg-gradient-to-br from-purple-50 to-transparent dark:from-purple-950/20">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
+              <Brain className="h-5 w-5 animate-pulse" />
+              AI Analysis In Progress
+            </CardTitle>
+            <CardDescription>
+              Analyzing your codebase with AI - {(analysisStatus && 'current_step' in analysisStatus) ? analysisStatus.current_step : 'Processing...'}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">Progress</span>
+                <span className="font-semibold">{(analysisStatus && 'progress_percentage' in analysisStatus) ? analysisStatus.progress_percentage : 0}%</span>
+              </div>
+              <Progress value={(analysisStatus && 'progress_percentage' in analysisStatus) ? analysisStatus.progress_percentage : 0} className="h-2" />
+              <p className="text-xs text-muted-foreground">
+                This usually takes 2-5 minutes. You can continue working while we analyze.
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -632,14 +694,16 @@ export default function KnowledgeBasePage() {
           />
 
           {/* Repository Architecture (Quick Analysis) */}
-          {repoArchitectureArtifact?.data && (
-            <RepoArchitectureDiagram data={repoArchitectureArtifact.data as RepoArchitecture} />
-          )}
+          {(repoArchitectureArtifact?.data?.data && (
+            <>
+              <RepoArchitectureDiagram data={repoArchitectureArtifact.data.data as unknown as RepoArchitecture} />
+            </>
+          )) as React.ReactNode}
 
           {/* Tech Stack Section */}
-          {techStackArtifact?.data && (
-            <TechStackVisual techStack={techStackArtifact.data as TechStack} />
-          )}
+          {(techStackArtifact?.data?.data && (
+            <TechStackVisual techStack={techStackArtifact.data.data as unknown as TechStack} />
+          )) as React.ReactNode}
 
           {!hasAnalysis && !isAnalyzing && (
             <Card>
@@ -669,64 +733,38 @@ export default function KnowledgeBasePage() {
 
         {/* Architecture Tab */}
         <TabsContent value="architecture" className="space-y-4">
-          {architectureArtifact?.data ? (
-            <ArchitectureDiagram
-              data={architectureArtifact.data as ArchitectureDiagramType}
-            />
-          ) : isAIAnalyzing ? (
-            <AILoadingCard
-              title="Architecture Diagram"
-              description="AI is analyzing system architecture and component relationships"
-              estimatedTime="2-5 minutes"
-            />
-          ) : canTriggerAI ? (
-            <Card className="border-yellow-200 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/20">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-yellow-700 dark:text-yellow-300">
-                  <Sparkles className="h-5 w-5" />
-                  Architecture Diagram
-                </CardTitle>
-                <CardDescription>
-                  AI analysis required to generate architecture insights
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Start AI analysis to get detailed architecture diagrams showing component relationships, 
-                  dependencies, and system structure.
-                </p>
-                <Button 
-                  onClick={() => triggerAIAnalysis.mutate()}
-                  disabled={triggerAIAnalysis.isPending}
-                  variant="outline"
-                  className="border-yellow-300 text-yellow-700 hover:bg-yellow-100 dark:border-yellow-700 dark:text-yellow-300"
-                >
-                  <Sparkles className="mr-2 h-4 w-4" />
-                  Start AI Analysis
-                </Button>
-              </CardContent>
-            </Card>
-          ) : (
+          {/* Repository Architecture (Multi-repo) */}
+          {((): React.ReactNode => {
+            if (!repoArchitectureArtifact?.data?.data) return null;
+            return <RepoArchitectureDiagram data={repoArchitectureArtifact.data.data as unknown as RepoArchitecture} />;
+          })()}
+
+          {/* Component Architecture (Single-repo) */}
+          {architectureArtifact?.data?.data && ((): React.ReactNode => {
+            const archData = architectureArtifact.data.data as unknown as ArchitectureDiagramType;
+            return Array.isArray(archData.nodes) && archData.nodes.length > 0 ? (
+              <ArchitectureDiagram data={archData} />
+            ) : null;
+          })()}
+          {!architectureArtifact?.data?.data && !repoArchitectureArtifact?.data?.data ? (
             <Card>
               <CardHeader>
-                <CardTitle>Architecture Diagram</CardTitle>
-                <CardDescription>
-                  Interactive visualization of system architecture
-                </CardDescription>
+                <CardTitle>System Architecture</CardTitle>
+                <CardDescription>No architecture data available</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="h-[400px] flex items-center justify-center text-muted-foreground">
-                  Run static analysis first to generate architecture diagram
+                  <p>Run analysis to generate architecture diagram</p>
                 </div>
               </CardContent>
             </Card>
-          )}
+          ) : null}
         </TabsContent>
 
         {/* Features Tab */}
         <TabsContent value="features" className="space-y-4">
-          {featureMapArtifact?.data ? (
-            <FeatureFlowCanvas featureMap={featureMapArtifact.data as FeatureMap} />
+          {featureMapArtifact?.data?.data ? (
+            <FeatureFlowCanvas featureMap={featureMapArtifact.data.data as FeatureMap} />
           ) : isAIAnalyzing ? (
             <AILoadingCard
               title="Features & Business Flows"
@@ -751,7 +789,7 @@ export default function KnowledgeBasePage() {
                 </p>
                 <Button 
                   onClick={() => triggerAIAnalysis.mutate()}
-                  disabled={triggerAIAnalysis.isPending}
+                  disabled={triggerAIAnalysis.isPending || isAIAnalyzing}
                   variant="outline"
                   className="border-yellow-300 text-yellow-700 hover:bg-yellow-100 dark:border-yellow-700 dark:text-yellow-300"
                 >
@@ -779,8 +817,8 @@ export default function KnowledgeBasePage() {
 
         {/* API Explorer Tab */}
         <TabsContent value="api" className="space-y-4">
-          {apiDocsArtifact?.data ? (
-            <ApiEndpointMap apiDocs={apiDocsArtifact.data as ApiDocumentation} />
+          {apiDocsArtifact?.data?.data ? (
+            <ApiEndpointMap apiDocs={apiDocsArtifact.data.data as ApiDocumentation} />
           ) : isAIAnalyzing ? (
             <AILoadingCard
               title="API Explorer"
@@ -805,7 +843,7 @@ export default function KnowledgeBasePage() {
                 </p>
                 <Button 
                   onClick={() => triggerAIAnalysis.mutate()}
-                  disabled={triggerAIAnalysis.isPending}
+                  disabled={triggerAIAnalysis.isPending || isAIAnalyzing}
                   variant="outline"
                   className="border-yellow-300 text-yellow-700 hover:bg-yellow-100 dark:border-yellow-700 dark:text-yellow-300"
                 >
@@ -833,8 +871,8 @@ export default function KnowledgeBasePage() {
 
         {/* Code Insights Tab */}
         <TabsContent value="metrics" className="space-y-4">
-          {metricsArtifact?.data ? (
-            <CodeMetricsDashboard metrics={metricsArtifact.data as CodeMetrics} />
+          {metricsArtifact?.data?.data ? (
+            <CodeMetricsDashboard metrics={metricsArtifact.data.data as CodeMetrics} />
           ) : (
             <Card>
               <CardHeader>
@@ -856,9 +894,9 @@ export default function KnowledgeBasePage() {
 
         {/* Audit Dashboard Tab */}
         <TabsContent value="audit" className="space-y-4">
-          {auditArtifact?.data ? (
+          {auditArtifact?.data?.data ? (
             <AuditDashboard
-              audit={auditArtifact.data as AuditReport}
+              audit={auditArtifact.data.data as AuditReport}
             />
           ) : (
             <Card>

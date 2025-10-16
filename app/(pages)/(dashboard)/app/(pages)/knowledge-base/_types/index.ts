@@ -223,7 +223,20 @@ export type ApiDocumentation = {
 
 // Tech stack types
 export type TechStack = {
-  frameworks: string[];
+  // New categorized framework structure
+  frameworks: {
+    backend: string[];
+    frontend: string[];
+    mobile: string[];
+  };
+  primary_frameworks: {
+    backend?: string;
+    frontend?: string;
+    mobile?: string;
+  };
+  confidence_scores: Record<string, number>;
+  
+  // Existing structure maintained for compatibility
   tools: string[];
   databases: string[];
   languages: Record<string, number>;
@@ -231,6 +244,7 @@ export type TechStack = {
   primary_language: string;
   is_monorepo: boolean;
   is_fullstack: boolean;
+  
   // Legacy fields for backwards compatibility
   technologies?: string[];
   stats?: {
@@ -250,8 +264,14 @@ export type RepoArchitectureRepository = {
   confidence: number;
   is_primary?: boolean;
   tech_stack?: {
-    frameworks?: string[];
+    frameworks?: string[]; // Flat array for display compatibility
     primary_language?: string;
+    frameworks_categorized?: {
+      // Original categorized structure (optional, for future use)
+      frontend?: string[];
+      backend?: string[];
+      mobile?: string[];
+    };
   };
 };
 
