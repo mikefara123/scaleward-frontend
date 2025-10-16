@@ -12,7 +12,7 @@ type RightSidebarState = {
 export const useSidebarStore = create<RightSidebarState>()(
   persist(
     (set, get) => ({
-      isOpen: false,
+      isOpen: true,
       children: null,
       toggleRightSidebar: () => set({ isOpen: !get().isOpen }),
       setRightSidebarOpen: (isOpen) => set({ isOpen }),
