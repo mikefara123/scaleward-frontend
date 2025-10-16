@@ -68,6 +68,7 @@ export function ChatAiContainer() {
         <ChatAiMessageList
           messages={messages}
           streamingMessageId={streamingMessageId}
+          onSendMessage={sendMessage}
         />
 
         {/* Scroll anchor */}

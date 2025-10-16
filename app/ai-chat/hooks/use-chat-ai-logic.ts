@@ -264,6 +264,9 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
         }
       }, PERFORMANCE_CONFIG.PING_INTERVAL);
     },
+    onMessage: () => {
+      // Message handling is done via lastMessage
+    },
     onClose: (event) => {
       setConnectionStatus("disconnected");
       handleConnectionClose(event);
@@ -293,6 +296,7 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
       console.log("🔄 Invalidating queries for function:", functionName);
       switch (functionName) {
         case "create_request_with_tasks":
+        case "cancel_request":
           // Invalidate and refetch requests list
           await queryClient.invalidateQueries({
             queryKey: [queryKeys.requests.list],
@@ -307,6 +311,9 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
           });
           await queryClient.refetchQueries({
             queryKey: [queryKeys.requests.statistics],
+          });
+          await queryClient.refetchQueries({
+            queryKey: [queryKeys.billings.paymentInfo],
           });
           break;
 
@@ -421,10 +428,28 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
       setProcessingEvents([]);
       setCurrentRequestId(null);
 
-      // Clear streaming message ID to indicate streaming is complete
-      setStreamingMessageId(null);
+      // If structured_data exists, attach it to the last assistant message
+      if (data.structured_data && streamingMessageId) {
+        setMessages((prev) => {
+          // Find the last assistant message to add structured_data
+          const lastAssistantIndex = [...prev]
+            .reverse()
+            .findIndex((msg) => msg.role === "assistant");
+          const resolvedIndex =
+            lastAssistantIndex >= 0 ? prev.length - 1 - lastAssistantIndex : -1;
+          if (resolvedIndex >= 0) {
+            const updated = [...prev];
+            updated[resolvedIndex] = {
+              ...updated[resolvedIndex],
+              structured_data: data.structured_data,
+            };
+            return updated;
+          }
+          return prev;
+        });
+      }
     },
-    []
+    [streamingMessageId]
   );
 
   const handleFunctionCallStarted = useCallback(
@@ -455,7 +480,7 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
     (data: FunctionCallCompletedMessage) => {
       const eventId = `function-${data.message_id}`;
       const displayMessages = getFunctionDisplayName(data.function_name);
-      console.log("🔄 Function call completed:", data);
+
       setProcessingEvents((prev) =>
         prev.map((event) =>
           event.message_id === data.message_id

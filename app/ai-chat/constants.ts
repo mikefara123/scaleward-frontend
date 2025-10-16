@@ -67,6 +67,7 @@ export const MESSAGE_TYPES = {
   PING: "ping",
   RESET_THREAD: "reset_thread",
   REQUEST_HISTORY: "history",
+  USER_SELECTION: "user_selection",
 } as const;
 
 // ============================================
@@ -79,6 +80,22 @@ export const PERFORMANCE_CONFIG = {
   PING_INTERVAL: 30000, // 30 seconds
   HISTORY_PAGE_SIZE: 50,
 } as const;
+
+// ============================================
+// STRUCTURED DATA TYPES (Interactive Messages)
+// ============================================
+
+export const STRUCTURED_DATA_TYPES = {
+  MULTIPLE_CHOICE: "multiple-choice-question",
+  CONFIRMATION: "confirmation",
+  TASK_LIST: "task-list",
+} as const;
+
+// ============================================
+// SELECTION ACTION TYPE
+// ============================================
+
+export const SELECTION_ACTION_TYPE = "user_selection" as const;
 
 // ============================================
 // ERROR MESSAGES
