@@ -21,7 +21,6 @@ import {
   useCreateDocument,
   useUpdateDocument,
   useDeleteDocument,
-  useTriggerComprehensiveAudit,
   useSemanticSearch,
   useGetKBRepositories,
 } from "./_hooks";
@@ -166,7 +165,6 @@ export default function KnowledgeBasePage() {
 
   // Document mutations
   const createDocument = useCreateDocument();
-  const comprehensiveAudit = useTriggerComprehensiveAudit(knowledgeBase?.id || 0);
   const semanticSearch = useSemanticSearch(knowledgeBase?.id || 0);
 
   // Handle manual analysis trigger
@@ -515,8 +513,6 @@ export default function KnowledgeBasePage() {
           {auditArtifact?.data ? (
             <AuditDashboard
               audit={auditArtifact.data as AuditReport}
-              onTriggerComprehensiveAudit={() => comprehensiveAudit.mutate()}
-              isComprehensiveAuditLoading={comprehensiveAudit.isPending}
             />
           ) : (
             <Card>
@@ -530,20 +526,9 @@ export default function KnowledgeBasePage() {
                 <div className="h-[400px] flex flex-col items-center justify-center text-center">
                   <p className="text-muted-foreground">
                     {hasAnalysis
-                      ? "Loading audit data..."
+                      ? "Comprehensive audit will be available when AI analysis completes..."
                       : "Run analysis to generate audit report"}
                   </p>
-                  {hasAnalysis && (
-                    <Button
-                      className="mt-4"
-                      onClick={() => comprehensiveAudit.mutate()}
-                      disabled={comprehensiveAudit.isPending}
-                    >
-                      {comprehensiveAudit.isPending
-                        ? "Running Comprehensive Audit..."
-                        : "Get Comprehensive Audit"}
-                    </Button>
-                  )}
                 </div>
               </CardContent>
             </Card>

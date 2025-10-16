@@ -1,4 +1,4 @@
-const prefix = "/ezpzrequests/requests";
+const prefix = "/client-requests/requests";
 
 const requests = {
   list: `${prefix}/`,
