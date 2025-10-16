@@ -245,7 +245,6 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
     readyState,
   } = useWebSocket(wsUrl, {
     onOpen: () => {
-      console.log("✅ WebSocket connected");
       setConnectionStatus("connected");
       reconnectAttemptsRef.current = 0;
 
@@ -266,7 +265,6 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
       }, PERFORMANCE_CONFIG.PING_INTERVAL);
     },
     onClose: (event) => {
-      console.log("❌ WebSocket disconnected", event.code);
       setConnectionStatus("disconnected");
       handleConnectionClose(event);
 
@@ -292,6 +290,7 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
    */
   const handleQueryInvalidation = useCallback(
     async (functionName: string) => {
+      console.log("🔄 Invalidating queries for function:", functionName);
       switch (functionName) {
         case "create_request_with_tasks":
           // Invalidate and refetch requests list
@@ -309,13 +308,10 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
           await queryClient.refetchQueries({
             queryKey: [queryKeys.requests.statistics],
           });
-
-          console.log(
-            "✅ Reloaded requests list and statistics after create_request_with_tasks"
-          );
           break;
 
         case "create_project":
+        case "update_project":
           // Invalidate and refetch projects
           await queryClient.invalidateQueries({
             queryKey: [queryKeys.projects.list],
@@ -334,9 +330,6 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
           // Set the first project as active (assuming it's the newly created one)
           if (projectsData?.result && projectsData.result.length > 0) {
             setActiveProject(projectsData.result[0]);
-            console.log(
-              "✅ Invalidated projects and activated newly created project"
-            );
           }
           break;
 
@@ -372,7 +365,6 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
 
   const handleProcessingStartedMessage = useCallback(
     (data: ProcessingStartedMessage) => {
-      console.log("🤔 Processing started - showing thinking indicator");
       setIsThinking(true);
       setIsProcessing(false);
       setProcessingEvents([
@@ -389,8 +381,6 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
   );
 
   const handleStreamChunkMessage = useCallback((data: StreamChunkMessage) => {
-    console.log("📥 Stream chunk received:", data.content?.substring(0, 50));
-
     // Clear thinking state and processing events when first chunk arrives
     setIsThinking(false);
     setIsProcessing(true);
@@ -426,7 +416,6 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
 
   const handleStreamCompleteMessage = useCallback(
     (data: StreamCompleteMessage) => {
-      console.log("✅ Stream complete");
       setIsThinking(false);
       setIsProcessing(false);
       setProcessingEvents([]);
@@ -466,17 +455,18 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
     (data: FunctionCallCompletedMessage) => {
       const eventId = `function-${data.message_id}`;
       const displayMessages = getFunctionDisplayName(data.function_name);
-
+      console.log("🔄 Function call completed:", data);
       setProcessingEvents((prev) =>
         prev.map((event) =>
           event.message_id === data.message_id
             ? {
                 ...event,
                 type: "function_call_completed",
-                status: data.result.success ? "success" : "failed",
-                message: data.result.success
-                  ? displayMessages.completed
-                  : displayMessages.failed,
+                status: data.result.status === "success" ? "success" : "failed",
+                message:
+                  data.result.status === "success"
+                    ? displayMessages.completed
+                    : displayMessages.failed,
                 result: data.result,
                 timestamp: data.timestamp,
               }
@@ -485,7 +475,7 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
       );
 
       // Invalidate requests query when function completes successfully
-      if (data.result.success) {
+      if (data.result.status === "success") {
         handleQueryInvalidation(data.function_name);
       }
 
@@ -612,12 +602,10 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
       // Route to handlers based on message type
       switch (data.type) {
         case MESSAGE_TYPES.CONNECTION_ESTABLISHED:
-          console.log("🔗 Connected:", data.session_id);
           break;
 
         case MESSAGE_TYPES.REQUEST_STARTED:
           setCurrentRequestId(data.request_id);
-          console.log("🚀 Request started:", data.request_id);
           break;
 
         case MESSAGE_TYPES.USER_MESSAGE:
@@ -657,7 +645,6 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
           break;
 
         case MESSAGE_TYPES.PONG:
-          console.log("🏓 Pong received");
           break;
 
         default:
@@ -760,7 +747,6 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
   const sendMessage = useCallback(
     (message: string): boolean => {
       if (!message.trim()) {
-        console.warn("Empty message, not sending");
         return false;
       }
 
@@ -777,10 +763,8 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
 
       try {
         sendWsMessage(JSON.stringify(messageData));
-        console.log("📤 Message sent:", message.substring(0, 50) + "...");
         return true;
       } catch (error) {
-        console.error("Failed to send message", error);
         toast.error(ERROR_MESSAGES.MESSAGE_SEND_FAILED);
         return false;
       }
