@@ -6,7 +6,7 @@ import { cn } from "@lib/utils";
 
 export function CreditUsageBar() {
   const { data, isLoading } = useGetPaymentInfo();
-  const creditUsage = data?.credit_summary.consumed || 0;
+  const creditUsage = data?.credit_summary.held || 0;
   const total = data?.credit_summary.total || 0;
   const percentage = (creditUsage / total) * 100;
 
@@ -29,7 +29,7 @@ export function CreditUsageBar() {
           <div className="relative h-2 w-full overflow-hidden rounded-full bg-secondary">
             <div
               className={cn("h-full transition-all", colorClass)}
-              style={{ width: `${(creditUsage / total) * 100}%` }}
+              style={{ width: `${percentage}%` }}
             />
           </div>
         </div>
