@@ -16,6 +16,7 @@ type MetricCardProps = {
   trendValue?: string;
   className?: string;
   valueClassName?: string;
+  isLoading?: boolean;
 };
 
 export function MetricCard({
@@ -27,6 +28,7 @@ export function MetricCard({
   trendValue,
   className,
   valueClassName,
+  isLoading = false,
 }: MetricCardProps) {
   const getTrendColor = () => {
     if (!trend) return "";
@@ -49,18 +51,29 @@ export function MetricCard({
         {Icon && <Icon className="h-4 w-4 text-muted-foreground" />}
       </CardHeader>
       <CardContent>
-        <div className={cn("text-2xl font-bold", valueClassName)}>{value}</div>
-        {(description || trendValue) && (
-          <div className="mt-1 flex items-center gap-2 text-xs">
-            {trendValue && (
-              <span className={cn("flex items-center font-medium", getTrendColor())}>
-                {getTrendIcon()} {trendValue}
-              </span>
-            )}
+        {isLoading ? (
+          <div className="space-y-2">
+            <div className="h-8 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
             {description && (
-              <span className="text-muted-foreground">{description}</span>
+              <div className="h-3 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
             )}
           </div>
+        ) : (
+          <>
+            <div className={cn("text-2xl font-bold", valueClassName)}>{value}</div>
+            {(description || trendValue) && (
+              <div className="mt-1 flex items-center gap-2 text-xs">
+                {trendValue && (
+                  <span className={cn("flex items-center font-medium", getTrendColor())}>
+                    {getTrendIcon()} {trendValue}
+                  </span>
+                )}
+                {description && (
+                  <span className="text-muted-foreground">{description}</span>
+                )}
+              </div>
+            )}
+          </>
         )}
       </CardContent>
     </Card>

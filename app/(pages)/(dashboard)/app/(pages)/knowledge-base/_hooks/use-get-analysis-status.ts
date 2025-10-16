@@ -28,12 +28,18 @@ export function useGetAnalysisStatus({
       // Only poll if analysis is actively in progress
       if (data && "status" in data) {
         const inProgressStatuses = ["pending", "cloning", "parsing", "analyzing", "generating_docs"];
-        if (inProgressStatuses.includes(data.status)) {
-          return refetchInterval || 5000; // Reduced from 3s to 5s for efficiency
+        const isMainAnalysisRunning = inProgressStatuses.includes(data.status);
+        
+        // Also check if AI analysis is running
+        const isAIAnalysisRunning = "ai_analysis_status" in data && 
+          data.ai_analysis_status === "in_progress";
+        
+        if (isMainAnalysisRunning || isAIAnalysisRunning) {
+          return refetchInterval || 5000; // Continue polling during either phase
         }
       }
       
-      return false; // Stop polling when complete or not started
+      return false; // Stop polling when both phases are complete or not started
     },
     staleTime: 2000, // Cache for 2 seconds to prevent rapid refetches
     refetchOnWindowFocus: false, // Don't refetch when window regains focus

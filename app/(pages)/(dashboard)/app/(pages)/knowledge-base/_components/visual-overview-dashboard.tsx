@@ -9,9 +9,10 @@ import type { CodebaseAnalysis } from "../_types";
 
 type VisualOverviewDashboardProps = {
   analysis: CodebaseAnalysis | null;
+  isLoading?: boolean;
 };
 
-export function VisualOverviewDashboard({ analysis }: VisualOverviewDashboardProps) {
+export function VisualOverviewDashboard({ analysis, isLoading = false }: VisualOverviewDashboardProps) {
   if (!analysis) {
     return (
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -43,33 +44,42 @@ export function VisualOverviewDashboard({ analysis }: VisualOverviewDashboardPro
     );
   }
 
+  // Check if we should show loading states instead of zeros
+  // Show loading if explicitly loading OR if we have an analysis but all counts are zero (transitional state)
+  const shouldShowLoading = isLoading || 
+    (analysis && analysis.files_analyzed === 0 && analysis.components_found === 0);
+
   return (
     <div className="space-y-4">
       {/* Key Metrics Grid */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <MetricCard
           title="Files Analyzed"
-          value={(analysis.files_analyzed || 0).toLocaleString()}
+          value={shouldShowLoading ? "Loading..." : (analysis.files_analyzed || 0).toLocaleString()}
           description="Code files processed"
           icon={FileCode}
+          isLoading={shouldShowLoading}
         />
         <MetricCard
           title="Components Found"
-          value={(analysis.components_found || 0).toLocaleString()}
+          value={shouldShowLoading ? "Loading..." : (analysis.components_found || 0).toLocaleString()}
           description="Detected components"
           icon={Layers}
+          isLoading={shouldShowLoading}
         />
         <MetricCard
           title="Features Identified"
-          value={(analysis.features_identified || 0).toLocaleString()}
+          value={shouldShowLoading ? "Loading..." : (analysis.features_identified || 0).toLocaleString()}
           description="Business features"
           icon={Zap}
+          isLoading={shouldShowLoading}
         />
         <MetricCard
           title="API Endpoints"
-          value={(analysis.api_endpoints_found || 0).toLocaleString()}
+          value={shouldShowLoading ? "Loading..." : (analysis.api_endpoints_found || 0).toLocaleString()}
           description="Discovered endpoints"
           icon={GitBranch}
+          isLoading={shouldShowLoading}
         />
       </div>
 

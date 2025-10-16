@@ -24,6 +24,11 @@ import {
   useSemanticSearch,
   useGetKBRepositories,
 } from "./_hooks";
+// Manual AI analysis trigger - will be recreated
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import axios from "@/app/_services/axios";
+import endpoints from "@/app/_services/endpoints";
+import { toast } from "sonner";
 import {
   VisualOverviewDashboard,
   ArchitectureDiagram,
@@ -76,6 +81,7 @@ export default function KnowledgeBasePage() {
   } = useGetAnalysisStatus({
     knowledgeBaseId: knowledgeBase?.id || 0,
     enabled: !!knowledgeBase?.id,
+    refetchInterval: 1000, // Optional: Custom polling interval (3 seconds)
   });
 
   // Trigger analysis mutation
@@ -98,8 +104,26 @@ export default function KnowledgeBasePage() {
   const staticAnalysisComplete = Boolean(analysisStatus && "static_analysis_complete" in analysisStatus && analysisStatus.static_analysis_complete);
   const aiAnalysisStatus = (analysisStatus && "ai_analysis_status" in analysisStatus ? analysisStatus.ai_analysis_status : "pending") as string;
   
-  // Show Quick Analysis results as soon as static analysis completes
-  const showQuickResults = staticAnalysisComplete || isAnalysisComplete;
+  // UI Phase Logic - Show different UI based on current phase
+  const isStaticAnalyzing = isAnalyzing && !staticAnalysisComplete; // Only static analysis running
+  const isAIAnalyzing = aiAnalysisStatus === "in_progress"; // AI analysis running
+  const isAIComplete = aiAnalysisStatus === "completed"; // AI analysis complete
+  const isFullyComplete = isAnalysisComplete && isAIComplete; // Both phases complete
+  
+  // Data availability check
+  const hasStaticData = analysisStatus && 
+    "files_analyzed" in analysisStatus && 
+    (analysisStatus.files_analyzed > 0 || analysisStatus.components_found > 0);
+  
+  // Loading states
+  const isInTransition = staticAnalysisComplete && !isAnalysisComplete; // Static done but overall not complete
+  const isLoadingStaticResults = isInTransition && !hasStaticData; // Show loading card during transition without data
+  
+  // AI trigger logic - show as soon as static is complete and we have data
+  const canTriggerAI = staticAnalysisComplete && hasStaticData && aiAnalysisStatus === "pending";
+  
+  // Show tabs and content when we have actual data to display
+  const showQuickResults = (staticAnalysisComplete && hasStaticData) || isFullyComplete;
 
   // Only fetch static artifacts if static analysis is complete
   const shouldFetchStaticArtifacts = 
@@ -166,6 +190,66 @@ export default function KnowledgeBasePage() {
   // Document mutations
   const createDocument = useCreateDocument();
   const semanticSearch = useSemanticSearch(knowledgeBase?.id || 0);
+  
+  // Manual AI analysis trigger
+  const queryClient = useQueryClient();
+  const triggerAIAnalysis = useMutation({
+    mutationFn: async () => {
+      const response = await axios.post(
+        endpoints.knowledgeBase.comprehensiveAudit(knowledgeBase?.id || 0)
+      );
+      return response.data;
+    },
+    onMutate: async () => {
+      // Show immediate loading feedback by optimistically updating the cache
+      await queryClient.cancelQueries({
+        queryKey: ["knowledgeBase", "status", knowledgeBase?.id],
+      });
+
+      // Get the previous value
+      const previousStatus = queryClient.getQueryData([
+        "knowledgeBase",
+        "status", 
+        knowledgeBase?.id
+      ]);
+
+      // Optimistically update to show loading state immediately
+      if (previousStatus && typeof previousStatus === 'object' && 'ai_analysis_status' in previousStatus) {
+        queryClient.setQueryData(
+          ["knowledgeBase", "status", knowledgeBase?.id],
+          {
+            ...previousStatus,
+            ai_analysis_status: "in_progress",
+            current_step: "Starting AI analysis...",
+          }
+        );
+      }
+
+      return { previousStatus };
+    },
+    onSuccess: () => {
+      toast.success("AI Analysis Started", {
+        description: "Comprehensive AI analysis is now running. This may take several minutes.",
+      });
+      // Invalidate status to get fresh data from server
+      queryClient.invalidateQueries({
+        queryKey: ["knowledgeBase", "status", knowledgeBase?.id],
+      });
+    },
+    onError: (error: Error, variables, context) => {
+      // Rollback optimistic update on error
+      if (context?.previousStatus) {
+        queryClient.setQueryData(
+          ["knowledgeBase", "status", knowledgeBase?.id],
+          context.previousStatus
+        );
+      }
+      
+      toast.error("Failed to Start AI Analysis", {
+        description: error.message || "An error occurred while starting AI analysis",
+      });
+    },
+  });
 
   // Handle manual analysis trigger
   const handleTriggerAnalysis = () => {
@@ -266,42 +350,231 @@ export default function KnowledgeBasePage() {
         </div>
         <Button
           onClick={handleTriggerAnalysis}
-          disabled={isAnalyzing || triggerAnalysis.isPending}
+          disabled={isStaticAnalyzing || isAIAnalyzing || triggerAnalysis.isPending}
           size="lg"
+          variant={isFullyComplete ? "outline" : "default"}
         >
-          {isAnalyzing || triggerAnalysis.isPending ? (
+          {isStaticAnalyzing || triggerAnalysis.isPending ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Analyzing...
+              Static Analysis Running...
+            </>
+          ) : isAIAnalyzing ? (
+            <>
+              <Sparkles className="mr-2 h-4 w-4 animate-pulse" />
+              AI Analysis Running...
+            </>
+          ) : isFullyComplete ? (
+            <>
+              <RefreshCw className="mr-2 h-4 w-4" />
+              Re-analyze Codebase
             </>
           ) : (
             <>
               <RefreshCw className="mr-2 h-4 w-4" />
-              {hasAnalysis ? "Re-analyze" : "Analyze Codebase"}
+              {hasAnalysis ? "Re-analyze" : "Start Static Analysis"}
             </>
           )}
         </Button>
       </div>
 
-      {/* Dual Analysis Progress Cards */}
-      {isAnalyzing && analysisStatus && "progress_percentage" in analysisStatus && (
-        <DualAnalysisProgress
-          status={analysisStatus.status}
-          progress={analysisStatus.progress_percentage}
-          currentStep={analysisStatus.current_step}
-          staticComplete={staticAnalysisComplete}
-          aiStatus={aiAnalysisStatus}
-          repositories={kbRepositories.map((repo) => ({
-            id: repo.id,
-            repo_name: repo.repo_name,
-            branch: repo.branch,
-            repository_type: repo.repository_type_display,
-            is_primary: repo.is_primary,
-          }))}
-          startedAt={analysisStatus.started_at || undefined}
-          filesAnalyzed={analysisStatus.files_analyzed}
-          componentsFound={analysisStatus.components_found}
-        />
+      {/* Static Analysis Progress - Only during static analysis */}
+      {isStaticAnalyzing && analysisStatus && "progress_percentage" in analysisStatus && (
+        <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-cyan-50 dark:border-blue-800 dark:from-blue-950/50 dark:to-cyan-950/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
+              <RefreshCw className="h-5 w-5 animate-spin" />
+              Static Analysis Running
+            </CardTitle>
+            <CardDescription>
+              Analyzing code structure, components, and dependencies
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span>Progress</span>
+                <span>{analysisStatus.progress_percentage}%</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+                <div 
+                  className="bg-blue-600 h-2 rounded-full transition-all duration-500 ease-out"
+                  style={{ width: `${analysisStatus.progress_percentage}%` }}
+                />
+              </div>
+            </div>
+            {analysisStatus.current_step && (
+              <div className="text-sm text-muted-foreground">
+                <strong>Current step:</strong> {analysisStatus.current_step}
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-4 pt-2">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600">
+                  {analysisStatus.files_analyzed || 0}
+                </div>
+                <div className="text-xs text-muted-foreground">Files Analyzed</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-600">
+                  {analysisStatus.components_found || 0}
+                </div>
+                <div className="text-xs text-muted-foreground">Components Found</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* AI Analysis Progress - Only during AI analysis */}
+      {isAIAnalyzing && analysisStatus && "progress_percentage" in analysisStatus && (
+        <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-indigo-50 dark:border-purple-800 dark:from-purple-950/50 dark:to-indigo-950/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
+              <Sparkles className="h-5 w-5 animate-pulse" />
+              AI Analysis Running
+            </CardTitle>
+            <CardDescription>
+              AI is analyzing architecture, features, and generating insights
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span>AI Analysis Progress</span>
+                <span>Processing...</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+                <div className="bg-purple-600 h-2 rounded-full animate-pulse" style={{ width: '60%' }} />
+              </div>
+            </div>
+            {analysisStatus.current_step && (
+              <div className="text-sm text-muted-foreground">
+                <strong>Current step:</strong> {analysisStatus.current_step}
+              </div>
+            )}
+            <div className="text-sm text-purple-600 dark:text-purple-400">
+              🤖 AI is working on architecture insights, feature mapping, and API documentation...
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Loading Static Results - Between static completion and data availability */}
+      {isLoadingStaticResults && (
+        <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-cyan-50 dark:border-blue-800 dark:from-blue-950/50 dark:to-cyan-950/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
+              <Loader2 className="h-5 w-5 animate-spin" />
+              Loading Analysis Results
+            </CardTitle>
+            <CardDescription>
+              Static analysis completed, loading detailed results...
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="text-center space-y-2">
+                <div className="w-12 h-6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse mx-auto" />
+                <div className="text-xs text-muted-foreground">Files Analyzed</div>
+              </div>
+              <div className="text-center space-y-2">
+                <div className="w-8 h-6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse mx-auto" />
+                <div className="text-xs text-muted-foreground">Components Found</div>
+              </div>
+            </div>
+            <div className="text-sm text-blue-600 dark:text-blue-400 text-center">
+              ⏳ Preparing static analysis data for display...
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Analysis Complete State */}
+      {isFullyComplete && (
+        <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 dark:border-green-800 dark:from-green-950/50 dark:to-emerald-950/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-green-700 dark:text-green-300">
+              ✅ Analysis Complete
+            </CardTitle>
+            <CardDescription>
+              Both static and AI analysis have completed successfully
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600">
+                  {analysisStatus && "files_analyzed" in analysisStatus ? analysisStatus.files_analyzed || 0 : 0}
+                </div>
+                <div className="text-xs text-muted-foreground">Files Analyzed</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-600">
+                  {analysisStatus && "components_found" in analysisStatus ? analysisStatus.components_found || 0 : 0}
+                </div>
+                <div className="text-xs text-muted-foreground">Components Found</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-purple-600">
+                  {analysisStatus && "features_identified" in analysisStatus ? analysisStatus.features_identified || 0 : 0}
+                </div>
+                <div className="text-xs text-muted-foreground">Features Mapped</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-orange-600">
+                  {analysisStatus && "api_endpoints_found" in analysisStatus ? analysisStatus.api_endpoints_found || 0 : 0}
+                </div>
+                <div className="text-xs text-muted-foreground">API Endpoints</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Manual AI Analysis Trigger */}
+      {canTriggerAI && (
+        <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-indigo-50 dark:border-purple-800 dark:from-purple-950/50 dark:to-indigo-950/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
+              <Sparkles className="h-5 w-5" />
+              Ready for AI Analysis
+            </CardTitle>
+            <CardDescription>
+              Static analysis is complete! You can now run comprehensive AI analysis for deeper insights.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              <div className="text-sm text-muted-foreground">
+                AI analysis will provide:
+              </div>
+              <ul className="text-sm text-muted-foreground list-disc list-inside space-y-1">
+                <li>Detailed architecture insights</li>
+                <li>Feature descriptions & business flows</li>
+                <li>API documentation generation</li>
+                <li>Code quality recommendations & security audit</li>
+              </ul>
+              <Button 
+                onClick={() => triggerAIAnalysis.mutate()}
+                disabled={triggerAIAnalysis.isPending}
+                className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+              >
+                {triggerAIAnalysis.isPending ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Starting AI Analysis...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Start AI Analysis
+                  </>
+                )}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       )}
 
       {/* Main Tabs - Show after Quick Analysis completes */}
@@ -310,41 +583,38 @@ export default function KnowledgeBasePage() {
           <TabsList>
             <TabsTrigger value="overview">
               Overview
-              {aiAnalysisStatus !== "completed" && !isAnalysisComplete && (
-                <Sparkles className="ml-2 h-3 w-3 animate-pulse text-purple-500" />
-              )}
             </TabsTrigger>
             {showQuickResults && (
               <TabsTrigger value="architecture">
                 Architecture
-                {aiAnalysisStatus !== "completed" && (
-                  <Sparkles className="ml-2 h-3 w-3 animate-pulse text-purple-500" />
+                {!isAIComplete && (
+                  <Sparkles className={`ml-2 h-3 w-3 ${isAIAnalyzing ? 'animate-pulse text-purple-500' : canTriggerAI ? 'text-yellow-500' : 'text-gray-400'}`} />
                 )}
               </TabsTrigger>
             )}
             {showQuickResults && (
               <TabsTrigger value="features">
                 Features & Flows
-                {aiAnalysisStatus !== "completed" && (
-                  <Sparkles className="ml-2 h-3 w-3 animate-pulse text-purple-500" />
+                {!isAIComplete && (
+                  <Sparkles className={`ml-2 h-3 w-3 ${isAIAnalyzing ? 'animate-pulse text-purple-500' : canTriggerAI ? 'text-yellow-500' : 'text-gray-400'}`} />
                 )}
               </TabsTrigger>
             )}
             {showQuickResults && (
               <TabsTrigger value="api">
                 API Explorer
-                {aiAnalysisStatus !== "completed" && (
-                  <Sparkles className="ml-2 h-3 w-3 animate-pulse text-purple-500" />
+                {!isAIComplete && (
+                  <Sparkles className={`ml-2 h-3 w-3 ${isAIAnalyzing ? 'animate-pulse text-purple-500' : canTriggerAI ? 'text-yellow-500' : 'text-gray-400'}`} />
                 )}
               </TabsTrigger>
             )}
             {showQuickResults && (
               <TabsTrigger value="metrics">Code Insights</TabsTrigger>
             )}
-            {isAnalysisComplete && auditArtifact && (
+            {isAIComplete && auditArtifact && (
               <TabsTrigger value="audit">Audit Dashboard</TabsTrigger>
             )}
-            {isAnalysisComplete && (
+            {isAIComplete && (
               <TabsTrigger value="search">Search</TabsTrigger>
             )}
             {hasConfiguredRepos && (
@@ -358,6 +628,7 @@ export default function KnowledgeBasePage() {
             analysis={
               analysisStatus && "id" in analysisStatus ? analysisStatus : null
             }
+            isLoading={isLoadingStaticResults}
           />
 
           {/* Repository Architecture (Quick Analysis) */}
@@ -402,12 +673,39 @@ export default function KnowledgeBasePage() {
             <ArchitectureDiagram
               data={architectureArtifact.data as ArchitectureDiagramType}
             />
-          ) : aiAnalysisStatus !== "completed" && staticAnalysisComplete ? (
+          ) : isAIAnalyzing ? (
             <AILoadingCard
               title="Architecture Diagram"
               description="AI is analyzing system architecture and component relationships"
               estimatedTime="2-5 minutes"
             />
+          ) : canTriggerAI ? (
+            <Card className="border-yellow-200 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-yellow-700 dark:text-yellow-300">
+                  <Sparkles className="h-5 w-5" />
+                  Architecture Diagram
+                </CardTitle>
+                <CardDescription>
+                  AI analysis required to generate architecture insights
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Start AI analysis to get detailed architecture diagrams showing component relationships, 
+                  dependencies, and system structure.
+                </p>
+                <Button 
+                  onClick={() => triggerAIAnalysis.mutate()}
+                  disabled={triggerAIAnalysis.isPending}
+                  variant="outline"
+                  className="border-yellow-300 text-yellow-700 hover:bg-yellow-100 dark:border-yellow-700 dark:text-yellow-300"
+                >
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Start AI Analysis
+                </Button>
+              </CardContent>
+            </Card>
           ) : (
             <Card>
               <CardHeader>
@@ -418,9 +716,7 @@ export default function KnowledgeBasePage() {
               </CardHeader>
               <CardContent>
                 <div className="h-[400px] flex items-center justify-center text-muted-foreground">
-                  {hasAnalysis
-                    ? "Loading architecture data..."
-                    : "Run analysis to generate architecture diagram"}
+                  Run static analysis first to generate architecture diagram
                 </div>
               </CardContent>
             </Card>
@@ -431,12 +727,39 @@ export default function KnowledgeBasePage() {
         <TabsContent value="features" className="space-y-4">
           {featureMapArtifact?.data ? (
             <FeatureFlowCanvas featureMap={featureMapArtifact.data as FeatureMap} />
-          ) : aiAnalysisStatus !== "completed" && staticAnalysisComplete ? (
+          ) : isAIAnalyzing ? (
             <AILoadingCard
               title="Features & Business Flows"
               description="AI is identifying features and mapping business flows"
               estimatedTime="3-7 minutes"
             />
+          ) : canTriggerAI ? (
+            <Card className="border-yellow-200 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-yellow-700 dark:text-yellow-300">
+                  <Sparkles className="h-5 w-5" />
+                  Features & Business Flows
+                </CardTitle>
+                <CardDescription>
+                  AI analysis required to identify business features and user flows
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Start AI analysis to identify business features, user flows, and functional requirements
+                  from your codebase.
+                </p>
+                <Button 
+                  onClick={() => triggerAIAnalysis.mutate()}
+                  disabled={triggerAIAnalysis.isPending}
+                  variant="outline"
+                  className="border-yellow-300 text-yellow-700 hover:bg-yellow-100 dark:border-yellow-700 dark:text-yellow-300"
+                >
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Start AI Analysis
+                </Button>
+              </CardContent>
+            </Card>
           ) : (
             <Card>
               <CardHeader>
@@ -447,9 +770,7 @@ export default function KnowledgeBasePage() {
               </CardHeader>
               <CardContent>
                 <div className="h-[400px] flex items-center justify-center text-muted-foreground">
-                  {hasAnalysis
-                    ? "Loading feature data..."
-                    : "Run analysis to identify features"}
+                  Run static analysis first to identify features
                 </div>
               </CardContent>
             </Card>
@@ -460,12 +781,39 @@ export default function KnowledgeBasePage() {
         <TabsContent value="api" className="space-y-4">
           {apiDocsArtifact?.data ? (
             <ApiEndpointMap apiDocs={apiDocsArtifact.data as ApiDocumentation} />
-          ) : aiAnalysisStatus !== "completed" && staticAnalysisComplete ? (
+          ) : isAIAnalyzing ? (
             <AILoadingCard
               title="API Explorer"
               description="AI is discovering endpoints and generating API documentation"
               estimatedTime="2-4 minutes"
             />
+          ) : canTriggerAI ? (
+            <Card className="border-yellow-200 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-yellow-700 dark:text-yellow-300">
+                  <Sparkles className="h-5 w-5" />
+                  API Explorer
+                </CardTitle>
+                <CardDescription>
+                  AI analysis required to generate comprehensive API documentation
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Start AI analysis to discover API endpoints, generate documentation, 
+                  and create interactive API explorer.
+                </p>
+                <Button 
+                  onClick={() => triggerAIAnalysis.mutate()}
+                  disabled={triggerAIAnalysis.isPending}
+                  variant="outline"
+                  className="border-yellow-300 text-yellow-700 hover:bg-yellow-100 dark:border-yellow-700 dark:text-yellow-300"
+                >
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Start AI Analysis
+                </Button>
+              </CardContent>
+            </Card>
           ) : (
             <Card>
               <CardHeader>
@@ -476,9 +824,7 @@ export default function KnowledgeBasePage() {
               </CardHeader>
               <CardContent>
                 <div className="h-[400px] flex items-center justify-center text-muted-foreground">
-                  {hasAnalysis
-                    ? "Loading API data..."
-                    : "Run analysis to discover API endpoints"}
+                  Run static analysis first to discover API endpoints
                 </div>
               </CardContent>
             </Card>
