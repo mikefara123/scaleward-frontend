@@ -2,6 +2,7 @@ import accounts from "./accounts";
 import billings from "./billings";
 import common from "./common";
 import core from "./core";
+import { environmentVariablesEndpoints } from "./environment-variables";
 import { githubEndpoints } from "./github";
 import onboarding from "./onboarding";
 import packages from "./packages";
@@ -28,6 +29,7 @@ const endpoints = {
   tickets,
   core,
   github: githubEndpoints,
+  environmentVariables: environmentVariablesEndpoints,
 };
 
 export default endpoints;

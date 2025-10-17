@@ -50,6 +50,10 @@ const queryKeys = {
     repositories: (filters?: { page?: number; per_page?: number }) =>
       [...queryKeys.github.all, "repositories", filters] as const,
   },
+  environmentVariables: {
+    all: ["environment-variables"] as const,
+    list: (projectId: number) => [...queryKeys.environmentVariables.all, "list", projectId] as const,
+  },
 };
 
 export default queryKeys;
