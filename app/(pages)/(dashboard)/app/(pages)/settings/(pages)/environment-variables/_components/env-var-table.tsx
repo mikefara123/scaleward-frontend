@@ -70,7 +70,7 @@ export function EnvVarTable({
           No environment variables configured yet.
         </p>
         <p className="text-sm text-muted-foreground mt-1">
-          Click the "Add Variable" button to create your first one.
+          Click the &quot;Add Variable&quot; button to create your first one.
         </p>
       </div>
     );
