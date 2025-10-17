@@ -84,9 +84,8 @@ function FilterSet<TFilter extends FiltersType>({
         {filterableColumns?.map((column) => (
           <DropdownMenu key={column.id as string}>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 border-dashed">
+              <Button variant="outline" size="sm">
                 {column.title}
-                {/* {filters[column.id].length > 0 ? filters[column.id].length : ""} */}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-[200px]">

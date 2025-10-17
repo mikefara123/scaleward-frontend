@@ -103,18 +103,14 @@ export const requestcolumns: ColumnDef<Request>[] = [
       <DataTableColumnHeader column={column} title="Title" />
     ),
     cell: ({ row }) => (
-      <div className="font-medium">{row.getValue("title")}</div>
+      <div className="font-medium">
+        {row.getValue("title")}{" "}
+        <span className="text-xs text-muted-foreground">
+          (#{row.original.id})
+        </span>
+      </div>
     ),
     filterFn: "includesString",
-  },
-  {
-    accessorKey: "request_type",
-    header: "Type",
-    cell: ({ row }) => <TypeBadge type={row.getValue("request_type")} />,
-    filterFn: (row, id, value) => {
-      return value.includes(row.getValue(id));
-    },
-    enableSorting: false,
   },
   {
     accessorKey: "priority",
@@ -125,6 +121,16 @@ export const requestcolumns: ColumnDef<Request>[] = [
     },
     enableSorting: false,
   },
+  {
+    accessorKey: "request_type",
+    header: "Type",
+    cell: ({ row }) => <TypeBadge type={row.getValue("request_type")} />,
+    filterFn: (row, id, value) => {
+      return value.includes(row.getValue(id));
+    },
+    enableSorting: false,
+  },
+
   {
     accessorKey: "status",
     header: "Status",

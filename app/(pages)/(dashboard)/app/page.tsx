@@ -126,6 +126,7 @@ export default function Home() {
       id: "status",
       title: "Status",
       options: [
+        { label: "Draft", value: "draft" },
         { label: "To Do", value: "toDo" },
         { label: "In Progress", value: "inProgress" },
         { label: "In Review", value: "inReview" },
