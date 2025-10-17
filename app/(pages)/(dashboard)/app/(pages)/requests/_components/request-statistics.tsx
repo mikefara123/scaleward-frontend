@@ -22,12 +22,12 @@ export function RequestStatistics() {
   const sortedRequestStats = requestStats.sort((a, b) => {
     const order = [
       "draft",
-      "inReview",
       "toDo",
       "inProgress",
       "pending",
-      "cancelled",
+      "inReview",
       "completed",
+      "cancelled",
     ];
     return order.indexOf(a.value) - order.indexOf(b.value);
   });
