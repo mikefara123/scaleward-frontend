@@ -100,6 +100,11 @@ export type CodebaseAnalysis = {
   celery_task_id: string;
   started_at: string | null;
   completed_at: string | null;
+  static_analysis_complete: boolean;
+  static_analysis_status: "not_started" | "in_progress" | "completed" | "failed";
+  ai_analysis_status: "not_started" | "pending" | "in_progress" | "completed" | "skipped" | "failed";
+  ai_started_at: string | null;
+  ai_completed_at: string | null;
   files_analyzed: number;
   components_found: number;
   features_identified: number;

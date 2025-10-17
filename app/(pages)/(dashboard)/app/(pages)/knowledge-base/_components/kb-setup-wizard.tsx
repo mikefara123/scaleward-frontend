@@ -27,7 +27,7 @@ type KBSetupWizardProps = {
 export function KBSetupWizard({ knowledgeBaseId, onComplete }: KBSetupWizardProps) {
   const activeProject = useProjectStore((state) => state.activeProject);
   const { data: connectionData } = useGitHubConnection();
-  const { data: projectRepos } = useGetProjectRepositories(activeProject?.id);
+  const { data: projectRepos } = useGetProjectRepositories();
   const { data: kbRepos } = useGetKBRepositories(knowledgeBaseId, !!knowledgeBaseId);
 
   const isConnected = connectionData?.connected || false;

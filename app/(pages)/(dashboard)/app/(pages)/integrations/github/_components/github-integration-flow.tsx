@@ -19,7 +19,7 @@ export function GitHubIntegrationFlow() {
   const [forceShowSelection, setForceShowSelection] = useState(false);
   const { data: connectionData, isLoading: isLoadingConnection } = useGitHubConnection();
   const currentProject = useProjectStore((state) => state.activeProject);
-  const { data: linkedRepositories, isLoading: isLoadingRepos } = useGetProjectRepositories(currentProject?.id);
+  const { data: linkedRepositories, isLoading: isLoadingRepos } = useGetProjectRepositories();
 
   const isConnected = connectionData?.connected || false;
   const hasLinkedRepos = linkedRepositories && linkedRepositories.length > 0;

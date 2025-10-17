@@ -30,9 +30,7 @@ type GitHubConnectionBadgeProps = {
 export function GitHubConnectionBadge({ knowledgeBaseId }: GitHubConnectionBadgeProps) {
   const activeProject = useProjectStore((state) => state.activeProject);
   const { data: connectionData, isLoading: isLoadingConnection } = useGitHubConnection();
-  const { data: projectRepos, isLoading: isLoadingProjectRepos } = useGetProjectRepositories(
-    activeProject?.id
-  );
+  const { data: projectRepos, isLoading: isLoadingProjectRepos } = useGetProjectRepositories();
   const { data: kbRepos, isLoading: isLoadingKBRepos } = useGetKBRepositories(
     knowledgeBaseId,
     !!knowledgeBaseId

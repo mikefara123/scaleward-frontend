@@ -38,9 +38,7 @@ export function KBRepoConnectionGuard({
   const { data: connectionData, isLoading: isLoadingConnection } = useGitHubConnection();
 
   // Check project repositories (linked in integrations)
-  const { data: projectRepos, isLoading: isLoadingProjectRepos } = useGetProjectRepositories(
-    activeProject?.id
-  );
+  const { data: projectRepos, isLoading: isLoadingProjectRepos } = useGetProjectRepositories();
 
   // Check configured repositories for this KB
   const { data: kbRepos, isLoading: isLoadingRepos, refetch: refetchRepos } = useGetKBRepositories(

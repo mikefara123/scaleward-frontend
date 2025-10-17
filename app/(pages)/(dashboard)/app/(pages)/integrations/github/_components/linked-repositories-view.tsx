@@ -56,18 +56,17 @@ export function LinkedRepositoriesView({
     data: repositories,
     isLoading,
     error,
-  } = useGetProjectRepositories(currentProject?.id);
+  } = useGetProjectRepositories();
   const unlinkRepository = useUnlinkRepository();
 
   const [repoToUnlink, setRepoToUnlink] =
     useState<ProjectLinkedRepository | null>(null);
 
   const handleUnlink = async () => {
-    if (!repoToUnlink || !currentProject) return;
+    if (!repoToUnlink) return;
 
     unlinkRepository.mutate(
       {
-        project_id: currentProject.id,
         repo_id: repoToUnlink.id,
       },
       {

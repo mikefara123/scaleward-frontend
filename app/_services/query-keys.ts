@@ -4,7 +4,7 @@ const queryKeys = {
     assignedUserRole: "assigned-user-role",
     assignedUsers: "assigned-users",
     roles: "project-roles",
-    repositories: (projectId: number) => ["projects", projectId, "github-repositories"] as const,
+    repositories: () => ["projects", "github-repositories"] as const,
   },
   accounts: {
     users: {

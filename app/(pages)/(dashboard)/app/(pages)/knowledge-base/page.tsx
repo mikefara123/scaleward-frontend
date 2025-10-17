@@ -104,20 +104,41 @@ export default function KnowledgeBasePage() {
     ["pending", "cloning", "parsing", "analyzing", "generating_docs"].includes(analysisStatus.status);
   const isAnalysisComplete = analysisStatus && "status" in analysisStatus && analysisStatus.status === "completed";
   
-  // Check two-phase completion
-  const staticAnalysisComplete = Boolean(analysisStatus && "static_analysis_complete" in analysisStatus && analysisStatus.static_analysis_complete);
-  const aiAnalysisStatus = (analysisStatus && "ai_analysis_status" in analysisStatus ? analysisStatus.ai_analysis_status : "pending") as string;
+  // Check two-phase completion using dedicated status fields
+  const staticAnalysisStatus = (analysisStatus && "static_analysis_status" in analysisStatus 
+    ? analysisStatus.static_analysis_status 
+    : "not_started") as string;
+  const aiAnalysisStatus = (analysisStatus && "ai_analysis_status" in analysisStatus 
+    ? analysisStatus.ai_analysis_status 
+    : "not_started") as string;
   
   // UI Phase Logic - Show different UI based on current phase
-  const isStaticAnalyzing = isAnalyzing && !staticAnalysisComplete; // Only static analysis running
+  const isStaticAnalyzing = staticAnalysisStatus === "in_progress"; // Static analysis is actively running
+  const staticAnalysisComplete = staticAnalysisStatus === "completed"; // Static analysis finished
   const isAIAnalyzing = aiAnalysisStatus === "in_progress"; // AI analysis running
   const isAIComplete = aiAnalysisStatus === "completed"; // AI analysis complete
-  const isFullyComplete = isAnalysisComplete && isAIComplete; // Both phases complete
+  const isFullyComplete = staticAnalysisComplete && isAIComplete; // Both phases complete
+
+  // Log analysis statuses for debugging
+  useEffect(() => {
+    console.log("📊 Analysis Status Check:", {
+      staticStatus: staticAnalysisStatus,
+      aiStatus: aiAnalysisStatus,
+      isStaticAnalyzing,
+      isAIAnalyzing,
+      staticComplete: staticAnalysisComplete,
+      aiComplete: isAIComplete,
+    });
+    
+    if (isAIAnalyzing && aiAnalysisStatus !== "in_progress") {
+      console.warn("⚠️ Mismatch detected: isAIAnalyzing true but aiAnalysisStatus is", aiAnalysisStatus);
+    }
+  }, [staticAnalysisStatus, aiAnalysisStatus, isStaticAnalyzing, isAIAnalyzing, staticAnalysisComplete, isAIComplete]); // Log when statuses change
   
-  // Data availability check
+  // Data availability check - consider static complete as having data even if counts are 0
   const hasStaticData = analysisStatus && 
     "files_analyzed" in analysisStatus && 
-    (analysisStatus.files_analyzed > 0 || analysisStatus.components_found > 0);
+    staticAnalysisComplete; // If static analysis is complete, we have data (even if counts are 0)
   
   // Loading states
   const isInTransition = staticAnalysisComplete && !isAnalysisComplete; // Static done but overall not complete
@@ -125,7 +146,7 @@ export default function KnowledgeBasePage() {
   
   // AI trigger logic - show as soon as static is complete and we have data
   const canTriggerAI = staticAnalysisComplete && hasStaticData && 
-    aiAnalysisStatus === "pending" && !isAIAnalyzing;
+    aiAnalysisStatus === "not_started" && !isAIAnalyzing;
   
   // Show tabs and content when we have actual data to display
   const showQuickResults = (staticAnalysisComplete && hasStaticData) || isFullyComplete;
@@ -227,9 +248,30 @@ export default function KnowledgeBasePage() {
   const createDocument = useCreateDocument();
   const semanticSearch = useSemanticSearch(knowledgeBase?.id || 0);
   
-  // Manual AI analysis trigger
+  // Manual AI analysis trigger with confirmation
   const triggerAIAnalysis = useMutation({
     mutationFn: async () => {
+      console.log("🔍 AI Analysis trigger called - showing confirmation dialog");
+      
+      // Confirm before triggering AI analysis
+      const confirmed = window.confirm(
+        "Start AI Analysis?\n\n" +
+        "This will perform comprehensive AI-powered analysis including:\n" +
+        "• Detailed architecture insights\n" +
+        "• Feature descriptions & business flows\n" +
+        "• API documentation generation\n" +
+        "• Code quality recommendations & security audit\n\n" +
+        "This may take several minutes. Continue?"
+      );
+      
+      console.log(`🔍 User confirmation result: ${confirmed}`);
+      
+      if (!confirmed) {
+        console.log("❌ AI analysis cancelled by user");
+        throw new Error("AI analysis cancelled by user");
+      }
+      
+      console.log("✅ User confirmed - starting AI analysis");
       const response = await axios.post(
         endpoints.knowledgeBase.comprehensiveAudit(knowledgeBase?.id || 0)
       );
@@ -280,9 +322,12 @@ export default function KnowledgeBasePage() {
         );
       }
       
-      toast.error("Failed to Start AI Analysis", {
-        description: error.message || "An error occurred while starting AI analysis",
-      });
+      // Don't show error toast if user cancelled
+      if (error.message !== "AI analysis cancelled by user") {
+        toast.error("Failed to Start AI Analysis", {
+          description: error.message || "An error occurred while starting AI analysis",
+        });
+      }
     },
   });
 
@@ -461,42 +506,8 @@ export default function KnowledgeBasePage() {
         </Card>
       )}
 
-      {/* AI Analysis Progress - Only during AI analysis */}
-      {isAIAnalyzing && analysisStatus && "progress_percentage" in analysisStatus && (
-        <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-indigo-50 dark:border-purple-800 dark:from-purple-950/50 dark:to-indigo-950/50">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
-              <Sparkles className="h-5 w-5 animate-pulse" />
-              AI Analysis Running
-            </CardTitle>
-            <CardDescription>
-              AI is analyzing architecture, features, and generating insights
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span>AI Analysis Progress</span>
-                <span>Processing...</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
-                <div className="bg-purple-600 h-2 rounded-full animate-pulse" style={{ width: '60%' }} />
-              </div>
-            </div>
-            {analysisStatus.current_step && (
-              <div className="text-sm text-muted-foreground">
-                <strong>Current step:</strong> {analysisStatus.current_step}
-              </div>
-            )}
-            <div className="text-sm text-purple-600 dark:text-purple-400">
-              🤖 AI is working on architecture insights, feature mapping, and API documentation...
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Loading Static Results - Between static completion and data availability */}
-      {isLoadingStaticResults && (
+      {/* Loading Static Results - Between static completion and data availability (only if AI is NOT running) */}
+      {isLoadingStaticResults && !isAIAnalyzing && (
         <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-cyan-50 dark:border-blue-800 dark:from-blue-950/50 dark:to-cyan-950/50">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
@@ -591,8 +602,11 @@ export default function KnowledgeBasePage() {
                 <li>Code quality recommendations & security audit</li>
               </ul>
               <Button 
-                onClick={() => triggerAIAnalysis.mutate()}
-                disabled={triggerAIAnalysis.isPending}
+                onClick={() => {
+                  console.log("🎯 AI Analysis button clicked - will show confirmation");
+                  triggerAIAnalysis.mutate();
+                }}
+                disabled={triggerAIAnalysis.isPending || isAIAnalyzing}
                 className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
               >
                 {triggerAIAnalysis.isPending ? (
@@ -612,8 +626,8 @@ export default function KnowledgeBasePage() {
         </Card>
       )}
 
-      {/* AI Progress Card - Show when analysis is running */}
-      {isAIAnalyzing && (
+      {/* AI Progress Card - Show ONLY when static is complete AND AI is running */}
+      {isAIAnalyzing && staticAnalysisComplete && !isStaticAnalyzing && (
         <Card className="border-purple-500 bg-gradient-to-br from-purple-50 to-transparent dark:from-purple-950/20">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
@@ -734,18 +748,19 @@ export default function KnowledgeBasePage() {
         {/* Architecture Tab */}
         <TabsContent value="architecture" className="space-y-4">
           {/* Repository Architecture (Multi-repo) */}
-          {((): React.ReactNode => {
-            if (!repoArchitectureArtifact?.data?.data) return null;
-            return <RepoArchitectureDiagram data={repoArchitectureArtifact.data.data as unknown as RepoArchitecture} />;
-          })()}
+          {repoArchitectureArtifact?.data?.data ? (
+            <RepoArchitectureDiagram data={repoArchitectureArtifact.data.data as unknown as RepoArchitecture} />
+          ) : null}
 
           {/* Component Architecture (Single-repo) */}
-          {architectureArtifact?.data?.data && ((): React.ReactNode => {
-            const archData = architectureArtifact.data.data as unknown as ArchitectureDiagramType;
-            return Array.isArray(archData.nodes) && archData.nodes.length > 0 ? (
-              <ArchitectureDiagram data={archData} />
-            ) : null;
-          })()}
+          {architectureArtifact?.data?.data ? (
+            (() => {
+              const archData = architectureArtifact.data.data as unknown as ArchitectureDiagramType;
+              return Array.isArray(archData.nodes) && archData.nodes.length > 0 ? (
+                <ArchitectureDiagram data={archData} />
+              ) : null;
+            })()
+          ) : null}
           {!architectureArtifact?.data?.data && !repoArchitectureArtifact?.data?.data ? (
             <Card>
               <CardHeader>
@@ -788,7 +803,10 @@ export default function KnowledgeBasePage() {
                   from your codebase.
                 </p>
                 <Button 
-                  onClick={() => triggerAIAnalysis.mutate()}
+                  onClick={() => {
+                    console.log("🎯 [Features Tab] AI Analysis button clicked - will show confirmation");
+                    triggerAIAnalysis.mutate();
+                  }}
                   disabled={triggerAIAnalysis.isPending || isAIAnalyzing}
                   variant="outline"
                   className="border-yellow-300 text-yellow-700 hover:bg-yellow-100 dark:border-yellow-700 dark:text-yellow-300"
@@ -842,7 +860,10 @@ export default function KnowledgeBasePage() {
                   and create interactive API explorer.
                 </p>
                 <Button 
-                  onClick={() => triggerAIAnalysis.mutate()}
+                  onClick={() => {
+                    console.log("🎯 [API Tab] AI Analysis button clicked - will show confirmation");
+                    triggerAIAnalysis.mutate();
+                  }}
                   disabled={triggerAIAnalysis.isPending || isAIAnalyzing}
                   variant="outline"
                   className="border-yellow-300 text-yellow-700 hover:bg-yellow-100 dark:border-yellow-700 dark:text-yellow-300"

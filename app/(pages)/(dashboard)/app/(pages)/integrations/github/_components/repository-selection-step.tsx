@@ -48,11 +48,10 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
   ) || [];
 
   // Debug button state
-  const isButtonDisabled = selectedRepos.size === 0 || linkRepositories.isPending || !currentProject;
+  const isButtonDisabled = selectedRepos.size === 0 || linkRepositories.isPending;
   console.log("🔘 Button State:", {
     selectedReposCount: selectedRepos.size,
     isPending: linkRepositories.isPending,
-    hasProject: !!currentProject,
     isDisabled: isButtonDisabled,
   });
 
@@ -76,15 +75,8 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
 
   const handleLinkRepositories = async () => {
     console.log("🔗 Link Repositories Button Clicked!");
-    console.log("📦 Current Project:", currentProject);
     console.log("📚 Selected Repos:", Array.from(selectedRepos));
     console.log("📂 All Repositories:", repositories);
-
-    if (!currentProject) {
-      console.error("❌ No active project selected");
-      toast.error("No active project selected");
-      return;
-    }
 
     if (selectedRepos.size === 0) {
       console.error("❌ No repositories selected");
@@ -116,20 +108,18 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
       }));
 
     console.log("📤 Sending data to API:", {
-      project_id: currentProject.id,
       repositories: selectedRepositoryData,
     });
 
     linkRepositories.mutate(
       {
-        project_id: currentProject.id,
         repositories: selectedRepositoryData,
       },
       {
         onSuccess: (data) => {
           console.log("✅ API Success Response:", data);
           toast.success(
-            `Successfully linked ${data.total} ${data.total === 1 ? 'repository' : 'repositories'} to ${currentProject.name}`
+            `Successfully linked ${data.total} ${data.total === 1 ? 'repository' : 'repositories'} to your project`
           );
           
           // Clear selection

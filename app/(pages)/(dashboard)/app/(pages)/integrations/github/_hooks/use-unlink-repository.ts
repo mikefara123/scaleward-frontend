@@ -1,5 +1,5 @@
 /**
- * Hook for unlinking a GitHub repository from a project
+ * Hook for unlinking a GitHub repository from the user's project
  */
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -7,7 +7,6 @@ import axios from "@services/axios";
 import queryKeys from "@services/query-keys";
 
 type UnlinkRepositoryRequest = {
-  project_id: number;
   repo_id: number;
 };
 
@@ -22,15 +21,15 @@ export function useUnlinkRepository() {
   return useMutation({
     mutationFn: async (data: UnlinkRepositoryRequest): Promise<UnlinkRepositoryResponse> => {
       const response = await axios.delete(
-        `/projects/${data.project_id}/github-repositories/${data.repo_id}/`
+        `/projects/github-repositories/${data.repo_id}/`
       );
       // Backend wraps response in {status, message, result} format
       return response.data.result;
     },
-    onSuccess: (data, variables) => {
+    onSuccess: () => {
       // Invalidate project repositories query
       queryClient.invalidateQueries({
-        queryKey: queryKeys.projects.repositories(variables.project_id),
+        queryKey: queryKeys.projects.repositories(),
       });
       
       // Also invalidate GitHub repositories list

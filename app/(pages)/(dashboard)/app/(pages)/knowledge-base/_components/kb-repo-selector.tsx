@@ -38,7 +38,7 @@ type KBRepoSelectorProps = {
 
 export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorProps) {
   const activeProject = useProjectStore((state) => state.activeProject);
-  const { data: projectRepos, isLoading, error, refetch } = useGetProjectRepositories(activeProject?.id);
+  const { data: projectRepos, isLoading, error, refetch } = useGetProjectRepositories();
   const configureRepos = useConfigureKBRepos(knowledgeBaseId);
 
   const [selectedRepos, setSelectedRepos] = useState<SelectedRepo[]>([]);
