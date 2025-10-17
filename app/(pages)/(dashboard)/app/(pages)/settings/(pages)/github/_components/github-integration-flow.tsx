@@ -5,21 +5,22 @@
  * Shows linked repositories if any exist, otherwise shows the integration flow
  */
 
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
-import { Loader2 } from "lucide-react";
-import { GitHubConnectionStep } from "./github-connection-step";
-import { RepositorySelectionStep } from "./repository-selection-step";
-import { LinkedRepositoriesView } from "./linked-repositories-view";
-import { useGitHubConnection } from "@profile/_hooks";
 import { useProjectStore } from "@store/useProjectStore";
-import { useGetProjectRepositories } from "../_hooks";
+import { Loader2 } from "lucide-react";
+import { useState } from "react";
+import { useGetProjectRepositories, useGitHubConnection } from "../_hooks";
+import { GitHubConnectionStep } from "./github-connection-step";
+import { LinkedRepositoriesView } from "./linked-repositories-view";
+import { RepositorySelectionStep } from "./repository-selection-step";
 
 export function GitHubIntegrationFlow() {
   const [forceShowSelection, setForceShowSelection] = useState(false);
-  const { data: connectionData, isLoading: isLoadingConnection } = useGitHubConnection();
+  const { data: connectionData, isLoading: isLoadingConnection } =
+    useGitHubConnection();
   const currentProject = useProjectStore((state) => state.activeProject);
-  const { data: linkedRepositories, isLoading: isLoadingRepos } = useGetProjectRepositories(currentProject?.id);
+  const { data: linkedRepositories, isLoading: isLoadingRepos } =
+    useGetProjectRepositories(currentProject?.id);
 
   const isConnected = connectionData?.connected || false;
   const hasLinkedRepos = linkedRepositories && linkedRepositories.length > 0;
@@ -43,7 +44,7 @@ export function GitHubIntegrationFlow() {
   // If user wants to add more repositories, show selection
   if (forceShowSelection && isConnected) {
     return (
-      <RepositorySelectionStep 
+      <RepositorySelectionStep
         onBack={() => setForceShowSelection(false)}
         onSuccess={() => setForceShowSelection(false)}
       />
@@ -52,7 +53,9 @@ export function GitHubIntegrationFlow() {
 
   // If user has linked repositories, show the linked repositories view
   if (hasLinkedRepos) {
-    return <LinkedRepositoriesView onAddMore={() => setForceShowSelection(true)} />;
+    return (
+      <LinkedRepositoriesView onAddMore={() => setForceShowSelection(true)} />
+    );
   }
 
   // If GitHub is connected but no repositories linked, show repository selection
@@ -63,4 +66,3 @@ export function GitHubIntegrationFlow() {
   // If GitHub is not connected, show connection step
   return <GitHubConnectionStep onConnected={() => {}} />;
 }
-

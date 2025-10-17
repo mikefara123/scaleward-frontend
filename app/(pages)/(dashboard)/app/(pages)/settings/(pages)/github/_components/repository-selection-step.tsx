@@ -5,36 +5,44 @@
  * Second step: Select repositories to link to the current project
  */
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@components/ui/card";
-import { Button } from "@components/ui/button";
-import { Input } from "@components/ui/input";
+import type { GitHubRepository } from "@/app/(pages)/(dashboard)/app/(pages)/settings/(pages)/github/_types";
 import { Badge } from "@components/ui/badge";
+import { Button } from "@components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@components/ui/card";
 import { Checkbox } from "@components/ui/checkbox";
-import { 
-  Search, 
-  GitFork, 
-  Star, 
-  Lock, 
-  Globe, 
-  CheckCircle2,
-  Loader2,
-  AlertCircle 
-} from "lucide-react";
-import { toast } from "sonner";
-import { useGitHubRepositories } from "@profile/_hooks";
-import { useLinkRepositories } from "../_hooks";
-import type { GitHubRepository } from "@/app/_types/github";
+import { Input } from "@components/ui/input";
 import { useProjectStore } from "@store/useProjectStore";
-import { routes } from "@constants/routes";
+import {
+  AlertCircle,
+  CheckCircle2,
+  GitFork,
+  Globe,
+  Loader2,
+  Lock,
+  Search,
+  Star,
+} from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+import { useGitHubRepositories, useLinkRepositories } from "../_hooks";
 
 type RepositorySelectionStepProps = {
   onBack?: () => void;
   onSuccess?: () => void;
 };
 
-export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelectionStepProps = {}) {
+export function RepositorySelectionStep({
+  onBack,
+  onSuccess,
+}: RepositorySelectionStepProps = {}) {
   const router = useRouter();
   const { data: repositories, isLoading, error } = useGitHubRepositories();
   const [searchQuery, setSearchQuery] = useState("");
@@ -42,13 +50,16 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
   const currentProject = useProjectStore((state) => state.activeProject);
   const linkRepositories = useLinkRepositories();
 
-  const filteredRepositories = repositories?.filter((repo) =>
-    repo.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    repo.description?.toLowerCase().includes(searchQuery.toLowerCase())
-  ) || [];
+  const filteredRepositories =
+    repositories?.filter(
+      (repo) =>
+        repo.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        repo.description?.toLowerCase().includes(searchQuery.toLowerCase())
+    ) || [];
 
   // Debug button state
-  const isButtonDisabled = selectedRepos.size === 0 || linkRepositories.isPending || !currentProject;
+  const isButtonDisabled =
+    selectedRepos.size === 0 || linkRepositories.isPending || !currentProject;
   console.log("🔘 Button State:", {
     selectedReposCount: selectedRepos.size,
     isPending: linkRepositories.isPending,
@@ -67,7 +78,7 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
   };
 
   const selectAll = () => {
-    setSelectedRepos(new Set(filteredRepositories.map(r => r.id)));
+    setSelectedRepos(new Set(filteredRepositories.map((r) => r.id)));
   };
 
   const deselectAll = () => {
@@ -129,28 +140,30 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
         onSuccess: (data) => {
           console.log("✅ API Success Response:", data);
           toast.success(
-            `Successfully linked ${data.total} ${data.total === 1 ? 'repository' : 'repositories'} to ${currentProject.name}`
+            `Successfully linked ${data.total} ${
+              data.total === 1 ? "repository" : "repositories"
+            } to ${currentProject.name}`
           );
-          
+
           // Clear selection
           setSelectedRepos(new Set());
-          
+
           // Show details if there were any errors
           if (data.errors && data.errors.length > 0) {
             toast.warning(`${data.errors.length} repositories had errors`);
           }
-          
+
           // Call onSuccess callback if provided (to reset forceShowSelection)
           if (onSuccess) {
             onSuccess();
           }
-          
+
           // The page will automatically update to show linked repositories
           // because the parent component checks for linked repos and forceShowSelection is reset
         },
         onError: (error: unknown) => {
           console.error("❌ API Error:", error);
-          
+
           const errorMessage =
             error &&
             typeof error === "object" &&
@@ -178,7 +191,9 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
         <CardContent className="pt-6">
           <div className="flex flex-col items-center justify-center h-60 space-y-4">
             <Loader2 className="h-12 w-12 animate-spin text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">Loading your GitHub repositories...</p>
+            <p className="text-sm text-muted-foreground">
+              Loading your GitHub repositories...
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -192,7 +207,8 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
           <div className="flex items-start gap-3 p-4 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 rounded-lg">
             <AlertCircle className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" />
             <p className="text-sm text-red-700 dark:text-red-300">
-              Failed to load repositories. Please try reconnecting your GitHub account.
+              Failed to load repositories. Please try reconnecting your GitHub
+              account.
             </p>
           </div>
         </CardContent>
@@ -220,16 +236,13 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
           <div className="space-y-1">
             <CardTitle>Select Repositories</CardTitle>
             <CardDescription>
-              Choose repositories to link with your current project: <strong>{currentProject?.name || "No project selected"}</strong>
+              Choose repositories to link with your current project:{" "}
+              <strong>{currentProject?.name || "No project selected"}</strong>
             </CardDescription>
           </div>
           <div className="flex items-center gap-2">
-            <Badge variant="secondary">
-              {selectedRepos.size} selected
-            </Badge>
-            <Badge variant="outline">
-              {repositories.length} total
-            </Badge>
+            <Badge variant="secondary">{selectedRepos.size} selected</Badge>
+            <Badge variant="outline">{repositories.length} total</Badge>
           </div>
         </div>
       </CardHeader>
@@ -285,10 +298,11 @@ export function RepositorySelectionStep({ onBack, onSuccess }: RepositorySelecti
 
       <CardFooter className="flex justify-between">
         <p className="text-sm text-muted-foreground">
-          {selectedRepos.size === 0 
+          {selectedRepos.size === 0
             ? "Select repositories to continue"
-            : `${selectedRepos.size} ${selectedRepos.size === 1 ? 'repository' : 'repositories'} selected`
-          }
+            : `${selectedRepos.size} ${
+                selectedRepos.size === 1 ? "repository" : "repositories"
+              } selected`}
         </p>
         <Button
           onClick={(e) => {
@@ -320,9 +334,13 @@ type RepositoryItemProps = {
   onToggle: () => void;
 };
 
-function RepositoryItem({ repository, isSelected, onToggle }: RepositoryItemProps) {
+function RepositoryItem({
+  repository,
+  isSelected,
+  onToggle,
+}: RepositoryItemProps) {
   return (
-    <div 
+    <div
       className={`p-4 hover:bg-muted/50 transition-colors cursor-pointer ${
         isSelected ? "bg-muted/30" : ""
       }`}
@@ -372,4 +390,3 @@ function RepositoryItem({ repository, isSelected, onToggle }: RepositoryItemProp
     </div>
   );
 }
-

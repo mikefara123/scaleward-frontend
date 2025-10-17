@@ -56,12 +56,7 @@
       "@requests/*": ["./app/(pages)/(dashboard)/app/(pages)/requests/*"],
       "@tasks/*": ["./app/(pages)/(dashboard)/app/(pages)/tasks/*"],
       "@tickets/*": ["./app/(pages)/(dashboard)/app/(pages)/tickets/*"],
-      "@integrations/*": [
-        "./app/(pages)/(dashboard)/app/(pages)/integrations/*"
-      ],
-
-      // Onboarding Pages
-      "@onboarding/*": ["./app/(pages)/onboarding/*"],
+      "@settings/*": ["./app/(pages)/(dashboard)/app/(pages)/settings/*"],
 
       // Layout
       "@layout": ["./app/_layouts"],

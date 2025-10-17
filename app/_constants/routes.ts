@@ -24,8 +24,9 @@ export const routes = {
   settings: "/app/settings",
   notifications: "/app/notifications",
   tickets: "/app/tickets",
-  integrations: {
-    github: "/app/integrations/github",
+  settings: {
+    index: "/app/settings",
+    github: "/app/settings/github",
   },
   onboarding: {
     ai: "/onboarding",

@@ -5,12 +5,13 @@
  * Handles the redirect from GitHub OAuth flow
  */
 
+import { routes } from "@/app/_constants/routes";
 import { Button } from "@components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
 import { AlertCircle, CheckCircle2, Loader } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { useGitHubOAuthCallback } from "../../_hooks";
+import { useGitHubOAuthCallback } from "../_hooks";
 
 function GitHubCallbackContent() {
   const router = useRouter();
@@ -58,7 +59,7 @@ function GitHubCallbackContent() {
           setStatus("success");
           // Redirect to profile after a short delay
           setTimeout(() => {
-            router.push("/profile");
+            router.push(routes.settings.github);
           }, 2000);
         },
         onError: (error: unknown) => {

@@ -114,13 +114,13 @@ export function ProfileDropdown({ open, onOpenChange }: ProfileDropdownProps) {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <NextLink href={routes.settings}>
+          <NextLink href={routes.settings.index}>
             <DropdownMenuItem className="cursor-pointer">
               <Settings />
               Settings
             </DropdownMenuItem>
           </NextLink>
-          <NextLink href={routes.integrations.github}>
+          <NextLink href={routes.settings.github}>
             <DropdownMenuItem className="cursor-pointer">
               <Github />
               GitHub Integration

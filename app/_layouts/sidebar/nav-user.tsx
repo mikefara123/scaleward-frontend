@@ -44,7 +44,7 @@ const links = [
   {
     label: "GitHub",
     icon: Github,
-    href: routes.integrations.github,
+    href: routes.settings.github,
   },
   {
     label: "Billing",

@@ -2,10 +2,10 @@
  * Hook for fetching GitHub repositories linked to a project
  */
 
-import { useQuery } from "@tanstack/react-query";
 import axios from "@services/axios";
 import queryKeys from "@services/query-keys";
-import type { ProjectLinkedRepository } from "@/app/_types/github";
+import { useQuery } from "@tanstack/react-query";
+import type { ProjectLinkedRepository } from "../_types";
 
 type GetProjectRepositoriesResponse = {
   repositories: ProjectLinkedRepository[];
@@ -28,4 +28,3 @@ export function useGetProjectRepositories(projectId: number | undefined) {
     gcTime: 5 * 60 * 1000, // 5 minutes
   });
 }
-

@@ -2,14 +2,11 @@
  * Hook for fetching user's GitHub repositories
  */
 
-import type {
-  GitHubRepositoriesParams,
-  GitHubRepository,
-} from "@/app/_types/github";
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import queryKeys from "@services/query-keys";
 import { useQuery } from "@tanstack/react-query";
+import type { GitHubRepositoriesParams, GitHubRepository } from "../_types";
 
 type UseGitHubRepositoriesProps = GitHubRepositoriesParams & {
   enabled?: boolean;

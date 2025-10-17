@@ -5,8 +5,7 @@
  * Shows list of user's GitHub repositories
  */
 
-import { useState } from "react";
-import { Github, ExternalLink, Lock, Star } from "lucide-react";
+import { Badge } from "@components/ui/badge";
 import { Button } from "@components/ui/button";
 import {
   Dialog,
@@ -16,10 +15,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@components/ui/dialog";
-import { ScrollArea } from "@components/ui/scroll-area";
-import { Badge } from "@components/ui/badge";
-import { Skeleton } from "@components/ui/skeleton";
 import { Input } from "@components/ui/input";
+import { ScrollArea } from "@components/ui/scroll-area";
+import { Skeleton } from "@components/ui/skeleton";
+import { ExternalLink, Github, Lock, Star } from "lucide-react";
+import { useState } from "react";
 import { useGitHubRepositories } from "../_hooks";
 
 export function GitHubRepositoriesDialog() {
@@ -29,9 +29,10 @@ export function GitHubRepositoriesDialog() {
     enabled: open,
   });
 
-  const filteredRepos = repositories?.filter((repo) =>
-    repo.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    repo.description?.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredRepos = repositories?.filter(
+    (repo) =>
+      repo.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      repo.description?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
@@ -161,4 +162,3 @@ export function GitHubRepositoriesDialog() {
     </Dialog>
   );
 }
-

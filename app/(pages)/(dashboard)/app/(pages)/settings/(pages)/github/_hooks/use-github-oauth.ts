@@ -3,18 +3,15 @@
  */
 
 import { routes } from "@/app/_constants/routes";
-import type {
-  GitHubOAuthInit,
-  GitHubOAuthInitResponse,
-} from "@/app/_types/github";
 import axios from "@services/axios";
 import endpoints from "@services/endpoints";
 import { useMutation } from "@tanstack/react-query";
+import type { GitHubOAuthInit, GitHubOAuthInitResponse } from "../_types";
 
 export function useGitHubOAuth() {
   return useMutation({
     mutationFn: async (
-      data: GitHubOAuthInit = { redirect_to: routes.integrations.github }
+      data: GitHubOAuthInit = { redirect_to: routes.settings.github }
     ): Promise<GitHubOAuthInitResponse> => {
       const response = await axios.post(endpoints.github.oauthInit, data);
       return response.data.result;

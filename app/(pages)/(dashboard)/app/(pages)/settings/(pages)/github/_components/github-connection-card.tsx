@@ -5,8 +5,7 @@
  * Displays GitHub connection status and allows connect/disconnect actions
  */
 
-import { useState } from "react";
-import { Github, ExternalLink, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Badge } from "@components/ui/badge";
 import { Button } from "@components/ui/button";
 import {
   Card,
@@ -23,13 +22,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@components/ui/dialog";
-import { Badge } from "@components/ui/badge";
 import { Skeleton } from "@components/ui/skeleton";
+import { AlertCircle, CheckCircle2, ExternalLink, Github } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 import {
+  useDisconnectGitHub,
   useGitHubConnection,
   useGitHubOAuth,
-  useDisconnectGitHub,
 } from "../_hooks";
 
 export function GitHubConnectionCard() {
@@ -70,8 +70,7 @@ export function GitHubConnectionCard() {
       onSuccess: () => {
         setShowDisconnectDialog(false);
         toast.success("GitHub disconnected", {
-          description:
-            "Your GitHub account has been disconnected successfully",
+          description: "Your GitHub account has been disconnected successfully",
         });
       },
       onError: (error: unknown) => {
@@ -232,8 +231,8 @@ export function GitHubConnectionCard() {
                 <DialogHeader>
                   <DialogTitle>Disconnect GitHub?</DialogTitle>
                   <DialogDescription>
-                    This will remove access to your GitHub repositories. You
-                    can reconnect at any time.
+                    This will remove access to your GitHub repositories. You can
+                    reconnect at any time.
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
@@ -298,4 +297,3 @@ export function GitHubConnectionCard() {
     </Card>
   );
 }
-

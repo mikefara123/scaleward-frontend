@@ -16,13 +16,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@components/ui/card";
+import { CheckCircle2, Github, Loader2, XCircle } from "lucide-react";
+import { toast } from "sonner";
 import {
   useDisconnectGitHub,
   useGitHubConnection,
   useGitHubOAuth,
-} from "@profile/_hooks";
-import { CheckCircle2, Github, Loader2, XCircle } from "lucide-react";
-import { toast } from "sonner";
+} from "../_hooks";
 
 type GitHubConnectionStepProps = {
   onConnected: () => void;
@@ -41,7 +41,7 @@ export function GitHubConnectionStep({
   const githubEmail = connectionData?.github_email;
 
   const handleConnect = () => {
-    connectGitHub.mutate({ redirect_to: routes.integrations.github });
+    connectGitHub.mutate({ redirect_to: routes.settings.github });
   };
 
   const handleDisconnect = () => {
