@@ -59,7 +59,7 @@ function GitHubCallbackContent() {
           setStatus("success");
           // Redirect to profile after a short delay
           setTimeout(() => {
-            router.push(routes.settings.github);
+            router.push(routes.settings.versionControl.github);
           }, 2000);
         },
         onError: (error: unknown) => {

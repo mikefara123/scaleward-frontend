@@ -41,7 +41,9 @@ export function GitHubConnectionStep({
   const githubEmail = connectionData?.github_email;
 
   const handleConnect = () => {
-    connectGitHub.mutate({ redirect_to: routes.settings.github });
+    connectGitHub.mutate({
+      redirect_to: routes.settings.versionControl.github,
+    });
   };
 
   const handleDisconnect = () => {

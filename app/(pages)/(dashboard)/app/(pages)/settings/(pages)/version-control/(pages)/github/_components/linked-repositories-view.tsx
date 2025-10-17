@@ -6,7 +6,7 @@
  * Allows adding more repositories or unlinking existing ones
  */
 
-import type { ProjectLinkedRepository } from "@/app/(pages)/(dashboard)/app/(pages)/settings/(pages)/github/_types";
+import type { ProjectLinkedRepository } from "@/app/(pages)/(dashboard)/app/(pages)/settings/(pages)/version-control/(pages)/github/_types";
 import { Badge } from "@components/ui/badge";
 import { Button } from "@components/ui/button";
 import {
@@ -119,7 +119,9 @@ export function LinkedRepositoriesView({
             <p className="text-sm text-muted-foreground text-center">
               Failed to load repositories. Please try again later.
             </p>
-            <Button onClick={() => router.push(routes.settings.github)}>
+            <Button
+              onClick={() => router.push(routes.settings.versionControl.github)}
+            >
               Go Back
             </Button>
           </div>

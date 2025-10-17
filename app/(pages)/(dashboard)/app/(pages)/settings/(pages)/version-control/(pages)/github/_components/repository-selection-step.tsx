@@ -5,7 +5,7 @@
  * Second step: Select repositories to link to the current project
  */
 
-import type { GitHubRepository } from "@/app/(pages)/(dashboard)/app/(pages)/settings/(pages)/github/_types";
+import type { GitHubRepository } from "@/app/(pages)/(dashboard)/app/(pages)/settings/(pages)/version-control/(pages)/github/_types";
 import { Badge } from "@components/ui/badge";
 import { Button } from "@components/ui/button";
 import {

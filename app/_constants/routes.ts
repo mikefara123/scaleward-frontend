@@ -25,9 +25,16 @@ export const routes = {
   tickets: "/app/tickets",
   settings: {
     index: "/app/settings",
-    github: "/app/settings/github",
     environmentVariables: "/app/settings/environment-variables",
     secrets: "/app/settings/secrets",
+    versionControl: {
+      index: "/app/settings/version-control",
+      github: "/app/settings/version-control/github",
+      gitlab: "/app/settings/version-control/gitlab",
+      gitlabCallback: "/app/settings/version-control/gitlab/callback",
+      azure: "/app/settings/version-control/azure",
+      upload: "/app/settings/version-control/upload-zip",
+    },
   },
   onboarding: {
     ai: "/onboarding",

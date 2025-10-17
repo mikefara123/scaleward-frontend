@@ -11,7 +11,9 @@ import type { GitHubOAuthInit, GitHubOAuthInitResponse } from "../_types";
 export function useGitHubOAuth() {
   return useMutation({
     mutationFn: async (
-      data: GitHubOAuthInit = { redirect_to: routes.settings.github }
+      data: GitHubOAuthInit = {
+        redirect_to: routes.settings.versionControl.github,
+      }
     ): Promise<GitHubOAuthInitResponse> => {
       const response = await axios.post(endpoints.github.oauthInit, data);
       return response.data.result;

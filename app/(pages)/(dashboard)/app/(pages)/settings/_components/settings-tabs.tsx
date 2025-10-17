@@ -18,9 +18,9 @@ type SettingsTab = {
 
 const tabs: SettingsTab[] = [
   {
-    label: "GitHub",
-    href: routes.settings.github,
-    value: "github",
+    label: "Version Control",
+    href: routes.settings.versionControl.index,
+    value: "version-control",
   },
   {
     label: "Environment Variables",

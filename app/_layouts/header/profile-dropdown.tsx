@@ -120,12 +120,6 @@ export function ProfileDropdown({ open, onOpenChange }: ProfileDropdownProps) {
               Settings
             </DropdownMenuItem>
           </NextLink>
-          <NextLink href={routes.settings.github}>
-            <DropdownMenuItem className="cursor-pointer">
-              <Github />
-              GitHub Integration
-            </DropdownMenuItem>
-          </NextLink>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <div className="px-2 py-2">
