@@ -27,6 +27,11 @@ const tabs: SettingsTab[] = [
     href: routes.settings.environmentVariables,
     value: "environment-variables",
   },
+  {
+    label: "Secrets",
+    href: routes.settings.secrets,
+    value: "secrets",
+  },
 ];
 
 export function SettingsTabs() {

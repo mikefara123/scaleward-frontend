@@ -27,6 +27,7 @@ export const routes = {
     index: "/app/settings",
     github: "/app/settings/github",
     environmentVariables: "/app/settings/environment-variables",
+    secrets: "/app/settings/secrets",
   },
   onboarding: {
     ai: "/onboarding",
