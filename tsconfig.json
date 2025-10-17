@@ -58,6 +58,8 @@
       "@tickets/*": ["./app/(pages)/(dashboard)/app/(pages)/tickets/*"],
       "@settings/*": ["./app/(pages)/(dashboard)/app/(pages)/settings/*"],
 
+      // Onboarding Pages
+      "@onboarding/*": ["./app/(pages)/onboarding/*"],
       // Layout
       "@layout": ["./app/_layouts"],
 
