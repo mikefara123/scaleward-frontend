@@ -100,6 +100,17 @@ const getFunctionDisplayName = (
       completed: "Request and tasks created successfully",
       failed: "Failed to create request with tasks",
     },
+    request_update: {
+      executing: "Updating request...",
+      completed: "Request updated successfully",
+      failed: "Failed to update request",
+    },
+    request_cancel: {
+      executing: "Cancelling request...",
+      completed: "Request cancelled successfully",
+      failed: "Failed to cancel request",
+    },
+
     check_user_credits: {
       executing: "Checking your credits...",
       completed: "Credits checked",
@@ -121,6 +132,11 @@ const getFunctionDisplayName = (
       executing: "Creating project...",
       completed: "Project created successfully",
       failed: "Failed to create project",
+    },
+    update_project: {
+      executing: "Updating project...",
+      completed: "Project updated successfully",
+      failed: "Failed to update project",
     },
     get_onboarding_status: {
       executing: "Checking onboarding status...",
@@ -297,6 +313,7 @@ export const useChatAiLogic = (): UseChatAiLogicReturn => {
       switch (functionName) {
         case "create_request_with_tasks":
         case "cancel_request":
+        case "request_update":
           // Invalidate and refetch requests list
           await queryClient.invalidateQueries({
             queryKey: [queryKeys.requests.list],
