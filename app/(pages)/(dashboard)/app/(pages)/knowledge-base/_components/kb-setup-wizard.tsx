@@ -5,17 +5,29 @@
 
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@components/ui/card";
-import { Button } from "@components/ui/button";
-import { Check, Github, Link as LinkIcon, GitBranch, ChevronRight } from "lucide-react";
 import { Badge } from "@components/ui/badge";
+import { Button } from "@components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@components/ui/card";
 import { Progress } from "@components/ui/progress";
+import {
+  useGetProjectRepositories,
+  useGitHubConnection,
+} from "@settings/(pages)/version-control/(pages)/github/_hooks";
+import {
+  Check,
+  ChevronRight,
+  GitBranch,
+  Github,
+  Link as LinkIcon,
+} from "lucide-react";
 import Link from "next/link";
-import { useGitHubConnection } from "@profile/_hooks";
-import { useGetProjectRepositories } from "@integrations/github/_hooks";
 import { useGetKBRepositories } from "../_hooks";
-import { useProjectStore } from "@store/useProjectStore";
 
 type SetupStep = "connect" | "link" | "configure" | "complete";
 
@@ -24,11 +36,16 @@ type KBSetupWizardProps = {
   onComplete?: () => void;
 };
 
-export function KBSetupWizard({ knowledgeBaseId, onComplete }: KBSetupWizardProps) {
-  const activeProject = useProjectStore((state) => state.activeProject);
+export function KBSetupWizard({
+  knowledgeBaseId,
+  onComplete,
+}: KBSetupWizardProps) {
   const { data: connectionData } = useGitHubConnection();
   const { data: projectRepos } = useGetProjectRepositories();
-  const { data: kbRepos } = useGetKBRepositories(knowledgeBaseId, !!knowledgeBaseId);
+  const { data: kbRepos } = useGetKBRepositories(
+    knowledgeBaseId,
+    !!knowledgeBaseId
+  );
 
   const isConnected = connectionData?.connected || false;
   const hasProjectRepos = projectRepos && projectRepos.length > 0;
@@ -100,8 +117,8 @@ export function KBSetupWizard({ knowledgeBaseId, onComplete }: KBSetupWizardProp
                   isCurrent
                     ? "border-primary bg-primary/5"
                     : isPast
-                      ? "border-green-500/50 bg-green-500/5"
-                      : "border-muted bg-muted/30"
+                    ? "border-green-500/50 bg-green-500/5"
+                    : "border-muted bg-muted/30"
                 }`}
               >
                 <div
@@ -109,8 +126,8 @@ export function KBSetupWizard({ knowledgeBaseId, onComplete }: KBSetupWizardProp
                     step.completed
                       ? "bg-green-500 text-white"
                       : isCurrent
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-muted-foreground"
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground"
                   }`}
                 >
                   {step.completed ? (
@@ -134,7 +151,9 @@ export function KBSetupWizard({ knowledgeBaseId, onComplete }: KBSetupWizardProp
                       </Badge>
                     )}
                   </div>
-                  <p className="text-sm text-muted-foreground mt-1">{step.description}</p>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {step.description}
+                  </p>
 
                   {/* Action Button */}
                   {isCurrent && (
@@ -183,11 +202,15 @@ export function KBSetupWizard({ knowledgeBaseId, onComplete }: KBSetupWizardProp
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
-                <span>Link specific repositories to keep your projects organized</span>
+                <span>
+                  Link specific repositories to keep your projects organized
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
-                <span>Configure up to 4 repositories for comprehensive analysis</span>
+                <span>
+                  Configure up to 4 repositories for comprehensive analysis
+                </span>
               </li>
             </ul>
           </div>
@@ -201,7 +224,8 @@ export function KBSetupWizard({ knowledgeBaseId, onComplete }: KBSetupWizardProp
             </div>
             <h3 className="text-lg font-semibold mb-2">Setup Complete!</h3>
             <p className="text-sm text-muted-foreground">
-              Your Knowledge Base is ready. Click &quot;Analyze Codebase&quot; to start the analysis.
+              Your Knowledge Base is ready. Click &quot;Analyze Codebase&quot;
+              to start the analysis.
             </p>
           </div>
         )}
@@ -209,4 +233,3 @@ export function KBSetupWizard({ knowledgeBaseId, onComplete }: KBSetupWizardProp
     </Card>
   );
 }
-

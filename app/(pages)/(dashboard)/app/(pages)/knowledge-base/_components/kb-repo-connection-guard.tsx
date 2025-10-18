@@ -6,19 +6,26 @@
 
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@components/ui/card";
-import { Button } from "@components/ui/button";
-import { Alert, AlertDescription, AlertTitle } from "@components/ui/alert";
-import { Loader2, Github, AlertCircle, GitBranch, ArrowRight } from "lucide-react";
-import { KBRepoSelector } from "./kb-repo-selector";
-import { KBErrorState } from "./kb-error-states";
-import { useGitHubConnection } from "@profile/_hooks";
-import { useGetKBRepositories } from "../_hooks";
-import { useGetProjectRepositories } from "@integrations/github/_hooks";
-import { useProjectStore } from "@store/useProjectStore";
+import { Alert, AlertDescription } from "@components/ui/alert";
 import { Badge } from "@components/ui/badge";
-import Link from "next/link";
+import { Button } from "@components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@components/ui/card";
+import {
+  useGetProjectRepositories,
+  useGitHubConnection,
+} from "@settings/(pages)/version-control/(pages)/github/_hooks";
+import { useProjectStore } from "@store/useProjectStore";
+import { AlertCircle, ArrowRight, GitBranch, Loader2 } from "lucide-react";
+import { useState } from "react";
+import { useGetKBRepositories } from "../_hooks";
+import { KBErrorState } from "./kb-error-states";
+import { KBRepoSelector } from "./kb-repo-selector";
 
 type KBRepoConnectionGuardProps = {
   knowledgeBaseId: number;
@@ -35,16 +42,19 @@ export function KBRepoConnectionGuard({
   const activeProject = useProjectStore((state) => state.activeProject);
 
   // Check GitHub connection
-  const { data: connectionData, isLoading: isLoadingConnection } = useGitHubConnection();
+  const { data: connectionData, isLoading: isLoadingConnection } =
+    useGitHubConnection();
 
   // Check project repositories (linked in integrations)
-  const { data: projectRepos, isLoading: isLoadingProjectRepos } = useGetProjectRepositories();
+  const { data: projectRepos, isLoading: isLoadingProjectRepos } =
+    useGetProjectRepositories();
 
   // Check configured repositories for this KB
-  const { data: kbRepos, isLoading: isLoadingRepos, refetch: refetchRepos } = useGetKBRepositories(
-    knowledgeBaseId,
-    !!knowledgeBaseId
-  );
+  const {
+    data: kbRepos,
+    isLoading: isLoadingRepos,
+    refetch: refetchRepos,
+  } = useGetKBRepositories(knowledgeBaseId, !!knowledgeBaseId);
 
   const isConnected = connectionData?.connected || false;
   const hasProjectRepos = projectRepos && projectRepos.length > 0;
@@ -100,16 +110,18 @@ export function KBRepoConnectionGuard({
             </div>
             <CardTitle>Select Repositories to Analyze</CardTitle>
             <CardDescription>
-              Choose 1-4 repositories from {projectRepos?.length || 0} linked to this project
+              Choose 1-4 repositories from {projectRepos?.length || 0} linked to
+              this project
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <Alert>
               <AlertCircle className="h-4 w-4" />
               <AlertDescription>
-                <strong>Multi-Repository Support:</strong> You can analyze up to 4
-                repositories together. This is perfect for projects with separate
-                frontend and backend repos, or microservices architecture.
+                <strong>Multi-Repository Support:</strong> You can analyze up to
+                4 repositories together. This is perfect for projects with
+                separate frontend and backend repos, or microservices
+                architecture.
               </AlertDescription>
             </Alert>
 
@@ -191,4 +203,3 @@ export function KBRepoConnectionGuard({
     </div>
   );
 }
-

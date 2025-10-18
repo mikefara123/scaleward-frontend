@@ -5,9 +5,16 @@
 
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@components/ui/card";
+import { Alert, AlertDescription } from "@components/ui/alert";
 import { Button } from "@components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@components/ui/card";
 import {
   Select,
   SelectContent,
@@ -15,15 +22,22 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@components/ui/select";
-import { Alert, AlertDescription } from "@components/ui/alert";
-import { Plus, ArrowRight, Check, AlertCircle, Link as LinkIcon, RefreshCw } from "lucide-react";
 import { Skeleton } from "@components/ui/skeleton";
-import { KBRepoCard } from "./kb-repo-card";
-import { useGetProjectRepositories } from "@integrations/github/_hooks";
+import { useGetProjectRepositories } from "@settings/(pages)/version-control/(pages)/github/_hooks";
+import type { ProjectLinkedRepository } from "@settings/(pages)/version-control/(pages)/github/_types";
 import { useProjectStore } from "@store/useProjectStore";
-import { useConfigureKBRepos } from "../_hooks";
-import type { ProjectLinkedRepository } from "@/app/_types/github";
+import {
+  AlertCircle,
+  ArrowRight,
+  Check,
+  Link as LinkIcon,
+  Plus,
+  RefreshCw,
+} from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
+import { useConfigureKBRepos } from "../_hooks";
+import { KBRepoCard } from "./kb-repo-card";
 
 type SelectedRepo = {
   repository: ProjectLinkedRepository;
@@ -36,9 +50,17 @@ type KBRepoSelectorProps = {
   onComplete: () => void;
 };
 
-export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorProps) {
+export function KBRepoSelector({
+  knowledgeBaseId,
+  onComplete,
+}: KBRepoSelectorProps) {
   const activeProject = useProjectStore((state) => state.activeProject);
-  const { data: projectRepos, isLoading, error, refetch } = useGetProjectRepositories();
+  const {
+    data: projectRepos,
+    isLoading,
+    error,
+    refetch,
+  } = useGetProjectRepositories();
   const configureRepos = useConfigureKBRepos(knowledgeBaseId);
 
   const [selectedRepos, setSelectedRepos] = useState<SelectedRepo[]>([]);
@@ -46,10 +68,13 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
   const [currentBranch, setCurrentBranch] = useState("main");
   const [step, setStep] = useState<"select" | "review">("select");
 
-  const availableRepos = projectRepos?.filter(
-    (repo: ProjectLinkedRepository) =>
-      !selectedRepos.find((sr) => sr.repository.github_repo_id === repo.github_repo_id)
-  ) || [];
+  const availableRepos =
+    projectRepos?.filter(
+      (repo: ProjectLinkedRepository) =>
+        !selectedRepos.find(
+          (sr) => sr.repository.github_repo_id === repo.github_repo_id
+        )
+    ) || [];
 
   const canAddMore = selectedRepos.length < 4;
   const hasMinimum = selectedRepos.length >= 1;
@@ -58,7 +83,8 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
     if (!currentRepoId) return;
 
     const repository = projectRepos?.find(
-      (r: ProjectLinkedRepository) => r.github_repo_id.toString() === currentRepoId
+      (r: ProjectLinkedRepository) =>
+        r.github_repo_id.toString() === currentRepoId
     );
 
     if (!repository) return;
@@ -143,7 +169,9 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
           <Alert variant="destructive">
             <AlertCircle className="h-4 w-4" />
             <AlertDescription>
-              {error instanceof Error ? error.message : "An unexpected error occurred"}
+              {error instanceof Error
+                ? error.message
+                : "An unexpected error occurred"}
             </AlertDescription>
           </Alert>
           <div className="flex gap-2 justify-center">
@@ -179,8 +207,8 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
           <Alert>
             <AlertCircle className="h-4 w-4" />
             <AlertDescription>
-              Before you can configure the Knowledge Base, you need to link GitHub
-              repositories to your project through the Integrations page.
+              Before you can configure the Knowledge Base, you need to link
+              GitHub repositories to your project through the Integrations page.
             </AlertDescription>
           </Alert>
 
@@ -217,8 +245,8 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
               : `Selected ${selectedRepos.length} Repository(ies)`}
           </CardTitle>
           <CardDescription>
-            Choose 1-4 repositories for comprehensive analysis.
-            The system will automatically detect repository types.
+            Choose 1-4 repositories for comprehensive analysis. The system will
+            automatically detect repository types.
           </CardDescription>
         </CardHeader>
 
@@ -252,13 +280,19 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
               <div className="grid gap-3 md:grid-cols-2">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Repository</label>
-                  <Select value={currentRepoId} onValueChange={setCurrentRepoId}>
+                  <Select
+                    value={currentRepoId}
+                    onValueChange={setCurrentRepoId}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Choose repository" />
                     </SelectTrigger>
                     <SelectContent>
                       {availableRepos.map((repo: ProjectLinkedRepository) => (
-                        <SelectItem key={repo.github_repo_id} value={repo.github_repo_id.toString()}>
+                        <SelectItem
+                          key={repo.github_repo_id}
+                          value={repo.github_repo_id.toString()}
+                        >
                           {repo.github_repo_full_name}
                         </SelectItem>
                       ))}
@@ -268,7 +302,10 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
 
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Branch</label>
-                  <Select value={currentBranch} onValueChange={setCurrentBranch}>
+                  <Select
+                    value={currentBranch}
+                    onValueChange={setCurrentBranch}
+                  >
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -310,10 +347,7 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
           <div className="text-sm text-muted-foreground">
             {selectedRepos.length}/4 repositories selected
           </div>
-          <Button
-            onClick={() => setStep("review")}
-            disabled={!hasMinimum}
-          >
+          <Button onClick={() => setStep("review")} disabled={!hasMinimum}>
             Continue to Review
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
@@ -360,10 +394,7 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
         <Button variant="outline" onClick={() => setStep("select")}>
           Back
         </Button>
-        <Button
-          onClick={handleConfigure}
-          disabled={configureRepos.isPending}
-        >
+        <Button onClick={handleConfigure} disabled={configureRepos.isPending}>
           {configureRepos.isPending ? (
             <>
               <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full mr-2" />
@@ -380,4 +411,3 @@ export function KBRepoSelector({ knowledgeBaseId, onComplete }: KBRepoSelectorPr
     </Card>
   );
 }
-

@@ -15,28 +15,41 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@components/ui/dropdown-menu";
-import { CheckCircle2, Github, Link as LinkIcon, Settings, XCircle } from "lucide-react";
-import Link from "next/link";
-import { useGitHubConnection } from "@profile/_hooks";
-import { useGetProjectRepositories } from "@integrations/github/_hooks";
-import { useGetKBRepositories } from "../_hooks";
-import { useProjectStore } from "@store/useProjectStore";
 import { Skeleton } from "@components/ui/skeleton";
+import {
+  useGetProjectRepositories,
+  useGitHubConnection,
+} from "@settings/(pages)/version-control/(pages)/github/_hooks";
+import { useProjectStore } from "@store/useProjectStore";
+import {
+  CheckCircle2,
+  Github,
+  Link as LinkIcon,
+  Settings,
+  XCircle,
+} from "lucide-react";
+import Link from "next/link";
+import { useGetKBRepositories } from "../_hooks";
 
 type GitHubConnectionBadgeProps = {
   knowledgeBaseId: number;
 };
 
-export function GitHubConnectionBadge({ knowledgeBaseId }: GitHubConnectionBadgeProps) {
+export function GitHubConnectionBadge({
+  knowledgeBaseId,
+}: GitHubConnectionBadgeProps) {
   const activeProject = useProjectStore((state) => state.activeProject);
-  const { data: connectionData, isLoading: isLoadingConnection } = useGitHubConnection();
-  const { data: projectRepos, isLoading: isLoadingProjectRepos } = useGetProjectRepositories();
+  const { data: connectionData, isLoading: isLoadingConnection } =
+    useGitHubConnection();
+  const { data: projectRepos, isLoading: isLoadingProjectRepos } =
+    useGetProjectRepositories();
   const { data: kbRepos, isLoading: isLoadingKBRepos } = useGetKBRepositories(
     knowledgeBaseId,
     !!knowledgeBaseId
   );
 
-  const isLoading = isLoadingConnection || isLoadingProjectRepos || isLoadingKBRepos;
+  const isLoading =
+    isLoadingConnection || isLoadingProjectRepos || isLoadingKBRepos;
   const isConnected = connectionData?.connected || false;
   const projectRepoCount = projectRepos?.length || 0;
   const kbRepoCount = kbRepos?.length || 0;
@@ -48,7 +61,10 @@ export function GitHubConnectionBadge({ knowledgeBaseId }: GitHubConnectionBadge
   if (!isConnected) {
     return (
       <Link href="/app/integrations/github">
-        <Badge variant="outline" className="gap-2 cursor-pointer hover:bg-muted">
+        <Badge
+          variant="outline"
+          className="gap-2 cursor-pointer hover:bg-muted"
+        >
           <XCircle className="h-3 w-3 text-destructive" />
           GitHub Not Connected
         </Badge>
@@ -78,7 +94,7 @@ export function GitHubConnectionBadge({ knowledgeBaseId }: GitHubConnectionBadge
           GitHub Integration
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        
+
         <div className="px-2 py-2 space-y-2">
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">GitHub Account:</span>
@@ -98,20 +114,22 @@ export function GitHubConnectionBadge({ knowledgeBaseId }: GitHubConnectionBadge
           {connectionData?.github_username && (
             <div className="flex items-center justify-between text-sm">
               <span className="text-muted-foreground">Username:</span>
-              <span className="font-medium">{connectionData.github_username}</span>
+              <span className="font-medium">
+                {connectionData.github_username}
+              </span>
             </div>
           )}
         </div>
 
         <DropdownMenuSeparator />
-        
+
         <Link href="/app/integrations/github">
           <DropdownMenuItem className="cursor-pointer">
             <LinkIcon className="mr-2 h-4 w-4" />
             Manage Repositories
           </DropdownMenuItem>
         </Link>
-        
+
         <Link href="/app/profile">
           <DropdownMenuItem className="cursor-pointer">
             <Settings className="mr-2 h-4 w-4" />
@@ -122,4 +140,3 @@ export function GitHubConnectionBadge({ knowledgeBaseId }: GitHubConnectionBadge
     </DropdownMenu>
   );
 }
-
