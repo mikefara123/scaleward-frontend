@@ -1,5 +1,6 @@
 "use client";
 
+import { routes } from "@/app/_constants/routes";
 import {
   filterableColumn,
   FilterSet,
@@ -116,7 +117,7 @@ export function RequestTasksKanban({ requestUuid }: { requestUuid: string }) {
               />
             )
           }
-          onItemClick={(uuid) => push(`/tasks/${uuid}`)}
+          onItemClick={(uuid) => push(routes.tasks(uuid))}
           hasDndPermission={hasPermission([PERMISSIONS.CHANGE_TASK])}
         />
       )}
