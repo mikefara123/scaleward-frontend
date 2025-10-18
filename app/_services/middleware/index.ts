@@ -16,6 +16,8 @@ async function middlewareHandler(req: NextRequest) {
     routes.auth.googleCallback,
     routes.landing.packages,
     routes.landing.checkout,
+    routes.settings.versionControl.githubCallback,
+    routes.settings.versionControl.gitlabCallback,
   ];
   const url = req.nextUrl;
 
