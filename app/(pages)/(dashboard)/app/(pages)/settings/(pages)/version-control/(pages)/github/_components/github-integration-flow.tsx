@@ -41,8 +41,14 @@ export function GitHubIntegrationFlow() {
     );
   }
 
+  // If GitHub is not connected, show connection step first
+  if (!isConnected) {
+    return <GitHubConnectionStep onConnected={() => {}} />;
+  }
+
+  // GitHub is connected - now check repository states
   // If user wants to add more repositories, show selection
-  if (forceShowSelection && isConnected) {
+  if (forceShowSelection) {
     return (
       <RepositorySelectionStep
         onBack={() => setForceShowSelection(false)}
@@ -59,10 +65,5 @@ export function GitHubIntegrationFlow() {
   }
 
   // If GitHub is connected but no repositories linked, show repository selection
-  if (isConnected) {
-    return <RepositorySelectionStep />;
-  }
-
-  // If GitHub is not connected, show connection step
-  return <GitHubConnectionStep onConnected={() => {}} />;
+  return <RepositorySelectionStep />;
 }

@@ -41,7 +41,12 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { useGetProjectRepositories, useUnlinkRepository } from "../_hooks";
+import {
+  useDisconnectGitHub,
+  useGetProjectRepositories,
+  useGitHubConnection,
+  useUnlinkRepository,
+} from "../_hooks";
 
 type LinkedRepositoriesViewProps = {
   onAddMore: () => void;
@@ -52,15 +57,14 @@ export function LinkedRepositoriesView({
 }: LinkedRepositoriesViewProps) {
   const router = useRouter();
   const currentProject = useProjectStore((state) => state.activeProject);
-  const {
-    data: repositories,
-    isLoading,
-    error,
-  } = useGetProjectRepositories();
+  const { data: repositories, isLoading, error } = useGetProjectRepositories();
+  const { data: connectionData } = useGitHubConnection();
   const unlinkRepository = useUnlinkRepository();
+  const disconnectGitHub = useDisconnectGitHub();
 
   const [repoToUnlink, setRepoToUnlink] =
     useState<ProjectLinkedRepository | null>(null);
+  const [showDisconnectConfirm, setShowDisconnectConfirm] = useState(false);
 
   const handleUnlink = async () => {
     if (!repoToUnlink) return;
@@ -95,6 +99,22 @@ export function LinkedRepositoriesView({
         },
       }
     );
+  };
+
+  const handleDisconnect = () => {
+    setShowDisconnectConfirm(true);
+  };
+
+  const confirmDisconnect = () => {
+    disconnectGitHub.mutate(undefined, {
+      onSuccess: () => {
+        toast.success("GitHub disconnected successfully");
+        setShowDisconnectConfirm(false);
+      },
+      onError: () => {
+        toast.error("Failed to disconnect GitHub");
+      },
+    });
   };
 
   if (isLoading) {
@@ -155,6 +175,8 @@ export function LinkedRepositoriesView({
     );
   }
 
+  const githubUsername = connectionData?.github_username;
+
   return (
     <>
       <div className="space-y-4">
@@ -162,18 +184,28 @@ export function LinkedRepositoriesView({
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
-              <div>
+              <div className="flex-1">
                 <CardTitle>Linked Repositories</CardTitle>
                 <CardDescription>
                   {repositories.length}{" "}
                   {repositories.length === 1 ? "repository" : "repositories"}{" "}
                   connected to {currentProject?.name}
+                  {githubUsername && (
+                    <span className="ml-1">
+                      • GitHub: <strong>@{githubUsername}</strong>
+                    </span>
+                  )}
                 </CardDescription>
               </div>
-              <Button onClick={onAddMore}>
-                <Plus className="mr-2 h-4 w-4" />
-                Add More
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button variant="outline" onClick={handleDisconnect}>
+                  Disconnect GitHub
+                </Button>
+                <Button onClick={onAddMore}>
+                  <Plus className="mr-2 h-4 w-4" />
+                  Add More
+                </Button>
+              </div>
             </div>
           </CardHeader>
         </Card>
@@ -225,6 +257,47 @@ export function LinkedRepositoriesView({
                   <Trash2 className="mr-2 h-4 w-4" />
                   Unlink
                 </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Disconnect GitHub Confirmation Dialog */}
+      <Dialog
+        open={showDisconnectConfirm}
+        onOpenChange={setShowDisconnectConfirm}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Disconnect GitHub Account?</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to disconnect your GitHub account (
+              <strong>@{githubUsername}</strong>)? This will unlink all
+              repositories from your projects and you&apos;ll need to reconnect
+              to access your repositories again.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setShowDisconnectConfirm(false)}
+              disabled={disconnectGitHub.isPending}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={confirmDisconnect}
+              disabled={disconnectGitHub.isPending}
+            >
+              {disconnectGitHub.isPending ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Disconnecting...
+                </>
+              ) : (
+                "Disconnect GitHub"
               )}
             </Button>
           </DialogFooter>

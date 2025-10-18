@@ -17,6 +17,14 @@ import {
   CardTitle,
 } from "@components/ui/card";
 import { Checkbox } from "@components/ui/checkbox";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@components/ui/dialog";
 import { Input } from "@components/ui/input";
 import { useProjectStore } from "@store/useProjectStore";
 import {
@@ -32,7 +40,12 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { useGitHubRepositories, useLinkRepositories } from "../_hooks";
+import {
+  useDisconnectGitHub,
+  useGitHubConnection,
+  useGitHubRepositories,
+  useLinkRepositories,
+} from "../_hooks";
 
 type RepositorySelectionStepProps = {
   onBack?: () => void;
@@ -45,10 +58,13 @@ export function RepositorySelectionStep({
 }: RepositorySelectionStepProps = {}) {
   const router = useRouter();
   const { data: repositories, isLoading, error } = useGitHubRepositories();
+  const { data: connectionData } = useGitHubConnection();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRepos, setSelectedRepos] = useState<Set<number>>(new Set());
   const currentProject = useProjectStore((state) => state.activeProject);
   const linkRepositories = useLinkRepositories();
+  const disconnectGitHub = useDisconnectGitHub();
+  const [showDisconnectConfirm, setShowDisconnectConfirm] = useState(false);
 
   const filteredRepositories =
     repositories?.filter(
@@ -175,6 +191,22 @@ export function RepositorySelectionStep({
     );
   };
 
+  const handleDisconnect = () => {
+    setShowDisconnectConfirm(true);
+  };
+
+  const confirmDisconnect = () => {
+    disconnectGitHub.mutate(undefined, {
+      onSuccess: () => {
+        toast.success("GitHub disconnected successfully");
+        setShowDisconnectConfirm(false);
+      },
+      onError: () => {
+        toast.error("Failed to disconnect GitHub");
+      },
+    });
+  };
+
   if (isLoading) {
     return (
       <Card>
@@ -219,102 +251,162 @@ export function RepositorySelectionStep({
     );
   }
 
+  const githubUsername = connectionData?.github_username;
+
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <div className="space-y-1">
-            <CardTitle>Select Repositories</CardTitle>
-            <CardDescription>
-              Choose repositories to link with your current project:{" "}
-              <strong>{currentProject?.name || "No project selected"}</strong>
-            </CardDescription>
-          </div>
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary">{selectedRepos.size} selected</Badge>
-            <Badge variant="outline">{repositories.length} total</Badge>
-          </div>
-        </div>
-      </CardHeader>
-
-      <CardContent className="space-y-4">
-        {/* Search and Bulk Actions */}
-        <div className="flex items-center gap-2">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search repositories..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={selectAll}
-            disabled={filteredRepositories.length === 0}
-          >
-            Select All
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={deselectAll}
-            disabled={selectedRepos.size === 0}
-          >
-            Deselect All
-          </Button>
-        </div>
-
-        {/* Repository List */}
-        <div className="border rounded-lg divide-y max-h-[500px] overflow-y-auto">
-          {filteredRepositories.length === 0 ? (
-            <div className="p-8 text-center text-muted-foreground">
-              No repositories match your search.
+    <>
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div className="space-y-1 flex-1">
+              <div className="flex items-center justify-between">
+                <CardTitle>Select Repositories</CardTitle>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleDisconnect}
+                  className="ml-2"
+                >
+                  Disconnect GitHub
+                </Button>
+              </div>
+              <CardDescription>
+                Choose repositories to link with your current project:{" "}
+                <strong>{currentProject?.name || "No project selected"}</strong>
+                {githubUsername && (
+                  <span className="ml-1">
+                    • GitHub: <strong>@{githubUsername}</strong>
+                  </span>
+                )}
+              </CardDescription>
             </div>
-          ) : (
-            filteredRepositories.map((repo) => (
-              <RepositoryItem
-                key={repo.id}
-                repository={repo}
-                isSelected={selectedRepos.has(repo.id)}
-                onToggle={() => toggleRepository(repo.id)}
-              />
-            ))
-          )}
-        </div>
-      </CardContent>
+            <div className="flex items-center gap-2">
+              <Badge variant="secondary">{selectedRepos.size} selected</Badge>
+              <Badge variant="outline">{repositories.length} total</Badge>
+            </div>
+          </div>
+        </CardHeader>
 
-      <CardFooter className="flex justify-between">
-        <p className="text-sm text-muted-foreground">
-          {selectedRepos.size === 0
-            ? "Select repositories to continue"
-            : `${selectedRepos.size} ${
-                selectedRepos.size === 1 ? "repository" : "repositories"
-              } selected`}
-        </p>
-        <Button
-          onClick={(e) => {
-            console.log("🖱️ Button click event triggered!", e);
-            handleLinkRepositories();
-          }}
-          disabled={isButtonDisabled}
-        >
-          {linkRepositories.isPending ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Linking...
-            </>
-          ) : (
-            <>
-              <CheckCircle2 className="mr-2 h-4 w-4" />
-              Link Selected Repositories
-            </>
-          )}
-        </Button>
-      </CardFooter>
-    </Card>
+        <CardContent className="space-y-4">
+          {/* Search and Bulk Actions */}
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search repositories..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={selectAll}
+              disabled={filteredRepositories.length === 0}
+            >
+              Select All
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={deselectAll}
+              disabled={selectedRepos.size === 0}
+            >
+              Deselect All
+            </Button>
+          </div>
+
+          {/* Repository List */}
+          <div className="border rounded-lg divide-y max-h-[500px] overflow-y-auto">
+            {filteredRepositories.length === 0 ? (
+              <div className="p-8 text-center text-muted-foreground">
+                No repositories match your search.
+              </div>
+            ) : (
+              filteredRepositories.map((repo) => (
+                <RepositoryItem
+                  key={repo.id}
+                  repository={repo}
+                  isSelected={selectedRepos.has(repo.id)}
+                  onToggle={() => toggleRepository(repo.id)}
+                />
+              ))
+            )}
+          </div>
+        </CardContent>
+
+        <CardFooter className="flex justify-between">
+          <p className="text-sm text-muted-foreground">
+            {selectedRepos.size === 0
+              ? "Select repositories to continue"
+              : `${selectedRepos.size} ${
+                  selectedRepos.size === 1 ? "repository" : "repositories"
+                } selected`}
+          </p>
+          <Button
+            onClick={(e) => {
+              console.log("🖱️ Button click event triggered!", e);
+              handleLinkRepositories();
+            }}
+            disabled={isButtonDisabled}
+          >
+            {linkRepositories.isPending ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Linking...
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="mr-2 h-4 w-4" />
+                Link Selected Repositories
+              </>
+            )}
+          </Button>
+        </CardFooter>
+      </Card>
+
+      {/* Disconnect GitHub Confirmation Dialog */}
+      <Dialog
+        open={showDisconnectConfirm}
+        onOpenChange={setShowDisconnectConfirm}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Disconnect GitHub Account?</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to disconnect your GitHub account (
+              <strong>@{githubUsername}</strong>)? This will unlink all
+              repositories from your projects and you&apos;ll need to reconnect
+              to access your repositories again.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setShowDisconnectConfirm(false)}
+              disabled={disconnectGitHub.isPending}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={confirmDisconnect}
+              disabled={disconnectGitHub.isPending}
+            >
+              {disconnectGitHub.isPending ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Disconnecting...
+                </>
+              ) : (
+                "Disconnect GitHub"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 
