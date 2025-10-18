@@ -6,6 +6,7 @@ import {
   CreditTransactions,
   CurrentPlan,
   InvoiceHistory,
+  PackagesList,
   PaymentMethods,
 } from "./_components";
 
@@ -42,6 +43,11 @@ export default function BillingPage() {
           <PaymentMethods />
           <CreditTransactions />
         </div>
+      </div>
+
+      {/* Available Packages Section */}
+      <div className="mt-8">
+        <PackagesList />
       </div>
     </PagesLayout>
   );

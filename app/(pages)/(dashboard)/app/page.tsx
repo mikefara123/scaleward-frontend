@@ -1,5 +1,6 @@
 "use client";
 
+import { routes } from "@/app/_constants/routes";
 import { DataTable, requestcolumns } from "@components/data-table";
 import {
   FilterSet,
@@ -66,19 +67,6 @@ export default function Home() {
     []
   );
 
-  if (!activeProject) {
-    return (
-      <div className="container mx-auto py-6">
-        <div className="flex flex-col items-center justify-center h-64 text-center">
-          <h2 className="text-xl font-semibold mb-2">No Project Selected</h2>
-          <p className="text-muted-foreground">
-            Please select a project from the sidebar to view tasks.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   if (error) {
     return (
       <div className="container mx-auto py-6">
@@ -138,6 +126,7 @@ export default function Home() {
       id: "status",
       title: "Status",
       options: [
+        { label: "Draft", value: "draft" },
         { label: "To Do", value: "toDo" },
         { label: "In Progress", value: "inProgress" },
         { label: "In Review", value: "inReview" },
@@ -158,7 +147,7 @@ export default function Home() {
         className="flex-1 flex flex-col gap-4"
       >
         <div className="flex items-center justify-between gap-6">
-          <h1 className="text-2xl font-bold">{activeProject.name} Requests</h1>
+          <h1 className="text-2xl font-bold">{activeProject?.name} Requests</h1>
           <div className="flex items-center gap-2">
             <UserAssignmentDialog />
             <TabsList className="grid grid-cols-2">
@@ -195,7 +184,7 @@ export default function Home() {
                 onPaginationChange={handlePaginationChange}
                 pageSize={filters.limit}
                 pageIndex={filters.offset}
-                onRowClick={(data) => push(`/requests/${data.uuid}`)}
+                onRowClick={(data) => push(routes.requests(data.uuid))}
               />
             </TabsContent>
             <TabsContent value="kanban" className="flex flex-col gap-4">
@@ -209,7 +198,7 @@ export default function Home() {
                   hasDndPermission={!!isProjectManager}
                   onStatusChange={async (data, options) => {
                     updateRequest(
-                      { project__uuid: activeProject.uuid, ...data },
+                      { project__uuid: activeProject?.uuid || "", ...data },
                       options
                     );
                   }}

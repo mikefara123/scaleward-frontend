@@ -5,7 +5,6 @@ import {
   Bell,
   CreditCard,
   DollarSign,
-  Github,
   LogOut,
   Settings,
   Ticket,
@@ -41,11 +40,6 @@ const links = [
     label: "Profile",
     icon: BadgeCheck,
     href: routes.profile,
-  },
-  {
-    label: "GitHub",
-    icon: Github,
-    href: routes.integrations.github,
   },
   {
     label: "Billing",

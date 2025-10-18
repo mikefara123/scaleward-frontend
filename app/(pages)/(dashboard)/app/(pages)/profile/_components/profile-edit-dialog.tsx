@@ -11,7 +11,6 @@ import {
   DialogTrigger,
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -27,8 +26,8 @@ import { z } from "zod";
 import { useGetProfile, useUpdateProfile } from "../_hooks";
 
 const profileFormSchema = z.object({
-  first_name: z.string().min(1, { message: "First name is required" }),
-  last_name: z.string().min(1, { message: "Last name is required" }),
+  first_name: z.string().min(1, { error: "First name is required" }),
+  last_name: z.string().min(1, { error: "Last name is required" }),
   phone_number: z
     .string()
     .refine(isValidPhoneNumber, { message: "Invalid phone number" }),
@@ -54,7 +53,7 @@ export function ProfileEditDialog({ trigger }: ProfileEditDialogProps) {
         )}
       </DialogTrigger>
 
-      <DialogContent className="max-w-[95%] max-h-[90vh] md:max-w-xl overflow-y-auto">
+      <DialogContent className="">
         <ProfileEditForm setIsOpen={setIsOpen} />
       </DialogContent>
     </Dialog>
@@ -114,53 +113,14 @@ const ProfileEditForm = ({
           onSubmit={form.handleSubmit(onSubmit)}
           className="space-y-4 sm:space-y-6 py-2 sm:py-4"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-            <FormField
-              control={form.control}
-              name="first_name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>
-                    First Name <span className="text-destructive">*</span>
-                  </FormLabel>
-                  <FormControl>
-                    <Input placeholder="John" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="last_name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>
-                    Last Name <span className="text-destructive">*</span>
-                  </FormLabel>
-                  <FormControl>
-                    <Input placeholder="Doe" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
-
           <FormField
             control={form.control}
-            name="phone_number"
+            name="first_name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>
-                  Phone Number <span className="text-destructive">*</span>
-                </FormLabel>
+                <FormLabel>First Name</FormLabel>
                 <FormControl>
-                  <PhoneInput
-                    placeholder="Enter your phone number"
-                    {...field}
-                  />
+                  <Input placeholder="John" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -169,16 +129,30 @@ const ProfileEditForm = ({
 
           <FormField
             control={form.control}
-            name="company_name"
+            name="last_name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Company Name</FormLabel>
+                <FormLabel>Last Name</FormLabel>
                 <FormControl>
-                  <Input placeholder="Acme Inc." {...field} />
+                  <Input placeholder="Doe" {...field} />
                 </FormControl>
-                <FormDescription>
-                  Optional - Enter your company name if applicable
-                </FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="phone_number"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Phone Number</FormLabel>
+                <FormControl>
+                  <PhoneInput
+                    placeholder="Enter your phone number"
+                    {...field}
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}

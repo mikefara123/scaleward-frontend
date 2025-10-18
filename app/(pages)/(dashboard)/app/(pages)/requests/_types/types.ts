@@ -52,6 +52,7 @@ export type RequestFilters = Pagination & {
 
 // Request statistics
 export type RequestStatistics = {
+  draft: number;
   toDo: number;
   inReview: number;
   pending: number;

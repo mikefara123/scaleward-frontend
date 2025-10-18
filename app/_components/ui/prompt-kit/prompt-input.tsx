@@ -10,8 +10,10 @@ import {
 import { cn } from "@lib/utils";
 import React, {
   createContext,
+  forwardRef,
   useContext,
   useEffect,
+  useImperativeHandle,
   useRef,
   useState,
 } from "react";
@@ -96,24 +98,25 @@ export type PromptInputTextareaProps = {
   disableAutosize?: boolean;
 } & React.ComponentProps<typeof Textarea>;
 
-function PromptInputTextarea({
-  className,
-  onKeyDown,
-  disableAutosize = false,
-  ...props
-}: PromptInputTextareaProps) {
+const PromptInputTextarea = forwardRef<
+  HTMLTextAreaElement,
+  PromptInputTextareaProps
+>(({ className, onKeyDown, disableAutosize = false, ...props }, ref) => {
   const { value, setValue, maxHeight, onSubmit, disabled } = usePromptInput();
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const internalRef = useRef<HTMLTextAreaElement>(null);
+
+  // Expose the internal ref to parent via forwarded ref
+  useImperativeHandle(ref, () => internalRef.current as HTMLTextAreaElement);
 
   useEffect(() => {
     if (disableAutosize) return;
 
-    if (!textareaRef.current) return;
-    textareaRef.current.style.height = "auto";
-    textareaRef.current.style.height =
+    if (!internalRef.current) return;
+    internalRef.current.style.height = "auto";
+    internalRef.current.style.height =
       typeof maxHeight === "number"
-        ? `${Math.min(textareaRef.current.scrollHeight, maxHeight)}px`
-        : `min(${textareaRef.current.scrollHeight}px, ${maxHeight})`;
+        ? `${Math.min(internalRef.current.scrollHeight, maxHeight)}px`
+        : `min(${internalRef.current.scrollHeight}px, ${maxHeight})`;
   }, [value, maxHeight, disableAutosize]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -126,7 +129,7 @@ function PromptInputTextarea({
 
   return (
     <Textarea
-      ref={textareaRef}
+      ref={internalRef}
       value={value}
       onChange={(e) => setValue(e.target.value)}
       onKeyDown={handleKeyDown}
@@ -139,7 +142,9 @@ function PromptInputTextarea({
       {...props}
     />
   );
-}
+});
+
+PromptInputTextarea.displayName = "PromptInputTextarea";
 
 type PromptInputActionsProps = React.HTMLAttributes<HTMLDivElement>;
 

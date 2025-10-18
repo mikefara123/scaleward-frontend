@@ -79,10 +79,60 @@ export type StreamChunkMessage = {
   type: "stream_chunk";
 };
 
+// ============================================
+// STRUCTURED DATA TYPES (Interactive Messages)
+// ============================================
+
+export type InteractiveOption = {
+  id: number;
+  label: string;
+  value: string;
+  disabled?: boolean;
+  disabledReason?: string;
+};
+
+export type MultipleChoiceQuestionData = {
+  type: "multiple-choice-question";
+  question: string;
+  options: InteractiveOption[];
+  variant: "single-choice" | "multiple-choice";
+};
+
+export type ConfirmationData = {
+  type: "confirmation";
+  question: string;
+  options: InteractiveOption[];
+  variant: "default" | "warning" | "error" | "success";
+};
+
+export type TaskListData = {
+  type: "task-list";
+  question: string;
+  tasks: Array<{
+    id: number;
+    title: string;
+    description?: string;
+    credits: number;
+    disabled?: boolean;
+    disabledReason?: string;
+  }>;
+  variant: "single-select" | "multi-select";
+};
+
+export type StructuredData =
+  | MultipleChoiceQuestionData
+  | ConfirmationData
+  | TaskListData;
+
+export type UserSelection = {
+  option_ids: number[];
+  values: string[];
+  timestamp: string;
+};
+
 export type StreamCompleteMessage = {
   type: "stream_complete";
-  message_id: string;
-  timestamp: string;
+  structured_data?: StructuredData;
 };
 
 export type AssistantMessage = {
@@ -138,6 +188,12 @@ export type OutgoingHistoryMessage = {
   page_size?: number;
 };
 
+export type OutgoingUserSelectionMessage = {
+  type: "chat_message";
+  message: string;
+  agent_id: number;
+};
+
 // ============================================
 // UI DATA TYPES
 // ============================================
@@ -153,6 +209,8 @@ export type ChatMessage = {
     username: string;
     email: string;
   };
+  structured_data?: StructuredData;
+  user_selection?: UserSelection;
 };
 
 export type ProcessingEvent = {

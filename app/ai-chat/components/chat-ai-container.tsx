@@ -7,7 +7,10 @@ import { ChatAiConnectionStatus } from "./chat-ai-connection-status";
 import { ChatAiEmptyState } from "./chat-ai-empty-state";
 import { ChatAiMessageList } from "./chat-ai-message-list";
 import { ChatAiProcessingStatus } from "./chat-ai-processing-status";
-import { ChatAiPromptInput } from "./chat-ai-prompt-input";
+import {
+  ChatAiPromptInput,
+  type ChatAiPromptInputRef,
+} from "./chat-ai-prompt-input";
 
 export function ChatAiContainer() {
   const {
@@ -23,6 +26,8 @@ export function ChatAiContainer() {
   } = useChatAiLogic();
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<ChatAiPromptInputRef>(null);
+  const prevIsProcessingRef = useRef(isProcessing);
 
   // Auto-scroll to bottom on new messages
   useEffect(() => {
@@ -30,6 +35,19 @@ export function ChatAiContainer() {
       messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, isInitialLoad]);
+
+  // Focus input when AI completes message
+  useEffect(() => {
+    // Check if processing just finished (was true, now false)
+    if (prevIsProcessingRef.current && !isProcessing && isReady) {
+      // Small delay to ensure the input is enabled before focusing
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 100);
+    }
+    // Update the previous processing state
+    prevIsProcessingRef.current = isProcessing;
+  }, [isProcessing, isReady]);
 
   return (
     <>
@@ -50,6 +68,7 @@ export function ChatAiContainer() {
         <ChatAiMessageList
           messages={messages}
           streamingMessageId={streamingMessageId}
+          onSendMessage={sendMessage}
         />
 
         {/* Scroll anchor */}
@@ -66,6 +85,7 @@ export function ChatAiContainer() {
 
       {/* Input */}
       <ChatAiPromptInput
+        ref={inputRef}
         sendMessage={sendMessage}
         isReady={isReady}
         isProcessing={isProcessing}

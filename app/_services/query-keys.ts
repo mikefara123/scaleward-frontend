@@ -68,7 +68,8 @@ const queryKeys = {
     },
     artifacts: {
       all: ["artifacts"] as const,
-      byAnalysis: (analysisId: number) => ["artifacts", "analysis", analysisId] as const,
+      byAnalysis: (analysisId: number) =>
+        ["artifacts", "analysis", analysisId] as const,
       byType: (kbId: number, type: string) =>
         ["artifacts", "kb", kbId, "type", type] as const,
     },
@@ -77,6 +78,11 @@ const queryKeys = {
       list: (kbId: number) => ["documents", "kb", kbId] as const,
       detail: (id: number) => ["documents", id] as const,
     },
+  },
+  environmentVariables: {
+    all: ["environment-variables"] as const,
+    list: (projectId: number) =>
+      [...queryKeys.environmentVariables.all, "list", projectId] as const,
   },
 };
 

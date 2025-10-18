@@ -94,9 +94,17 @@ export type CreditTransaction = {
   created_at: string;
 };
 
+export type CreditSummary = {
+  available: number;
+  consumed: number;
+  held: number;
+  total: number;
+};
+
 export type PaymentInfo = {
   credit_balance: number;
   current_subscription: Subscription | null;
+  credit_summary: CreditSummary;
   payment_methods: PaymentMethod[];
   recent_invoices: Invoice[];
   recent_credit_transactions: CreditTransaction[];

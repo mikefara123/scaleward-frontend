@@ -8,11 +8,13 @@ import { ChatAiUserMessage } from "./chat-ai-user-message";
 type ChatAiMessageListProps = {
   messages: ChatMessage[];
   streamingMessageId: string | null;
+  onSendMessage?: (message: string) => void;
 };
 
 export function ChatAiMessageList({
   messages,
   streamingMessageId,
+  onSendMessage,
 }: ChatAiMessageListProps) {
   return (
     <>
@@ -27,8 +29,11 @@ export function ChatAiMessageList({
           >
             {isAssistant ? (
               <ChatAiAssistantMessage
+                messageId={message.message_id}
                 content={message.content}
                 isStreaming={isStreaming}
+                structuredData={message.structured_data}
+                onSendMessage={onSendMessage}
               />
             ) : (
               <ChatAiUserMessage content={message.content} />

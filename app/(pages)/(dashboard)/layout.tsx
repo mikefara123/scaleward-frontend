@@ -4,7 +4,7 @@ import { DynamicBreadcrumb } from "@components/dynamic-breadcrumb";
 import { ThemeProvider } from "@components/theme-provider";
 import { SidebarInset, SidebarProvider } from "@components/ui";
 import { Header } from "@layouts/header";
-import { SidebarRight } from "@layouts/sidebar";
+import { ConditionalSidebarRight } from "@layouts/sidebar";
 import { ProjectStoreInitializer } from "@store/ProjectStoreInitializer";
 import { Metadata } from "next";
 
@@ -45,14 +45,13 @@ export default function DashboardLayout({
           <NoCreditAlert />
           <Header hideSidebarTrigger />
           <div className="flex flex-1">
-            {/* <SidebarLeft /> */}
             <SidebarInset className="@container">
               <DynamicBreadcrumb />
               <div className="flex flex-col gap-4 p-4 pt-0 overflow-auto h-full w-full">
                 {children}
               </div>
             </SidebarInset>
-            <SidebarRight />
+            <ConditionalSidebarRight />
           </div>
         </SidebarProvider>
       </ThemeProvider>

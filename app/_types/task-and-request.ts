@@ -11,6 +11,7 @@ export type Type =
 export type Priority = "low" | "medium" | "high" | "critical";
 
 export type Status =
+  | "draft"
   | "toDo"
   | "inReview"
   | "pending"

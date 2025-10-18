@@ -41,6 +41,7 @@ const updateRequestFormSchema = z.object({
   description: z.string().optional(),
   priority: z.enum(["low", "medium", "high", "critical"] as const),
   status: z.enum([
+    "draft",
     "toDo",
     "inReview",
     "pending",

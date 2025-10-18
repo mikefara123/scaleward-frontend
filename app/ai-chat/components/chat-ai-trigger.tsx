@@ -15,27 +15,22 @@ const ChatAiTrigger = () => {
     setRightSidebarOpen(!isOpen);
   };
 
-  const notAcceptableRoutes = [
-    routes.billing,
-    routes.policy,
-    routes.businessAssistance,
-    routes.pricing,
-    routes.profile,
-    routes.notifications,
-    routes.tickets,
-  ];
-
-  const isNotAcceptableRoute = notAcceptableRoutes.includes(pathname);
+  const isHomePage = pathname === routes.dashboard;
 
   useEffect(() => {
-    if (isNotAcceptableRoute) {
-      setRightSidebarOpen(false);
-    } else {
-      if (isOpen) {
-        setContent(<ChatAiContainer />);
+    if (isHomePage) {
+      // Set the content to ChatAiContainer and open by default on home page
+      setContent(<ChatAiContainer />);
+      if (!isOpen) {
+        setRightSidebarOpen(true);
       }
     }
-  }, [isNotAcceptableRoute, setRightSidebarOpen, isOpen]);
+  }, [isHomePage, setRightSidebarOpen, isOpen, setContent]);
+
+  // Only show the trigger button on the home page
+  if (!isHomePage) {
+    return null;
+  }
 
   return (
     <Button
@@ -44,7 +39,6 @@ const ChatAiTrigger = () => {
       data-testid="chat-trigger-button"
       size="icon"
       onClick={openChatSidebar}
-      disabled={isNotAcceptableRoute}
     >
       <BotMessageSquareIcon />
     </Button>

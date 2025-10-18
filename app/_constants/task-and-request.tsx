@@ -10,6 +10,7 @@ import {
   CodeXml,
   Equal,
   File,
+  FilePenLine,
   ListCheck,
   ListTodo,
   Loader,
@@ -25,6 +26,7 @@ import { cn } from "../_lib/utils";
 const iconSize = 16;
 // Status Icons
 export const statusIcons: Record<Status, React.ReactNode> = {
+  draft: <FilePenLine size={iconSize} />,
   toDo: <ListTodo size={iconSize} />,
   inReview: <MessageCircleCode size={iconSize} />,
   pending: <Clock size={iconSize} />,
@@ -43,6 +45,12 @@ export const statuses: Record<
     icon: React.ReactNode;
   }
 > = {
+  draft: {
+    label: "Draft",
+    bgColor: "bg-gray-50",
+    textColor: "text-gray-500",
+    icon: statusIcons.draft,
+  },
   toDo: {
     label: "To Do",
     bgColor: "bg-blue-50",
@@ -84,7 +92,8 @@ export const statuses: Record<
 // Status badge component
 export const StatusBadge = ({ status }: { status: Status }) => {
   const statusClasses = {
-    toDo: `bg-gray-100 text-gray-800 dark:bg-secondary dark:text-gray-900`,
+    draft: `bg-gray-100 text-gray-800 dark:bg-secondary dark:text-white`,
+    toDo: `bg-gray-100 text-gray-800 dark:bg-gray-50 dark:text-black`,
     inProgress: `bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100`,
     completed: `bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100`,
     inReview: `bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100`,
@@ -93,6 +102,7 @@ export const StatusBadge = ({ status }: { status: Status }) => {
   };
 
   const statusText = {
+    draft: "Draft",
     toDo: "To Do",
     inProgress: "In Progress",
     completed: "Completed",

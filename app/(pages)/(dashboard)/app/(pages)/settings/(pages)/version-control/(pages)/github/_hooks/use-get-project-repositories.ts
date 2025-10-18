@@ -1,0 +1,29 @@
+/**
+ * Hook for fetching GitHub repositories linked to the user's project
+ */
+
+import axios from "@services/axios";
+import queryKeys from "@services/query-keys";
+import { useQuery } from "@tanstack/react-query";
+import type { ProjectLinkedRepository } from "../_types";
+
+type GetProjectRepositoriesResponse = {
+  repositories: ProjectLinkedRepository[];
+  count: number;
+};
+
+export function useGetProjectRepositories() {
+  return useQuery({
+    queryKey: queryKeys.projects.repositories(),
+    queryFn: async (): Promise<ProjectLinkedRepository[]> => {
+      const response = await axios.get(
+        `/projects/github-repositories/`
+      );
+      // Backend wraps response in {status, message, result} format
+      const data: GetProjectRepositoriesResponse = response.data.result;
+      return data.repositories;
+    },
+    staleTime: 2 * 60 * 1000, // 2 minutes
+    gcTime: 5 * 60 * 1000, // 5 minutes
+  });
+}
