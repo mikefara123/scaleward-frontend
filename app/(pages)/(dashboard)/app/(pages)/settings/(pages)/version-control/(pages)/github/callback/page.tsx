@@ -115,7 +115,7 @@ function GitHubCallbackContent() {
                   Your GitHub account has been connected
                 </p>
                 <p className="text-xs text-muted-foreground mt-2">
-                  Redirecting to profile...
+                  Redirecting to GitHub...
                 </p>
               </div>
             </div>
@@ -134,10 +134,12 @@ function GitHubCallbackContent() {
                   </p>
                 </div>
                 <Button
-                  onClick={() => router.push("/app/profile")}
+                  onClick={() =>
+                    router.push(routes.settings.versionControl.github)
+                  }
                   className="w-full"
                 >
-                  Return to Profile
+                  Return to GitHub
                 </Button>
               </div>
             </div>

@@ -8,19 +8,18 @@ import endpoints from "@services/endpoints";
 import { useMutation } from "@tanstack/react-query";
 import type { GitHubOAuthInit, GitHubOAuthInitResponse } from "../_types";
 
+const DEFAULT_REDIRECT_TO = routes.settings.versionControl.github;
+const REDIRECT_URI = `${window.location.origin}${routes.settings.versionControl.githubCallback}`;
+
+const connectGitHub = async (): Promise<GitHubOAuthInitResponse> => {
+  const data: GitHubOAuthInit = {
+    redirect_to: DEFAULT_REDIRECT_TO,
+    redirect_uri: REDIRECT_URI,
+  };
+  const response = await axios.post(endpoints.github.oauthInit, data);
+  return response.data.result;
+};
+
 export function useGitHubOAuth() {
-  return useMutation({
-    mutationFn: async (
-      data: GitHubOAuthInit = {
-        redirect_to: routes.settings.versionControl.github,
-      }
-    ): Promise<GitHubOAuthInitResponse> => {
-      const response = await axios.post(endpoints.github.oauthInit, data);
-      return response.data.result;
-    },
-    onSuccess: (data) => {
-      // Redirect to GitHub OAuth page
-      window.location.href = data.authorization_url;
-    },
-  });
+  return useMutation({ mutationFn: connectGitHub });
 }

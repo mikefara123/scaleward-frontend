@@ -5,6 +5,7 @@
 
 "use client";
 
+import { routes } from "@/app/_constants/routes";
 import { Badge } from "@components/ui/badge";
 import { Button } from "@components/ui/button";
 import {
@@ -60,7 +61,7 @@ export function GitHubConnectionBadge({
 
   if (!isConnected) {
     return (
-      <Link href="/app/integrations/github">
+      <Link href={routes.settings.versionControl.github}>
         <Badge
           variant="outline"
           className="gap-2 cursor-pointer hover:bg-muted"
@@ -123,14 +124,14 @@ export function GitHubConnectionBadge({
 
         <DropdownMenuSeparator />
 
-        <Link href="/app/integrations/github">
+        <Link href={routes.settings.versionControl.github}>
           <DropdownMenuItem className="cursor-pointer">
             <LinkIcon className="mr-2 h-4 w-4" />
             Manage Repositories
           </DropdownMenuItem>
         </Link>
 
-        <Link href="/app/profile">
+        <Link href={routes.settings.versionControl.github}>
           <DropdownMenuItem className="cursor-pointer">
             <Settings className="mr-2 h-4 w-4" />
             GitHub Settings

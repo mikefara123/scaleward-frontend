@@ -6,7 +6,9 @@ import { cn } from "@lib/utils";
 
 export function CreditUsageBar() {
   const { data, isLoading } = useGetPaymentInfo();
-  const creditUsage = data?.credit_summary.held || 0;
+  const available = data?.credit_summary.available || 0;
+  const held = data?.credit_summary.held || 0;
+  const creditUsage = held + available;
   const total = data?.credit_summary.total || 0;
   const percentage = (creditUsage / total) * 100;
 

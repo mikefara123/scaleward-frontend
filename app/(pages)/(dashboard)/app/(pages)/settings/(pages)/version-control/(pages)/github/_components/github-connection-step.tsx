@@ -5,7 +5,6 @@
  * First step: Connect GitHub account
  */
 
-import { routes } from "@/app/_constants/routes";
 import { Badge } from "@components/ui/badge";
 import { Button } from "@components/ui/button";
 import {
@@ -17,6 +16,7 @@ import {
   CardTitle,
 } from "@components/ui/card";
 import { CheckCircle2, Github, Loader2, XCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   useDisconnectGitHub,
@@ -35,14 +35,16 @@ export function GitHubConnectionStep({
     useGitHubConnection();
   const connectGitHub = useGitHubOAuth();
   const disconnectGitHub = useDisconnectGitHub();
-
+  const router = useRouter();
   const isConnected = connectionData?.connected || false;
   const githubUsername = connectionData?.github_username;
   const githubEmail = connectionData?.github_email;
 
   const handleConnect = () => {
-    connectGitHub.mutate({
-      redirect_to: routes.settings.versionControl.github,
+    connectGitHub.mutate(undefined, {
+      onSuccess: (data) => {
+        router.push(data.authorization_url);
+      },
     });
   };
 

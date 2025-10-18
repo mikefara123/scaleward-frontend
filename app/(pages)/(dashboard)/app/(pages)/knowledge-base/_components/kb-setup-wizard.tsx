@@ -5,6 +5,7 @@
 
 "use client";
 
+import { routes } from "@/app/_constants/routes";
 import { Badge } from "@components/ui/badge";
 import { Button } from "@components/ui/button";
 import {
@@ -159,7 +160,7 @@ export function KBSetupWizard({
                   {isCurrent && (
                     <div className="mt-3">
                       {step.id === "connect" && (
-                        <Link href="/app/integrations/github">
+                        <Link href={routes.settings.versionControl.github}>
                           <Button size="sm">
                             <Github className="mr-2 h-4 w-4" />
                             Connect GitHub
@@ -168,7 +169,7 @@ export function KBSetupWizard({
                         </Link>
                       )}
                       {step.id === "link" && (
-                        <Link href="/app/integrations/github">
+                        <Link href={routes.settings.versionControl.github}>
                           <Button size="sm">
                             <LinkIcon className="mr-2 h-4 w-4" />
                             Link Repositories

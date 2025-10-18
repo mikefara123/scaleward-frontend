@@ -5,9 +5,16 @@
 
 "use client";
 
+import { routes } from "@/app/_constants/routes";
 import { Alert, AlertDescription, AlertTitle } from "@components/ui/alert";
 import { Button } from "@components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@components/ui/card";
 import {
   AlertCircle,
   Github,
@@ -58,12 +65,12 @@ export function KBErrorState({
               <Alert>
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>
-                  The Knowledge Base analyzes your GitHub repositories to generate
-                  insights, documentation, and architectural diagrams.
+                  The Knowledge Base analyzes your GitHub repositories to
+                  generate insights, documentation, and architectural diagrams.
                 </AlertDescription>
               </Alert>
               <div className="flex justify-center">
-                <Link href="/app/integrations/github">
+                <Link href={routes.settings.versionControl.github}>
                   <Button size="lg">
                     <Github className="mr-2 h-5 w-5" />
                     Connect GitHub
@@ -91,8 +98,8 @@ export function KBErrorState({
                 <AlertCircle className="h-4 w-4" />
                 <AlertTitle>Additional Step Required</AlertTitle>
                 <AlertDescription>
-                  After connecting GitHub, you need to link specific repositories to
-                  this project before using the Knowledge Base.
+                  After connecting GitHub, you need to link specific
+                  repositories to this project before using the Knowledge Base.
                 </AlertDescription>
               </Alert>
 
@@ -109,7 +116,7 @@ export function KBErrorState({
               {additionalInfo}
 
               <div className="flex justify-center">
-                <Link href="/app/integrations/github">
+                <Link href={routes.settings.versionControl.github}>
                   <Button size="lg">
                     <LinkIcon className="mr-2 h-5 w-5" />
                     Link Repositories
@@ -137,13 +144,14 @@ export function KBErrorState({
                 <AlertCircle className="h-4 w-4" />
                 <AlertTitle>Reconnection Required</AlertTitle>
                 <AlertDescription>
-                  Your configured repositories and knowledge base data are preserved,
-                  but you need to reconnect GitHub to analyze or update your codebase.
+                  Your configured repositories and knowledge base data are
+                  preserved, but you need to reconnect GitHub to analyze or
+                  update your codebase.
                 </AlertDescription>
               </Alert>
 
               <div className="flex justify-center">
-                <Link href="/app/integrations/github">
+                <Link href={routes.settings.versionControl.github}>
                   <Button size="lg" variant="destructive">
                     <Github className="mr-2 h-5 w-5" />
                     Reconnect GitHub
@@ -170,13 +178,13 @@ export function KBErrorState({
               <Alert>
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>
-                  Your knowledge base configuration may reference repositories that are
-                  no longer linked to this project. Please reconfigure.
+                  Your knowledge base configuration may reference repositories
+                  that are no longer linked to this project. Please reconfigure.
                 </AlertDescription>
               </Alert>
 
               <div className="flex gap-2 justify-center">
-                <Link href="/app/integrations/github">
+                <Link href={routes.settings.versionControl.github}>
                   <Button variant="outline">
                     <LinkIcon className="mr-2 h-4 w-4" />
                     Manage Repositories
@@ -201,15 +209,14 @@ export function KBErrorState({
                 <Wifi className="h-6 w-6 text-destructive" />
               </div>
               <CardTitle>Network Error</CardTitle>
-              <CardDescription>
-                Unable to connect to the server
-              </CardDescription>
+              <CardDescription>Unable to connect to the server</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>
-                  {errorMessage || "Please check your internet connection and try again."}
+                  {errorMessage ||
+                    "Please check your internet connection and try again."}
                 </AlertDescription>
               </Alert>
 
@@ -241,7 +248,8 @@ export function KBErrorState({
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>
-                  {errorMessage || "An unexpected error occurred. Please try again."}
+                  {errorMessage ||
+                    "An unexpected error occurred. Please try again."}
                 </AlertDescription>
               </Alert>
 
@@ -274,4 +282,3 @@ export function KBErrorState({
 
   return <div className="container mx-auto py-6">{renderError()}</div>;
 }
-

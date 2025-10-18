@@ -5,6 +5,7 @@
 
 "use client";
 
+import { routes } from "@/app/_constants/routes";
 import { Alert, AlertDescription } from "@components/ui/alert";
 import { Button } from "@components/ui/button";
 import {
@@ -179,7 +180,7 @@ export function KBRepoSelector({
               <RefreshCw className="mr-2 h-4 w-4" />
               Try Again
             </Button>
-            <Link href="/app/integrations/github">
+            <Link href={routes.settings.versionControl.github}>
               <Button variant="default">
                 <LinkIcon className="mr-2 h-4 w-4" />
                 Go to Integrations
@@ -223,7 +224,7 @@ export function KBRepoSelector({
           </div>
 
           <div className="flex justify-center">
-            <Link href="/app/integrations/github">
+            <Link href={routes.settings.versionControl.github}>
               <Button size="lg">
                 <LinkIcon className="mr-2 h-5 w-5" />
                 Link Repositories Now
