@@ -1,3 +1,4 @@
+import { PagesLayout } from "@/app/_layouts";
 import { Metadata } from "next";
 import {
   TaskDetailHeader,
@@ -37,11 +38,13 @@ export default async function TaskPage({
   const { uuid } = await params;
 
   return (
-    <div className="container py-6 space-y-6 flex-1 flex flex-col">
-      <TaskDetailHeader taskUuid={uuid} />
-      <TaskStatusTimeline taskUuid={uuid} />
-      <TaskDetailInfo taskUuid={uuid} />
-      <TaskSubTasks taskUuid={uuid} />
-    </div>
+    <PagesLayout>
+      <div className="container py-6 space-y-6 flex-1 flex flex-col">
+        <TaskDetailHeader taskUuid={uuid} />
+        <TaskStatusTimeline taskUuid={uuid} />
+        <TaskDetailInfo taskUuid={uuid} />
+        <TaskSubTasks taskUuid={uuid} />
+      </div>
+    </PagesLayout>
   );
 }

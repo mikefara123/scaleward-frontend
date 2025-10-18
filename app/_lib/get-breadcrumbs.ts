@@ -1,3 +1,5 @@
+import { routes } from "@/app/_constants/routes";
+
 export type Breadcrumb = {
   label: string;
   href?: string;
@@ -57,7 +59,7 @@ const routeMappings: RouteMapping = {
  */
 export function getBreadcrumbs(pathname: string): Breadcrumb[] {
   // Handle dashboard root path
-  if (pathname === "/app") {
+  if (pathname === routes.dashboard) {
     return [{ label: "Dashboard", isCurrentPage: true }];
   }
 
@@ -70,38 +72,22 @@ export function getBreadcrumbs(pathname: string): Breadcrumb[] {
     if (pathSegments[0] === "app") {
       const baseRoute = `/${pathSegments[0]}/${pathSegments[1]}`;
 
-      if (baseRoute === "/app/projects" && pathSegments.length === 3) {
+      if (baseRoute === routes.projects && pathSegments.length === 3) {
         // Add dashboard as root
-        breadcrumbs.push({ label: "Dashboard", href: "/app" });
-
-        // Add projects as parent
-        breadcrumbs.push({ label: "Projects", href: "/app/projects" });
-
-        // Add current project as current page
-        breadcrumbs.push({ label: "Project Details", isCurrentPage: true });
+        breadcrumbs.push({ label: "Dashboard", href: routes.dashboard });
 
         return breadcrumbs;
       }
 
       if (baseRoute === "/app/requests" && pathSegments.length === 3) {
         // Add dashboard as root
-        breadcrumbs.push({ label: "Dashboard", href: "/app" });
-
-        // Add requests as parent
-        breadcrumbs.push({ label: "Requests", href: "/app/requests" });
-
-        // Add current request as current page
-        breadcrumbs.push({ label: "Request Details", isCurrentPage: true });
-
+        breadcrumbs.push({ label: "Dashboard", href: routes.dashboard });
         return breadcrumbs;
       }
 
       if (baseRoute === "/app/tasks" && pathSegments.length === 3) {
         // Add dashboard as root
         breadcrumbs.push({ label: "Dashboard", href: "/app" });
-
-        // Add tasks as parent
-        breadcrumbs.push({ label: "Tasks", href: "/app/tasks" });
 
         // Add current task as current page
         breadcrumbs.push({ label: "Task Details", isCurrentPage: true });
