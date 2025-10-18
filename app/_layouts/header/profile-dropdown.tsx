@@ -1,14 +1,8 @@
 "use client";
 
-import {
-  BadgeCheck,
-  CreditCard,
-  Github,
-  LogOut,
-  Settings,
-  Ticket,
-} from "lucide-react";
+import { BadgeCheck, CreditCard, LogOut, Settings, Ticket } from "lucide-react";
 
+import { useGetPaymentInfo } from "@/app/(pages)/(dashboard)/app/(pages)/billing/_hooks/useGetPaymentInfo";
 import { DarkModeToggle } from "@components/layout/_components/dark-mode-toggle";
 import {
   Button,
@@ -20,32 +14,12 @@ import {
   DropdownMenuTrigger,
 } from "@components/ui";
 import { routes } from "@constants/routes";
-import endpoints from "@services/endpoints";
 import { useClearOnboardingMetaData } from "@store/useOnboardingStore";
 import { useClearProject } from "@store/useProjectStore";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
-
-type SubscriptionResponse = {
-  result: {
-    plan_name?: string;
-    status?: string;
-  };
-};
-
-const useGetCurrentPlan = () => {
-  return useQuery<SubscriptionResponse>({
-    queryKey: ["current-plan"],
-    queryFn: async () => {
-      const { data } = await axios.get(endpoints.billings.currentPlan);
-      return data;
-    },
-    retry: false,
-    staleTime: 5 * 60 * 1000, // 5 minutes
-  });
-};
 
 type ProfileDropdownProps = {
   open?: boolean;
@@ -55,7 +29,8 @@ type ProfileDropdownProps = {
 export function ProfileDropdown({ open, onOpenChange }: ProfileDropdownProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { data: planData } = useGetCurrentPlan();
+  const { data: paymentInfoData } = useGetPaymentInfo();
+  const currentSubscription = paymentInfoData?.current_subscription || null;
   const clearProject = useClearProject();
   const clearOnboardingMetaData = useClearOnboardingMetaData();
 
@@ -72,7 +47,7 @@ export function ProfileDropdown({ open, onOpenChange }: ProfileDropdownProps) {
       });
   };
 
-  const planName = planData?.result?.plan_name || "Free Plan";
+  const planName = currentSubscription?.package?.name || "Free Plan";
 
   return (
     <DropdownMenu open={open} onOpenChange={onOpenChange}>
