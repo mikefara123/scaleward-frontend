@@ -15,6 +15,14 @@ export async function guestMiddleware(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // Allow OAuth callback pages to complete regardless of auth state
+  if (
+    url.pathname === routes.settings.versionControl.githubCallback ||
+    url.pathname === routes.settings.versionControl.gitlabCallback
+  ) {
+    return NextResponse.next();
+  }
+
   // Redirect authenticated users from auth pages to dashboard
   if (token) {
     url.pathname = routes.dashboard;
