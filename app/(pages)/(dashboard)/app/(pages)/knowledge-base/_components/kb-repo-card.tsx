@@ -3,9 +3,9 @@
  * Displays a single configured repository with branch and type
  */
 
-import { Card, CardContent } from "@components/ui/card";
 import { Badge } from "@components/ui/badge";
 import { Button } from "@components/ui/button";
+import { Card, CardContent } from "@components/ui/card";
 import {
   Select,
   SelectContent,
@@ -13,8 +13,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@components/ui/select";
-import { X, GitBranch, Star } from "lucide-react";
-import type { ProjectLinkedRepository } from "@/app/_types/github";
+import type { ProjectLinkedRepository } from "@settings/(pages)/version-control/(pages)/github/_types";
+import { GitBranch, Star, X } from "lucide-react";
 import type { RepositoryType } from "../_types";
 
 type KBRepoCardProps = {
@@ -123,4 +123,3 @@ export function KBRepoCard({
     </Card>
   );
 }
-
