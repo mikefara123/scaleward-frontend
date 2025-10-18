@@ -1,5 +1,5 @@
 /**
- * Hook for linking GitHub repositories to a project
+ * Hook for linking GitHub repositories to the user's project
  */
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -20,7 +20,6 @@ type Repository = {
 };
 
 type LinkRepositoriesRequest = {
-  project_id: number;
   repositories: Repository[];
 };
 
@@ -38,16 +37,16 @@ export function useLinkRepositories() {
   return useMutation({
     mutationFn: async (data: LinkRepositoriesRequest): Promise<LinkRepositoriesResponse> => {
       const response = await axios.post(
-        `/projects/${data.project_id}/github-repositories/`,
+        `/projects/github-repositories/`,
         { repositories: data.repositories }
       );
       // Backend wraps response in {status, message, result} format
       return response.data.result;
     },
-    onSuccess: (data, variables) => {
+    onSuccess: () => {
       // Invalidate project repositories query
       queryClient.invalidateQueries({
-        queryKey: queryKeys.projects.repositories(variables.project_id),
+        queryKey: queryKeys.projects.repositories(),
       });
       
       // Also invalidate GitHub repositories list

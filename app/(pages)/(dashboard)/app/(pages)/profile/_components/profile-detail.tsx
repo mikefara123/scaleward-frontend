@@ -26,9 +26,13 @@ const FieldItem = ({
     <div className="space-y-2 flex-1">
       <div className="flex items-center gap-2 text-muted-foreground">
         {icon}
-        <h3 className="font-medium">{label}</h3>
       </div>
-      <p className="pl-6 text-sm">{value}</p>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium text-muted-foreground mb-1">
+          {label}
+        </p>
+        <p className="text-base font-medium break-words">{value}</p>
+      </div>
     </div>
   );
 };
@@ -52,9 +56,14 @@ export function ProfileDetail() {
       <CardHeader className="flex flex-row items-center justify-end pb-2">
         <ProfileEditDialog
           trigger={
-            isMobile && (
+            isMobile ? (
               <Button variant="ghost" size="sm">
-                <Edit />
+                <Edit className="h-4 w-4" />
+              </Button>
+            ) : (
+              <Button variant="outline" size="sm">
+                <Edit className="h-4 w-4 mr-2" />
+                Edit Profile
               </Button>
             )
           }
@@ -87,7 +96,7 @@ export function ProfileDetail() {
 function ProfileDetailSkeleton() {
   return (
     <Card className="shadow-none">
-      <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-2">
+      <CardHeader className="flex flex-row items-center justify-between pb-6">
         <div className="space-y-2">
           <Skeleton className="h-7 w-48" />
           <Skeleton className="h-4 w-64" />

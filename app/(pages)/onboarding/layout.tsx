@@ -39,7 +39,7 @@ export default function DashboardLayout({
           <ProjectStoreInitializer />
           <OnboardingStoreInitializer />
           <OnboardingUpdateInformationDialog />
-          <Header hideProjectSwitch hideChatSidebarTrigger hideSidebarTrigger />
+          <Header hideProjectSwitch />
           <div className="flex flex-1">
             <SidebarInset className="p-4">
               <div className="container mx-auto max-w-5xl">

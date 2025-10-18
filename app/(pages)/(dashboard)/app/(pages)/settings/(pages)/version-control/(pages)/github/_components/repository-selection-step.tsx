@@ -63,7 +63,6 @@ export function RepositorySelectionStep({
   console.log("🔘 Button State:", {
     selectedReposCount: selectedRepos.size,
     isPending: linkRepositories.isPending,
-    hasProject: !!currentProject,
     isDisabled: isButtonDisabled,
   });
 
@@ -87,15 +86,8 @@ export function RepositorySelectionStep({
 
   const handleLinkRepositories = async () => {
     console.log("🔗 Link Repositories Button Clicked!");
-    console.log("📦 Current Project:", currentProject);
     console.log("📚 Selected Repos:", Array.from(selectedRepos));
     console.log("📂 All Repositories:", repositories);
-
-    if (!currentProject) {
-      console.error("❌ No active project selected");
-      toast.error("No active project selected");
-      return;
-    }
 
     if (selectedRepos.size === 0) {
       console.error("❌ No repositories selected");
@@ -127,13 +119,11 @@ export function RepositorySelectionStep({
       }));
 
     console.log("📤 Sending data to API:", {
-      project_id: currentProject.id,
       repositories: selectedRepositoryData,
     });
 
     linkRepositories.mutate(
       {
-        project_id: currentProject.id,
         repositories: selectedRepositoryData,
       },
       {
@@ -142,7 +132,7 @@ export function RepositorySelectionStep({
           toast.success(
             `Successfully linked ${data.total} ${
               data.total === 1 ? "repository" : "repositories"
-            } to ${currentProject.name}`
+            } to your project`
           );
 
           // Clear selection

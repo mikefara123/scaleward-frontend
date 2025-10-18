@@ -6,6 +6,7 @@ import { routes } from "@constants/routes";
 import Link from "next/link";
 import { useState } from "react";
 import { CreditUsageBar } from "./credit-usage-bar";
+import { NavigationSwitch } from "./navigation-switch";
 import { NotificationsDropdown } from "./notifications-dropdown";
 import { ProfileDropdown } from "./profile-dropdown";
 import { ProjectNameChip } from "./project-name-chip";
@@ -46,9 +47,10 @@ export function DashboardHeader({
   return (
     <header className="flex sticky top-0 z-52 w-full items-center border-b bg-background pointer-events-auto">
       <div className="flex h-[var(--header-height)] w-full items-center justify-between gap-4 px-4 relative">
-        {/* Left Section - Project Chip */}
+        {/* Left Section - Project Chip & Navigation Switch */}
         <div className="flex items-center gap-3 flex-1">
           {!hideProjectChip && <ProjectNameChip />}
+          <NavigationSwitch />
         </div>
 
         {/* Center Section - Logo */}

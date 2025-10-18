@@ -1,5 +1,5 @@
 /**
- * Hook for fetching GitHub repositories linked to a project
+ * Hook for fetching GitHub repositories linked to the user's project
  */
 
 import axios from "@services/axios";
@@ -12,18 +12,17 @@ type GetProjectRepositoriesResponse = {
   count: number;
 };
 
-export function useGetProjectRepositories(projectId: number | undefined) {
+export function useGetProjectRepositories() {
   return useQuery({
-    queryKey: queryKeys.projects.repositories(projectId!),
+    queryKey: queryKeys.projects.repositories(),
     queryFn: async (): Promise<ProjectLinkedRepository[]> => {
       const response = await axios.get(
-        `/projects/${projectId}/github-repositories/`
+        `/projects/github-repositories/`
       );
       // Backend wraps response in {status, message, result} format
       const data: GetProjectRepositoriesResponse = response.data.result;
       return data.repositories;
     },
-    enabled: !!projectId,
     staleTime: 2 * 60 * 1000, // 2 minutes
     gcTime: 5 * 60 * 1000, // 5 minutes
   });

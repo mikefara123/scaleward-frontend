@@ -1,14 +1,20 @@
 "use client";
 
-import { Bot } from "lucide-react";
+import { Bot, BookOpen } from "lucide-react";
 import * as React from "react";
 
 import { Sidebar, SidebarContent, SidebarRail } from "@components/ui/sidebar";
 import { NavMain } from "@layouts/sidebar/nav-main";
+import { routes } from "@constants/routes";
 
 // This is sample data.
 const data = {
   navMain: [
+    {
+      title: "Knowledge Base",
+      url: routes.knowledgeBase,
+      icon: BookOpen,
+    },
     // {
     //   title: "Project",
     //   url: "#",

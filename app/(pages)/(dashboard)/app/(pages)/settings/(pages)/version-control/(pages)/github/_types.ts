@@ -33,6 +33,7 @@ export type GitHubOAuthCallback = {
 
 export type GitHubOAuthInit = {
   redirect_to: string;
+  redirect_uri: string;
 };
 
 export type GitHubRepositoriesParams = {

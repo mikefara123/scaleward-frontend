@@ -14,15 +14,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@components/ui/dialog";
 import { Skeleton } from "@components/ui/skeleton";
+import { GitHubDisconnectDialog } from "@profile/_components/github-disconnect-dialog";
 import { AlertCircle, CheckCircle2, ExternalLink, Github } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -39,30 +32,27 @@ export function GitHubConnectionCard() {
   const disconnectGitHub = useDisconnectGitHub();
 
   const handleConnect = () => {
-    connectGitHub.mutate(
-      { redirect_to: "/profile" },
-      {
-        onError: (error: unknown) => {
-          const errorMessage =
-            error &&
-            typeof error === "object" &&
-            "response" in error &&
-            error.response &&
-            typeof error.response === "object" &&
-            "data" in error.response &&
-            error.response.data &&
-            typeof error.response.data === "object" &&
-            "message" in error.response.data &&
-            typeof error.response.data.message === "string"
-              ? error.response.data.message
-              : "Please try again later";
+    connectGitHub.mutate(undefined, {
+      onError: (error: unknown) => {
+        const errorMessage =
+          error &&
+          typeof error === "object" &&
+          "response" in error &&
+          error.response &&
+          typeof error.response === "object" &&
+          "data" in error.response &&
+          error.response.data &&
+          typeof error.response.data === "object" &&
+          "message" in error.response.data &&
+          typeof error.response.data.message === "string"
+            ? error.response.data.message
+            : "Please try again later";
 
-          toast.error("Failed to connect GitHub", {
-            description: errorMessage,
-          });
-        },
-      }
-    );
+        toast.error("Failed to connect GitHub", {
+          description: errorMessage,
+        });
+      },
+    });
   };
 
   const handleDisconnect = () => {
@@ -223,37 +213,11 @@ export function GitHubConnectionCard() {
             </Button>
 
             {/* Disconnect Confirmation Dialog */}
-            <Dialog
+            <GitHubDisconnectDialog
               open={showDisconnectDialog}
               onOpenChange={setShowDisconnectDialog}
-            >
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Disconnect GitHub?</DialogTitle>
-                  <DialogDescription>
-                    This will remove access to your GitHub repositories. You can
-                    reconnect at any time.
-                  </DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                  <Button
-                    variant="outline"
-                    onClick={() => setShowDisconnectDialog(false)}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    variant="destructive"
-                    onClick={handleDisconnect}
-                    disabled={disconnectGitHub.isPending}
-                  >
-                    {disconnectGitHub.isPending
-                      ? "Disconnecting..."
-                      : "Disconnect"}
-                  </Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
+              onConfirm={handleDisconnect}
+            />
           </div>
         ) : (
           <div className="space-y-4">

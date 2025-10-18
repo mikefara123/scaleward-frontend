@@ -1,4 +1,4 @@
-const prefix = "/ezpzrequests/request-status-history";
+const prefix = "/client-requests/request-status-history";
 
 const requestStatusHistory = {
   list: `${prefix}/`,

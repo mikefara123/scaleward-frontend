@@ -30,7 +30,8 @@ const profileFormSchema = z.object({
   last_name: z.string().min(1, { error: "Last name is required" }),
   phone_number: z
     .string()
-    .refine(isValidPhoneNumber, { error: "Invalid phone number" }),
+    .refine(isValidPhoneNumber, { message: "Invalid phone number" }),
+  company_name: z.string().optional(),
 });
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
@@ -75,6 +76,7 @@ const ProfileEditForm = ({
       first_name: profile?.first_name || "",
       last_name: profile?.last_name || "",
       phone_number: profile?.phone_number || "",
+      company_name: (profile as any)?.company_name || "",
     },
   });
 
@@ -85,6 +87,7 @@ const ProfileEditForm = ({
         first_name: profile.first_name || "",
         last_name: profile.last_name || "",
         phone_number: profile.phone_number || "",
+        company_name: (profile as any).company_name || "",
       });
     }
   }, [profile, form]);
@@ -101,7 +104,9 @@ const ProfileEditForm = ({
   return (
     <>
       <DialogTitle>Edit Profile</DialogTitle>
-      <DialogDescription>Update your personal information</DialogDescription>
+      <DialogDescription>
+        Update your personal information and contact details
+      </DialogDescription>
 
       <Form {...form}>
         <form

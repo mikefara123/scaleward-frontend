@@ -4,7 +4,7 @@ const queryKeys = {
     assignedUserRole: "assigned-user-role",
     assignedUsers: "assigned-users",
     roles: "project-roles",
-    repositories: (projectId: number) => ["projects", projectId, "github-repositories"] as const,
+    repositories: () => ["projects", "github-repositories"] as const,
   },
   accounts: {
     users: {
@@ -50,9 +50,39 @@ const queryKeys = {
     repositories: (filters?: { page?: number; per_page?: number }) =>
       [...queryKeys.github.all, "repositories", filters] as const,
   },
+  knowledgeBase: {
+    all: ["knowledge-base"] as const,
+    lists: () => [...queryKeys.knowledgeBase.all, "list"] as const,
+    list: (filters?: Record<string, unknown>) =>
+      [...queryKeys.knowledgeBase.lists(), { filters }] as const,
+    details: () => [...queryKeys.knowledgeBase.all, "detail"] as const,
+    detail: (id: number) => [...queryKeys.knowledgeBase.details(), id] as const,
+    byProject: (projectId: number) =>
+      [...queryKeys.knowledgeBase.all, "project", projectId] as const,
+    status: (id: number) =>
+      [...queryKeys.knowledgeBase.all, "status", id] as const,
+    analyses: {
+      all: ["analyses"] as const,
+      list: (kbId: number) => ["analyses", "kb", kbId] as const,
+      detail: (id: number) => ["analyses", id] as const,
+    },
+    artifacts: {
+      all: ["artifacts"] as const,
+      byAnalysis: (analysisId: number) =>
+        ["artifacts", "analysis", analysisId] as const,
+      byType: (kbId: number, type: string) =>
+        ["artifacts", "kb", kbId, "type", type] as const,
+    },
+    documents: {
+      all: ["documents"] as const,
+      list: (kbId: number) => ["documents", "kb", kbId] as const,
+      detail: (id: number) => ["documents", id] as const,
+    },
+  },
   environmentVariables: {
     all: ["environment-variables"] as const,
-    list: (projectId: number) => [...queryKeys.environmentVariables.all, "list", projectId] as const,
+    list: (projectId: number) =>
+      [...queryKeys.environmentVariables.all, "list", projectId] as const,
   },
 };
 

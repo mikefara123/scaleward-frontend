@@ -1,4 +1,5 @@
 export * from "./accordion";
+export * from "./alert";
 export * from "./alert-dialog";
 export * from "./animated-shiny-text";
 export * from "./aurora-text";

@@ -4,6 +4,7 @@ import common from "./common";
 import core from "./core";
 import { environmentVariablesEndpoints } from "./environment-variables";
 import { githubEndpoints } from "./github";
+import { knowledgeBaseEndpoints } from "./knowledge-base";
 import onboarding from "./onboarding";
 import packages from "./packages";
 import projects from "./projects";
@@ -29,6 +30,7 @@ const endpoints = {
   tickets,
   core,
   github: githubEndpoints,
+  knowledgeBase: knowledgeBaseEndpoints,
   environmentVariables: environmentVariablesEndpoints,
 };
 

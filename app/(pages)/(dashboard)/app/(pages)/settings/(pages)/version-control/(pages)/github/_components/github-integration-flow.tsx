@@ -20,7 +20,7 @@ export function GitHubIntegrationFlow() {
     useGitHubConnection();
   const currentProject = useProjectStore((state) => state.activeProject);
   const { data: linkedRepositories, isLoading: isLoadingRepos } =
-    useGetProjectRepositories(currentProject?.id);
+    useGetProjectRepositories();
 
   const isConnected = connectionData?.connected || false;
   const hasLinkedRepos = linkedRepositories && linkedRepositories.length > 0;

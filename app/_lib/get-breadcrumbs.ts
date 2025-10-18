@@ -48,10 +48,6 @@ const routeMappings: RouteMapping = {
     label: "Tickets",
     parent: "/app",
   },
-  "/app/integrations/github": {
-    label: "GitHub Integration",
-    parent: "/app",
-  },
 };
 
 /**

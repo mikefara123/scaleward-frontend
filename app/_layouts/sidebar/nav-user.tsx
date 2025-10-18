@@ -6,6 +6,7 @@ import {
   CreditCard,
   DollarSign,
   LogOut,
+  Settings,
   Ticket,
 } from "lucide-react";
 
@@ -93,18 +94,9 @@ export function NavUser() {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <div className="flex items-center">
-              <Button className="size-8" variant="outline" size="icon">
-                <Avatar className="size-8 rounded-lg">
-                  {user?.avatar && (
-                    <AvatarImage src={user?.avatar} alt={user?.first_name} />
-                  )}
-                  <AvatarFallback className="rounded-lg bg-transparent">
-                    {avatarFallback}
-                  </AvatarFallback>
-                </Avatar>
-              </Button>
-            </div>
+            <Button className="size-8" variant="ghost" size="icon">
+              <Settings className="h-5 w-5" />
+            </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
@@ -112,25 +104,6 @@ export function NavUser() {
             align="end"
             sideOffset={4}
           >
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <Avatar className="h-8 w-8 rounded-lg">
-                  {user?.avatar && (
-                    <AvatarImage src={user?.avatar} alt={user?.first_name} />
-                  )}
-                  <AvatarFallback className="rounded-md bg-transparent">
-                    {avatarFallback}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">
-                    {user?.first_name}
-                  </span>
-                  <span className="truncate text-xs">{user?.email}</span>
-                </div>
-              </div>
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
             <DropdownMenuGroup>
               {links.map((link) => (
                 <NextLink href={link.href} key={link.label}>

@@ -30,12 +30,14 @@ export const routes = {
     versionControl: {
       index: "/app/settings/version-control",
       github: "/app/settings/version-control/github",
+      githubCallback: "/app/settings/version-control/github/callback",
       gitlab: "/app/settings/version-control/gitlab",
       gitlabCallback: "/app/settings/version-control/gitlab/callback",
       azure: "/app/settings/version-control/azure",
       upload: "/app/settings/version-control/upload-zip",
     },
   },
+  knowledgeBase: "/app/knowledge-base",
   onboarding: {
     ai: "/onboarding",
     sourceCode: "/onboarding/source-code",

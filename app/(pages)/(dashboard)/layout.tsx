@@ -43,7 +43,7 @@ export default function DashboardLayout({
           <ProjectStoreInitializer />
           {/* <OnboardingStoreInitializer /> */}
           <NoCreditAlert />
-          <Header hideSidebarTrigger />
+          <Header />
           <div className="flex flex-1">
             <SidebarInset className="@container">
               <DynamicBreadcrumb />
