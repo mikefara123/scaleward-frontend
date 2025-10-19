@@ -7,6 +7,16 @@
 
 import queryKeys from "@/app/_services/query-keys";
 import { Alert, AlertDescription, AlertTitle } from "@components/ui/alert";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@components/ui/alert-dialog";
 import { Button } from "@components/ui/button";
 import {
   Card,
@@ -64,6 +74,7 @@ import type {
 export default function KnowledgeBasePage() {
   const activeProject = useProjectStore((state) => state.activeProject);
   const [activeTab, setActiveTab] = useState("overview");
+  const [showAIConfirmDialog, setShowAIConfirmDialog] = useState(false);
   const queryClient = useQueryClient();
   const previousStatusRef = useRef<string | null>(null);
 
@@ -119,9 +130,13 @@ export default function KnowledgeBasePage() {
   const isAnalyzing =
     (analysisStatus &&
       "status" in analysisStatus &&
-      ["pending", "cloning", "parsing", "analyzing", "generating_docs"].includes(
-        analysisStatus.status
-      )) ||
+      [
+        "pending",
+        "cloning",
+        "parsing",
+        "analyzing",
+        "generating_docs",
+      ].includes(analysisStatus.status)) ||
     aiAnalysisStatus === "in_progress" || // AI analysis is running
     aiAnalysisStatus === "pending"; // AI analysis is queued
 
@@ -285,28 +300,6 @@ export default function KnowledgeBasePage() {
   // Manual AI analysis trigger with confirmation
   const triggerAIAnalysis = useMutation({
     mutationFn: async () => {
-      console.log(
-        "🔍 AI Analysis trigger called - showing confirmation dialog"
-      );
-
-      // Confirm before triggering AI analysis
-      const confirmed = window.confirm(
-        "Start AI Analysis?\n\n" +
-          "This will perform comprehensive AI-powered analysis including:\n" +
-          "• Detailed architecture insights\n" +
-          "• Feature descriptions & business flows\n" +
-          "• API documentation generation\n" +
-          "• Code quality recommendations & security audit\n\n" +
-          "This may take several minutes. Continue?"
-      );
-
-      console.log(`🔍 User confirmation result: ${confirmed}`);
-
-      if (!confirmed) {
-        console.log("❌ AI analysis cancelled by user");
-        throw new Error("AI analysis cancelled by user");
-      }
-
       console.log("✅ User confirmed - starting AI analysis");
       const response = await axios.post(
         endpoints.knowledgeBase.comprehensiveAudit(knowledgeBase?.id || 0)
@@ -365,13 +358,10 @@ export default function KnowledgeBasePage() {
         );
       }
 
-      // Don't show error toast if user cancelled
-      if (error.message !== "AI analysis cancelled by user") {
-        toast.error("Failed to Start AI Analysis", {
-          description:
-            error.message || "An error occurred while starting AI analysis",
-        });
-      }
+      toast.error("Failed to Start AI Analysis", {
+        description:
+          error.message || "An error occurred while starting AI analysis",
+      });
     },
   });
 
@@ -690,7 +680,7 @@ export default function KnowledgeBasePage() {
                       console.log(
                         "🎯 AI Analysis button clicked - will show confirmation"
                       );
-                      triggerAIAnalysis.mutate();
+                      setShowAIConfirmDialog(true);
                     }}
                     disabled={triggerAIAnalysis.isPending || isAIAnalyzing}
                     className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
@@ -966,7 +956,7 @@ export default function KnowledgeBasePage() {
                           console.log(
                             "🎯 [Features Tab] AI Analysis button clicked - will show confirmation"
                           );
-                          triggerAIAnalysis.mutate();
+                          setShowAIConfirmDialog(true);
                         }}
                         disabled={triggerAIAnalysis.isPending || isAIAnalyzing}
                         variant="outline"
@@ -1028,7 +1018,7 @@ export default function KnowledgeBasePage() {
                           console.log(
                             "🎯 [API Tab] AI Analysis button clicked - will show confirmation"
                           );
-                          triggerAIAnalysis.mutate();
+                          setShowAIConfirmDialog(true);
                         }}
                         disabled={triggerAIAnalysis.isPending || isAIAnalyzing}
                         variant="outline"
@@ -1151,6 +1141,48 @@ export default function KnowledgeBasePage() {
           )}
         </div>
       </KBRepoConnectionGuard>
+
+      {/* AI Analysis Confirmation Dialog */}
+      <AlertDialog
+        open={showAIConfirmDialog}
+        onOpenChange={setShowAIConfirmDialog}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-purple-600" />
+              Start AI Analysis?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="space-y-3">
+              <p>
+                This will perform comprehensive AI-powered analysis including:
+              </p>
+              <ul className="list-disc list-inside space-y-1 text-sm">
+                <li>Detailed architecture insights</li>
+                <li>Feature descriptions & business flows</li>
+                <li>API documentation generation</li>
+                <li>Code quality recommendations & security audit</li>
+              </ul>
+              <p className="text-sm font-medium text-muted-foreground">
+                This may take several minutes. Continue?
+              </p>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                console.log("✅ User confirmed - triggering AI analysis");
+                triggerAIAnalysis.mutate();
+              }}
+              className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+            >
+              <Sparkles className="mr-2 h-4 w-4" />
+              Start AI Analysis
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
