@@ -102,16 +102,6 @@ export default function KnowledgeBasePage() {
     analysisStatus &&
     "status" in analysisStatus &&
     analysisStatus.status !== "no_analysis";
-  const isAnalyzing =
-    analysisStatus &&
-    "status" in analysisStatus &&
-    ["pending", "cloning", "parsing", "analyzing", "generating_docs"].includes(
-      analysisStatus.status
-    );
-  const isAnalysisComplete =
-    analysisStatus &&
-    "status" in analysisStatus &&
-    analysisStatus.status === "completed";
 
   // Check two-phase completion using dedicated status fields
   const staticAnalysisStatus = (
@@ -124,6 +114,22 @@ export default function KnowledgeBasePage() {
       ? analysisStatus.ai_analysis_status
       : "not_started"
   ) as string;
+
+  // Check if analysis is running (either static or AI phase)
+  const isAnalyzing =
+    (analysisStatus &&
+      "status" in analysisStatus &&
+      ["pending", "cloning", "parsing", "analyzing", "generating_docs"].includes(
+        analysisStatus.status
+      )) ||
+    aiAnalysisStatus === "in_progress" || // AI analysis is running
+    aiAnalysisStatus === "pending"; // AI analysis is queued
+
+  const isAnalysisComplete =
+    analysisStatus &&
+    "status" in analysisStatus &&
+    analysisStatus.status === "completed" &&
+    aiAnalysisStatus === "completed"; // Both phases must be completed
 
   // UI Phase Logic - Show different UI based on current phase
   const isStaticAnalyzing = staticAnalysisStatus === "in_progress"; // Static analysis is actively running

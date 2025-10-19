@@ -6,13 +6,13 @@ import { cn } from "@lib/utils";
 
 export function CreditUsageBar() {
   const { data, isLoading } = useGetPaymentInfo();
-  const creditUsage = data?.credit_summary.held || 0;
+  const consumed = data?.credit_summary.consumed || 0;
   const total = data?.credit_summary.total || 0;
-  const percentage = (creditUsage / total) * 100;
+  const percentage = total > 0 ? (consumed / total) * 100 : 0;
 
   const getColorClass = () => {
-    if ((creditUsage / total) * 100 < 50) return "bg-green-500";
-    if ((creditUsage / total) * 100 < 80) return "bg-yellow-500";
+    if (percentage < 50) return "bg-green-500";
+    if (percentage < 80) return "bg-yellow-500";
     return "bg-red-500";
   };
 
@@ -34,7 +34,7 @@ export function CreditUsageBar() {
           </div>
         </div>
         <span className="text-xs text-muted-foreground max-lg:hidden">
-          {creditUsage} / {total} credits
+          {consumed} / {total} credits
         </span>
       </div>
     </div>
