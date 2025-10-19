@@ -117,10 +117,10 @@ export function PackageCard({
           aria-label={
             isCurrentPlan
               ? `You are currently on the ${pkg.name} plan`
-              : `Select ${pkg.name} plan`
+              : `Contact Support to upgrade to ${pkg.name} plan`
           }
         >
-          {isCurrentPlan ? "Your Current Plan" : "Select Plan"}
+          {isCurrentPlan ? "Your Current Plan" : "Contact Support"}
         </Button>
       </CardFooter>
     </Card>

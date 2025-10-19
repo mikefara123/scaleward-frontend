@@ -4,6 +4,7 @@ export * from "./credit-transactions";
 export * from "./current-plan";
 export * from "./invoice-history";
 export * from "./no-credit-alert";
+export * from "./package-booking-dialog";
 export * from "./package-card";
 export * from "./packages-list";
 export * from "./payment-methods";

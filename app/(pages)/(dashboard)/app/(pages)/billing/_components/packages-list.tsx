@@ -13,26 +13,28 @@ import { AlertCircle } from "lucide-react";
 import { useState } from "react";
 import { useGetPackages, useGetPaymentInfo } from "../_hooks";
 import type { Package, PackagePeriod } from "../_types";
+import { PackageBookingDialog } from "./package-booking-dialog";
 import { PackageCard, PackageCardSkeleton } from "./package-card";
 
 export function PackagesList() {
   const { data: packages, isLoading, error } = useGetPackages();
   const { data: paymentInfo } = useGetPaymentInfo();
   const [billingPeriod, setBillingPeriod] = useState<PackagePeriod>("MONTH");
+  const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
 
   const currentPackageUuid = paymentInfo?.current_subscription?.package?.uuid;
 
   const handleSelectPlan = (packageUuid: string) => {
     // Find the selected package
-    const selectedPackage = packages?.find(
-      (pkg: Package) => pkg.uuid === packageUuid
-    );
+    const pkg = packages?.find((p: Package) => p.uuid === packageUuid);
 
-    if (!selectedPackage) return;
+    if (!pkg) return;
 
     // If user already has this package, do nothing
     if (packageUuid === currentPackageUuid) return;
-    console.log(selectedPackage);
+
+    // Open the booking dialog
+    setSelectedPackage(pkg);
   };
 
   // Loading state
@@ -159,6 +161,14 @@ export function PackagesList() {
           </div>
         ))}
       </div>
+
+      {/* Booking Dialog */}
+      <PackageBookingDialog
+        package={selectedPackage}
+        billingPeriod={billingPeriod}
+        open={!!selectedPackage}
+        onOpenChange={(open) => !open && setSelectedPackage(null)}
+      />
     </section>
   );
 }
