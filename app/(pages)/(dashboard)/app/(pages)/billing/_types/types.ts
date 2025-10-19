@@ -1,5 +1,5 @@
 export type PackageType = "gold" | "silver" | "bronze" | "diamond";
-export type PackagePeriod = "month" | "year" | "week" | "day";
+export type PackagePeriod = "MONTH" | "YEAR" | "WEEK" | "DAY";
 export type PackagePrice = {
   id: number;
   uuid: string;

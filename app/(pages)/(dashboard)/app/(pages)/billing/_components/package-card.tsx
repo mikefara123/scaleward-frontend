@@ -13,10 +13,11 @@ import {
 } from "@components/ui";
 import { cn } from "@lib/utils";
 import { Check } from "lucide-react";
-import type { Package } from "../_types";
+import type { Package, PackagePeriod } from "../_types";
 
 type PackageCardProps = {
   package: Package;
+  billingPeriod?: PackagePeriod;
   isCurrentPlan?: boolean;
   onSelectPlan?: (packageUuid: string) => void;
   isLoading?: boolean;
@@ -24,6 +25,7 @@ type PackageCardProps = {
 
 export function PackageCard({
   package: pkg,
+  billingPeriod = "MONTH",
   isCurrentPlan = false,
   onSelectPlan,
   isLoading = false,
@@ -32,8 +34,10 @@ export function PackageCard({
     return <PackageCardSkeleton />;
   }
 
-  // Get the primary price (first price in the array)
-  const primaryPrice = pkg.prices?.[0];
+  // Get the price for the selected billing period, fallback to first price
+  const primaryPrice =
+    pkg.prices?.find((price) => price.recurring_interval === billingPeriod) ||
+    pkg.prices?.[0];
   const hasPrice = primaryPrice && primaryPrice.amount;
 
   // Get package type for styling
