@@ -77,6 +77,7 @@ export default function KnowledgeBasePage() {
   const [showAIConfirmDialog, setShowAIConfirmDialog] = useState(false);
   const queryClient = useQueryClient();
   const previousStatusRef = useRef<string | null>(null);
+  const previousAIStatusRef = useRef<string | null>(null);
 
   // Fetch knowledge base for current project
   const {
@@ -264,6 +265,12 @@ export default function KnowledgeBasePage() {
         : null;
     const previousStatus = previousStatusRef.current;
 
+    const currentAIStatus =
+      analysisStatus && "ai_analysis_status" in analysisStatus
+        ? analysisStatus.ai_analysis_status
+        : null;
+    const previousAIStatus = previousAIStatusRef.current;
+
     // Detect transition to completed state
     const justCompleted =
       previousStatus !== "completed" && currentStatus === "completed";
@@ -275,17 +282,33 @@ export default function KnowledgeBasePage() {
       analysisStatus.static_analysis_complete === true &&
       previousStatus !== "completed";
 
-    if (justCompleted || staticJustCompleted) {
+    // ✅ NEW: Detect AI analysis completion
+    const aiJustCompleted =
+      previousAIStatus !== "completed" && currentAIStatus === "completed";
+
+    if (justCompleted || staticJustCompleted || aiJustCompleted) {
       // Invalidate all artifact queries to force refetch
-      console.log("🔄 Analysis completed - invalidating artifact cache");
+      const reason = aiJustCompleted
+        ? "AI analysis completed"
+        : staticJustCompleted
+        ? "Static analysis completed"
+        : "Overall analysis completed";
+      console.log(`🔄 ${reason} - invalidating artifact cache`);
+      
       queryClient.invalidateQueries({
         queryKey: queryKeys.knowledgeBase.artifacts.all,
       });
+
+      // Also invalidate the analysis status to ensure we have the latest data
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.knowledgeBase.status(knowledgeBase?.id || 0),
+      });
     }
 
-    // Update ref for next comparison
+    // Update refs for next comparison
     previousStatusRef.current = currentStatus;
-  }, [analysisStatus, queryClient]);
+    previousAIStatusRef.current = currentAIStatus;
+  }, [analysisStatus, queryClient, knowledgeBase?.id]);
 
   // Fetch custom documents (only if repos are configured)
   const { data: documents = [] } = useGetDocuments(
