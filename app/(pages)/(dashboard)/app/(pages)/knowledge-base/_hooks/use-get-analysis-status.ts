@@ -16,9 +16,16 @@ export function useGetAnalysisStatus({
   return useQuery({
     queryKey: queryKeys.knowledgeBase.status(knowledgeBaseId),
     queryFn: async (): Promise<CodebaseAnalysis | { status: string; message: string }> => {
+      console.log("🔄 Fetching analysis status for KB:", knowledgeBaseId);
       const { data } = await axios.get(
         endpoints.knowledgeBase.status(knowledgeBaseId)
       );
+      console.log("📊 Analysis status received:", {
+        status: data.status,
+        ai_status: data.ai_analysis_status,
+        static_status: data.static_analysis_status,
+        progress: data.progress_percentage,
+      });
       return data;
     },
     enabled: enabled && !!knowledgeBaseId,
@@ -30,20 +37,32 @@ export function useGetAnalysisStatus({
         const inProgressStatuses = ["pending", "cloning", "parsing", "analyzing", "generating_docs"];
         const isMainAnalysisRunning = inProgressStatuses.includes(data.status);
         
-        // Also check if AI analysis is running
-        const isAIAnalysisRunning = "ai_analysis_status" in data && 
-          data.ai_analysis_status === "in_progress";
+        // Also check if AI analysis is running or pending
+        const aiStatus = "ai_analysis_status" in data ? (data as CodebaseAnalysis).ai_analysis_status : undefined;
+        const isAIAnalysisRunning = aiStatus === "in_progress" || aiStatus === "pending";
         
-        if (isMainAnalysisRunning || isAIAnalysisRunning) {
-          return refetchInterval || 5000; // Continue polling during either phase
+        const shouldPoll = isMainAnalysisRunning || isAIAnalysisRunning;
+        
+        console.log("🔄 Polling check:", {
+          shouldPoll,
+          mainStatus: data.status,
+          aiStatus,
+          isMainRunning: isMainAnalysisRunning,
+          isAIRunning: isAIAnalysisRunning,
+        });
+        
+        if (shouldPoll) {
+          console.log("✅ Polling enabled - will refetch in 3s");
+          return refetchInterval || 3000; // Continue polling during either phase (faster: 3s)
         }
       }
       
+      console.log("⏹️ Polling disabled - analysis not in progress");
       return false; // Stop polling when both phases are complete or not started
     },
-    staleTime: 2000, // Cache for 2 seconds to prevent rapid refetches
-    refetchOnWindowFocus: false, // Don't refetch when window regains focus
-    refetchOnMount: false, // Don't refetch on component mount if data exists
+    staleTime: 1000, // Cache for 1 second to prevent rapid refetches (reduced from 2s)
+    refetchOnWindowFocus: true, // DO refetch when window regains focus (changed from false)
+    refetchOnMount: true, // DO refetch on component mount (changed from false)
   });
 }
 

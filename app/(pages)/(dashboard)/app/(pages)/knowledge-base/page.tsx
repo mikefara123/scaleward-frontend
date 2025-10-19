@@ -316,15 +316,13 @@ export default function KnowledgeBasePage() {
     onMutate: async () => {
       // Show immediate loading feedback by optimistically updating the cache
       await queryClient.cancelQueries({
-        queryKey: ["knowledgeBase", "status", knowledgeBase?.id],
+        queryKey: queryKeys.knowledgeBase.status(knowledgeBase?.id || 0),
       });
 
       // Get the previous value
-      const previousStatus = queryClient.getQueryData([
-        "knowledgeBase",
-        "status",
-        knowledgeBase?.id,
-      ]);
+      const previousStatus = queryClient.getQueryData(
+        queryKeys.knowledgeBase.status(knowledgeBase?.id || 0)
+      );
 
       // Optimistically update to show loading state immediately
       if (
@@ -333,7 +331,7 @@ export default function KnowledgeBasePage() {
         "ai_analysis_status" in previousStatus
       ) {
         queryClient.setQueryData(
-          ["knowledgeBase", "status", knowledgeBase?.id],
+          queryKeys.knowledgeBase.status(knowledgeBase?.id || 0),
           {
             ...previousStatus,
             ai_analysis_status: "in_progress",
@@ -351,14 +349,18 @@ export default function KnowledgeBasePage() {
       });
       // Invalidate status to get fresh data from server
       queryClient.invalidateQueries({
-        queryKey: ["knowledgeBase", "status", knowledgeBase?.id],
+        queryKey: queryKeys.knowledgeBase.status(knowledgeBase?.id || 0),
+      });
+      // Force immediate refetch to ensure polling starts
+      queryClient.refetchQueries({
+        queryKey: queryKeys.knowledgeBase.status(knowledgeBase?.id || 0),
       });
     },
     onError: (error: Error, variables, context) => {
       // Rollback optimistic update on error
       if (context?.previousStatus) {
         queryClient.setQueryData(
-          ["knowledgeBase", "status", knowledgeBase?.id],
+          queryKeys.knowledgeBase.status(knowledgeBase?.id || 0),
           context.previousStatus
         );
       }
